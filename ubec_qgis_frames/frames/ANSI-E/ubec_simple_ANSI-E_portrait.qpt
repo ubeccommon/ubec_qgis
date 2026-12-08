@@ -26,7 +26,7 @@
   <LayoutItem type="65641" uuid="{53782f7e-875b-424c-bee4-3a677dfe7268}" templateUuid="{53782f7e-875b-424c-bee4-3a677dfe7268}" position="26.592,16.462,mm" positionOnPage="26.592,16.462,mm" size="810.416,37.229,mm" zValue="10" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Title" groupUuid="" labelText="Title of the map" htmlState="0" marginX="0" marginY="0" halign="4" valign="32">
     <FrameColor red="0" green="0" blue="0" alpha="255" />
     <BackgroundColor red="255" green="255" blue="255" alpha="255" />
-    <text-style fontFamily="DejaVu Sans" fontSize="75.38" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="75" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Bold " fontLetterSpacing="0.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
+    <text-style fontFamily="Source Sans 3" fontSize="75.38" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="75" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Bold " fontLetterSpacing="0.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
       <families />
       <text-buffer bufferDraw="0" bufferSize="0" bufferSizeUnits="MM" bufferColor="255,255,255,255" bufferOpacity="1" bufferNoFill="1" bufferJoinStyle="128" />
     </text-style>
@@ -34,7 +34,7 @@
   <LayoutItem type="65641" uuid="{3b7ee22b-601c-4131-a6e8-45236b2441ca}" templateUuid="{3b7ee22b-601c-4131-a6e8-45236b2441ca}" position="26.592,46.852,mm" positionOnPage="26.592,46.852,mm" size="810.416,23.046,mm" zValue="11" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Subtitle" groupUuid="" labelText="What the map shows" htmlState="0" marginX="0" marginY="0" halign="4" valign="32">
     <FrameColor red="0" green="0" blue="0" alpha="255" />
     <BackgroundColor red="255" green="255" blue="255" alpha="255" />
-    <text-style fontFamily="DejaVu Sans" fontSize="46.66" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Regular" fontLetterSpacing="0.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
+    <text-style fontFamily="Source Sans 3" fontSize="46.66" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Regular" fontLetterSpacing="0.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
       <families />
       <text-buffer bufferDraw="0" bufferSize="0" bufferSizeUnits="MM" bufferColor="255,255,255,255" bufferOpacity="1" bufferNoFill="1" bufferJoinStyle="128" />
     </text-style>
@@ -42,7 +42,7 @@
   <LayoutItem type="65646" uuid="{14a855d6-126f-44c8-8d47-1c10a3ab5ea5}" templateUuid="{14a855d6-126f-44c8-8d47-1c10a3ab5ea5}" position="26.592,1021.363,mm" positionOnPage="26.592,1021.363,mm" size="175.977,26.339,mm" zValue="12" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Scale bar" groupUuid="" mapUuid="{124f60e9-15e8-4a73-bc35-ace004d26ceb}" method="1" style="Line Ticks Up" unitType="km" unitLabel="km" numMapUnitsPerScaleBarUnit="1" numSegments="1" numSegmentsLeft="0" numUnitsPerSegment="5" segmentSizeMode="0" segmentMillimeters="100.000" height="8.864" outlineWidth="1.013" labelBarSpace="5.065" boxContentSpace="0" alignment="0" lineJoinStyle="miter" lineCapStyle="square" numSubdivisions="1" subdivisionsHeight="1.5" labelVerticalPlacement="0" labelHorizontalPlacement="0" minBarWidth="10" maxBarWidth="200">
     <FrameColor red="0" green="0" blue="0" alpha="255" />
     <BackgroundColor red="255" green="255" blue="255" alpha="255" />
-    <text-style fontFamily="DejaVu Sans" fontSize="28.72" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Regular" fontLetterSpacing="0.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
+    <text-style fontFamily="Source Sans 3" fontSize="28.72" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Regular" fontLetterSpacing="0.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
       <families />
       <text-buffer bufferDraw="0" bufferSize="0" bufferSizeUnits="MM" bufferColor="255,255,255,255" bufferOpacity="1" bufferNoFill="1" bufferJoinStyle="128" />
     </text-style>
@@ -65,7 +65,7 @@
   <LayoutItem type="65641" uuid="{94a0a089-08e2-410c-8a08-fc700ccef767}" templateUuid="{94a0a089-08e2-410c-8a08-fc700ccef767}" position="350.758,1021.363,mm" positionOnPage="350.758,1021.363,mm" size="486.250,32.923,mm" zValue="13" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Sources" groupUuid="" labelText="Data: © OpenStreetMap contributors (ODbL). Made by the UBEC cartographer." htmlState="0" marginX="0" marginY="0" halign="2" valign="32">
     <FrameColor red="0" green="0" blue="0" alpha="255" />
     <BackgroundColor red="255" green="255" blue="255" alpha="255" />
-    <text-style fontFamily="DejaVu Sans" fontSize="28.72" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Regular" fontLetterSpacing="0.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
+    <text-style fontFamily="Source Sans 3" fontSize="28.72" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Regular" fontLetterSpacing="0.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
       <families />
       <text-buffer bufferDraw="0" bufferSize="0" bufferSizeUnits="MM" bufferColor="255,255,255,255" bufferOpacity="1" bufferNoFill="1" bufferJoinStyle="128" />
     </text-style>

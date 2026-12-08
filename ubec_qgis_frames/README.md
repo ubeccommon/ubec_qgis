@@ -73,8 +73,19 @@ intervals, extents and scale bars:
 
 ## Fonts (fonts/)
 
-Old Standard TT, IM FELL English and Lora, under the SIL Open Font License (licences beside them). Install them
-before opening the templates, else QGIS draws the text in another face. The simple frame uses DejaVu Sans.
+All static (one file per weight), all SIL Open Font License 1.1, all with Ukrainian Cyrillic (tested with
+"Ґава · Єнот · Їжак · Іволга · М’ята — Косів, Верховина, Черемош"). Install them before opening the templates, else
+QGIS draws the text in another face (Linux: copy to ~/.local/share/fonts/ and run `fc-cache -f`).
+
+| Font | Files | Used by | Source | Licence file |
+|---|---|---|---|---|
+| Old Standard TT | OldStandard-Regular/Italic/Bold.ttf | survey1930 | Old Standard project (Alexey Kryukov) | OFL-oldstandardtt.txt |
+| EB Garamond | EBGaramond-Regular/Italic.otf | copperplate1650 | github.com/octaviopardo/EBGaramond12 (fonts/otf) | OFL-ebgaramond.txt |
+| Lora | Lora-Regular/Italic/Bold.otf | kosiv | github.com/cyrealtype/Lora-Cyrillic (fonts/otf, v3.021) | OFL-lora.txt |
+| Source Sans 3 | SourceSans3-Regular/Bold.otf | simple, copperplate half-step grid | github.com/adobe-fonts/source-sans (OTF, v3.052) | OFL-sourcesans3.md |
+
+EB Garamond replaced IM FELL English (no Cyrillic), Source Sans 3 replaced DejaVu Sans (not SIL OFL), and the static
+Lora files replaced the variable ones.
 
 ## Licence
 
