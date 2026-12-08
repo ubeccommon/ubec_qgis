@@ -60,7 +60,7 @@
   <LayoutItem type="65641" uuid="{30326837-e07b-4a51-9198-ee29b0ed28fb}" templateUuid="{30326837-e07b-4a51-9198-ee29b0ed28fb}" position="40.503,21.881,mm" positionOnPage="40.503,21.881,mm" size="418.994,7.914,mm" zValue="10" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Septentrion" groupUuid="" labelText="SEPTENTRION" htmlState="0" marginX="0" marginY="0" halign="4" valign="128">
     <FrameColor red="0" green="0" blue="0" alpha="255" />
     <BackgroundColor red="255" green="255" blue="255" alpha="255" />
-    <text-style fontFamily="IM FELL English" fontSize="15.84" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Regular" fontLetterSpacing="19.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
+    <text-style fontFamily="EB Garamond" fontSize="15.84" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Regular" fontLetterSpacing="19.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
       <families />
       <text-buffer bufferDraw="0" bufferSize="0" bufferSizeUnits="MM" bufferColor="255,255,255,255" bufferOpacity="1" bufferNoFill="1" bufferJoinStyle="128" />
     </text-style>
@@ -68,7 +68,7 @@
   <LayoutItem type="65641" uuid="{21224aa7-7208-4073-8b37-e977b809bb3b}" templateUuid="{21224aa7-7208-4073-8b37-e977b809bb3b}" position="40.503,313.894,mm" positionOnPage="40.503,313.894,mm" size="418.994,7.914,mm" zValue="10" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Midy" groupUuid="" labelText="MIDY" htmlState="0" marginX="0" marginY="0" halign="4" valign="128">
     <FrameColor red="0" green="0" blue="0" alpha="255" />
     <BackgroundColor red="255" green="255" blue="255" alpha="255" />
-    <text-style fontFamily="IM FELL English" fontSize="15.84" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Regular" fontLetterSpacing="19.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
+    <text-style fontFamily="EB Garamond" fontSize="15.84" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Regular" fontLetterSpacing="19.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
       <families />
       <text-buffer bufferDraw="0" bufferSize="0" bufferSizeUnits="MM" bufferColor="255,255,255,255" bufferOpacity="1" bufferNoFill="1" bufferJoinStyle="128" />
     </text-style>
@@ -76,7 +76,7 @@
   <LayoutItem type="65641" uuid="{0461df65-5706-48ed-b819-1fd785ac6c41}" templateUuid="{0461df65-5706-48ed-b819-1fd785ac6c41}" position="24.907,305.514,mm" positionOnPage="24.907,305.514,mm" size="265.011,7.914,mm" zValue="10" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="-90" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Occident" groupUuid="" labelText="OCCIDENT" htmlState="0" marginX="0" marginY="0" halign="4" valign="128">
     <FrameColor red="0" green="0" blue="0" alpha="255" />
     <BackgroundColor red="255" green="255" blue="255" alpha="255" />
-    <text-style fontFamily="IM FELL English" fontSize="15.84" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Regular" fontLetterSpacing="19.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
+    <text-style fontFamily="EB Garamond" fontSize="15.84" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Regular" fontLetterSpacing="19.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
       <families />
       <text-buffer bufferDraw="0" bufferSize="0" bufferSizeUnits="MM" bufferColor="255,255,255,255" bufferOpacity="1" bufferNoFill="1" bufferJoinStyle="128" />
     </text-style>
@@ -84,7 +84,7 @@
   <LayoutItem type="65641" uuid="{c8bf4615-0d04-4f4a-b8eb-ecb0a5b49002}" templateUuid="{c8bf4615-0d04-4f4a-b8eb-ecb0a5b49002}" position="469.041,305.514,mm" positionOnPage="469.041,305.514,mm" size="265.011,7.914,mm" zValue="10" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="-90" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Orient" groupUuid="" labelText="ORIENT" htmlState="0" marginX="0" marginY="0" halign="4" valign="128">
     <FrameColor red="0" green="0" blue="0" alpha="255" />
     <BackgroundColor red="255" green="255" blue="255" alpha="255" />
-    <text-style fontFamily="IM FELL English" fontSize="15.84" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Regular" fontLetterSpacing="19.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
+    <text-style fontFamily="EB Garamond" fontSize="15.84" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Regular" fontLetterSpacing="19.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
       <families />
       <text-buffer bufferDraw="0" bufferSize="0" bufferSizeUnits="MM" bufferColor="255,255,255,255" bufferOpacity="1" bufferNoFill="1" bufferJoinStyle="128" />
     </text-style>
@@ -96,7 +96,7 @@
   <LayoutItem type="65641" uuid="{41febb58-094f-4fe2-b308-6f5288edeaf8}" templateUuid="{41febb58-094f-4fe2-b308-6f5288edeaf8}" position="52.607,235.682,mm" positionOnPage="52.607,235.682,mm" size="116.387,47.486,mm" zValue="21" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Title" groupUuid="" labelText="CARTE&#10;de la contrée&#10;dessinée à la manière de 1650&#10;sur des données de 2026" htmlState="0" marginX="0" marginY="0" halign="4" valign="32">
     <FrameColor red="0" green="0" blue="0" alpha="255" />
     <BackgroundColor red="255" green="255" blue="255" alpha="255" />
-    <text-style fontFamily="IM FELL English" fontSize="13.86" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Regular" fontLetterSpacing="0.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
+    <text-style fontFamily="EB Garamond" fontSize="13.86" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Regular" fontLetterSpacing="0.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
       <families />
       <text-buffer bufferDraw="0" bufferSize="0" bufferSizeUnits="MM" bufferColor="255,255,255,255" bufferOpacity="1" bufferNoFill="1" bufferJoinStyle="128" />
     </text-style>
@@ -104,7 +104,7 @@
   <LayoutItem type="65646" uuid="{b5bbd5bc-1991-40b4-afa1-b87725b153f9}" templateUuid="{b5bbd5bc-1991-40b4-afa1-b87725b153f9}" position="90.801,284.099,mm" positionOnPage="90.801,284.099,mm" size="53.966,9.078,mm" zValue="22" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Scale bar" groupUuid="" mapUuid="{5465dedc-510a-4ae4-b9cd-fe7d4471c8e4}" method="1" style="Single Box" unitType="km" unitLabel="km" numMapUnitsPerScaleBarUnit="1" numSegments="4" numSegmentsLeft="0" numUnitsPerSegment="0.5" segmentSizeMode="0" segmentMillimeters="10.000" height="1.629" outlineWidth="0.186" labelBarSpace="0.931" boxContentSpace="0" alignment="0" lineJoinStyle="miter" lineCapStyle="square" numSubdivisions="1" subdivisionsHeight="1.5" labelVerticalPlacement="0" labelHorizontalPlacement="0" minBarWidth="10" maxBarWidth="200">
     <FrameColor red="0" green="0" blue="0" alpha="255" />
     <BackgroundColor red="255" green="255" blue="255" alpha="255" />
-    <text-style fontFamily="IM FELL English" fontSize="9.90" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="1" forcedBold="0" forcedItalic="0" namedStyle="Italic" fontLetterSpacing="0.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
+    <text-style fontFamily="EB Garamond" fontSize="9.90" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="1" forcedBold="0" forcedItalic="0" namedStyle="Italic" fontLetterSpacing="0.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
       <families />
       <text-buffer bufferDraw="0" bufferSize="0" bufferSizeUnits="MM" bufferColor="255,255,255,255" bufferOpacity="1" bufferNoFill="1" bufferJoinStyle="128" />
     </text-style>
@@ -131,7 +131,7 @@
   <LayoutItem type="65641" uuid="{334d9193-212a-4252-b2d9-fbf072a922ab}" templateUuid="{334d9193-212a-4252-b2d9-fbf072a922ab}" position="384.227,48.659,mm" positionOnPage="384.227,48.659,mm" size="69.832,6.518,mm" zValue="24" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Septentrion under the rose" groupUuid="" labelText="Septentrion" htmlState="0" marginX="0" marginY="0" halign="4" valign="64">
     <FrameColor red="0" green="0" blue="0" alpha="255" />
     <BackgroundColor red="255" green="255" blue="255" alpha="255" />
-    <text-style fontFamily="IM FELL English" fontSize="11.22" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="1" forcedBold="0" forcedItalic="0" namedStyle="Italic" fontLetterSpacing="0.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
+    <text-style fontFamily="EB Garamond" fontSize="11.22" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="1" forcedBold="0" forcedItalic="0" namedStyle="Italic" fontLetterSpacing="0.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
       <families />
       <text-buffer bufferDraw="0" bufferSize="0" bufferSizeUnits="MM" bufferColor="255,255,255,255" bufferOpacity="1" bufferNoFill="1" bufferJoinStyle="128" />
     </text-style>

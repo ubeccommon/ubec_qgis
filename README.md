@@ -13,11 +13,11 @@ Shared QGIS assets for UBEC maps. Download them when a QGIS project needs them.
 
 | Frame | Look | Font |
 |---|---|---|
-| `ubec_simple_*` | black neat line, sheet line | DejaVu Sans |
+| `ubec_simple_*` | black neat line, sheet line | Source Sans 3 |
 | `ubec_survey1930_*` | fine line at the map, heavy outer line | Old Standard TT |
 | `ubec_survey1930_stitch_*` | the same inside the cross-stitch frame | Old Standard TT |
-| `ubec_copperplate1650_*` | fine + heavy lines, quarters of the sky, cartouche | IM FELL English |
-| `ubec_copperplate1650_stitch_*` | the same inside the cross-stitch frame | IM FELL English |
+| `ubec_copperplate1650_*` | fine + heavy lines, quarters of the sky, cartouche | EB Garamond |
+| `ubec_copperplate1650_stitch_*` | the same inside the cross-stitch frame | EB Garamond |
 | `ubec_kosiv_*` | cross-stitch frame, rosette | Lora |
 
 Sheets: A5, A4, A3, A2, A1, A0, B4, B3, B2, B1, B0, Letter, Legal, Tabloid, ANSI-C, ANSI-D, ANSI-E.
@@ -53,9 +53,6 @@ The templates are tied to no place and no coordinate system: the map takes the p
 
 ## Known gaps
 
-- **IM FELL English** (copperplate frames) has no Cyrillic: Ukrainian titles fall back to another font.
-- **Lora** is included as a variable font; static files work more reliably in QGIS.
-- **DejaVu Sans** (simple frame) is under the Bitstream Vera / DejaVu licence, not SIL OFL.
 - Placeholder text in the templates is English.
 - The coordinate grid follows the map's extent, rotation and CRS, but not its position: if you move or resize "Map", move or resize "Coordinate grid" with it.
 - Tested headless in QGIS 3.34 (all 204 frames with their grids, nine CRSs and places); not yet opened in the desktop app of 3.40 or 4.x.
@@ -65,8 +62,7 @@ The templates are tied to no place and no coordinate system: the map takes the p
 | What | Licence |
 |---|---|
 | Templates (`.qpt`), SVGs (roses, cartouche, cross-stitch frames) and READMEs | © 2026 UBEC (Ubuntu Bioregional Economic Commons), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), full text in [LICENSE](LICENSE) |
-| Fonts in `ubec_qgis_frames/fonts/` (Old Standard TT, IM FELL English, Lora) | SIL Open Font License 1.1, licence files beside them. **Not** covered by CC BY-SA |
-| DejaVu Sans (used by the simple frame, not included) | Bitstream Vera / DejaVu licence |
+| Fonts in `ubec_qgis_frames/fonts/` (Old Standard TT, EB Garamond, Lora, Source Sans 3) | SIL Open Font License 1.1, licence files beside them. **Not** covered by CC BY-SA |
 
 ### Credit on maps that use a frame
 

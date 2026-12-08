@@ -4,6 +4,9 @@
 Run from the repository root:  python3 tools/neutralise_templates.py [--check]
 
 All templates:
+  * fonts: IM FELL English (no Cyrillic) -> EB Garamond, DejaVu Sans (not SIL
+    OFL) -> Source Sans 3. Lora keeps its family name; the kit now ships the
+    static Lora files instead of the variable ones.
   * every layout item gets templateUuid="<its uuid>". QGIS drops item uuids when
     it loads a template and relinks items through templateUuid; without it the
     scale bar and wind rose lose their link to "Map".
@@ -85,6 +88,11 @@ ANNOTATION_EXPR = (
 
 MARK = "<!-- ubec: place and CRS independent -->"
 
+FONT_MAP = {
+    'fontFamily="IM FELL English"': 'fontFamily="EB Garamond"',
+    'fontFamily="DejaVu Sans"': 'fontFamily="Source Sans 3"',
+}
+
 KEY_OLD = ('labelText="Green: wood. Yellow: meadow and polonyna.&#10;'
            'Fine lines: every 100 m of height. Waves: streams."')
 KEY_NEW = 'labelText="What the colours, lines and symbols mean."' 
@@ -148,7 +156,14 @@ def add_template_uuids(s):
     return re.sub(r'<LayoutItem [^>]*>', fix, s)
 
 
+def swap_fonts(s):
+    for old, new in FONT_MAP.items():
+        s = s.replace(old, new)
+    return s
+
+
 def do_frame(s):
+    s = swap_fonts(s)
     s = s.replace(KEY_OLD, KEY_NEW)
     if MARK in s:
         return s
@@ -178,6 +193,7 @@ def do_frame(s):
 
 
 def do_grid(s):
+    s = swap_fonts(s)
     if MARK in s:
         return s
     s = add_template_uuids(s)
