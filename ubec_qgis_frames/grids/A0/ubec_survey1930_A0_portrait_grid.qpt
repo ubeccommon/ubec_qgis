@@ -1,0 +1,84 @@
+<Layout name="UBEC Survey 1930 A0 portrait: coordinate grid" units="mm" printResolution="300" worldFileMap="">
+  <LayoutItem type="65639" uuid="{29b27f84-d9cf-46a4-bc2c-6ca5536a8cbc}" position="66.808,78.598,mm" positionOnPage="66.808,78.598,mm" size="707.383,1012.154,mm" zValue="3" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Coordinate grid" groupUuid="" keepLayerSet="true" drawCanvasItems="false" mapRotation="0" followPreset="false" followPresetName="" labelMargin="0,mm" mapFlags="1" isTemporal="0">
+    <FrameColor red="0" green="0" blue="0" alpha="255" />
+    <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+    <Extent xmin="317315.421" ymin="5310696.145" xmax="352684.579" ymax="5361303.855" />
+    <crs>
+      <spatialrefsys nativeFormat="Wkt">
+        <proj4>+proj=utm +zone=35 +datum=WGS84 +units=m +no_defs</proj4>
+        <authid>EPSG:32635</authid>
+      </spatialrefsys>
+    </crs>
+    <LayerSet />
+    <LayoutObject>
+      <dataDefinedProperties>
+        <Option type="Map">
+          <Option type="QString" name="name" value="" />
+          <Option type="Map" name="properties">
+            <Option type="Map" name="dataDefinedPositionX">
+              <Option type="bool" name="active" value="true" />
+              <Option type="QString" name="expression" value="map_get(item_variables('Map'), 'item_left')" />
+              <Option type="int" name="type" value="3" />
+            </Option>
+            <Option type="Map" name="dataDefinedPositionY">
+              <Option type="bool" name="active" value="true" />
+              <Option type="QString" name="expression" value="map_get(item_variables('Map'), 'item_top')" />
+              <Option type="int" name="type" value="3" />
+            </Option>
+            <Option type="Map" name="dataDefinedWidth">
+              <Option type="bool" name="active" value="true" />
+              <Option type="QString" name="expression" value="map_get(item_variables('Map'), 'item_width')" />
+              <Option type="int" name="type" value="3" />
+            </Option>
+            <Option type="Map" name="dataDefinedHeight">
+              <Option type="bool" name="active" value="true" />
+              <Option type="QString" name="expression" value="map_get(item_variables('Map'), 'item_height')" />
+              <Option type="int" name="type" value="3" />
+            </Option>
+            <Option type="Map" name="dataDefinedMapXMin">
+              <Option type="bool" name="active" value="true" />
+              <Option type="QString" name="expression" value="x_min(map_get(item_variables('Map'), 'map_extent'))" />
+              <Option type="int" name="type" value="3" />
+            </Option>
+            <Option type="Map" name="dataDefinedMapYMin">
+              <Option type="bool" name="active" value="true" />
+              <Option type="QString" name="expression" value="y_min(map_get(item_variables('Map'), 'map_extent'))" />
+              <Option type="int" name="type" value="3" />
+            </Option>
+            <Option type="Map" name="dataDefinedMapXMax">
+              <Option type="bool" name="active" value="true" />
+              <Option type="QString" name="expression" value="x_max(map_get(item_variables('Map'), 'map_extent'))" />
+              <Option type="int" name="type" value="3" />
+            </Option>
+            <Option type="Map" name="dataDefinedMapYMax">
+              <Option type="bool" name="active" value="true" />
+              <Option type="QString" name="expression" value="y_max(map_get(item_variables('Map'), 'map_extent'))" />
+              <Option type="int" name="type" value="3" />
+            </Option>
+            <Option type="Map" name="dataDefinedMapRotation">
+              <Option type="bool" name="active" value="true" />
+              <Option type="QString" name="expression" value="map_get(item_variables('Map'), 'map_rotation')" />
+              <Option type="int" name="type" value="3" />
+            </Option>
+            <Option type="Map" name="dataDefinedCrs">
+              <Option type="bool" name="active" value="true" />
+              <Option type="QString" name="expression" value="map_get(item_variables('Map'), 'map_crs')" />
+              <Option type="int" name="type" value="3" />
+            </Option>
+          </Option>
+          <Option type="QString" name="type" value="collection" />
+        </Option>
+      </dataDefinedProperties>
+    </LayoutObject>
+    <ComposerMapGrid name="Kilometre frame" uuid="{ddaaa3ff-5bb1-41c5-8d36-716f32f5d633}" show="1" gridStyle="3" gridFrameStyle="3" intervalX="1000" intervalY="1000" offsetX="0" offsetY="0" unit="0" gridFrameWidth="4.622" gridFrameMargin="0.000" gridFramePenThickness="0.354" gridFramePenColor="26,24,23,255" gridFrameSideFlags="15" frameFillColor1="255,255,255,255" frameFillColor2="26,24,23,255" showAnnotation="1" annotationFormat="8" annotationExpression="lpad(to_string(round(@grid_number / 1000) % 100), 2, '0')" annotationPrecision="0" frameAnnotationDistance="0.982" crossLength="3" blendMode="0" leftFrameDivisions="0" rightFrameDivisions="0" topFrameDivisions="0" bottomFrameDivisions="0" position="3" rotatedTicksEnabled="0" rotatedAnnotationsEnabled="0" minimumIntervalWidth="50" maximumIntervalWidth="100" intervalUnits="0" leftAnnotationPosition="1" leftAnnotationDirection="0" leftAnnotationDisplay="1" rightAnnotationPosition="1" rightAnnotationDirection="0" rightAnnotationDisplay="1" topAnnotationPosition="1" topAnnotationDirection="0" topAnnotationDisplay="2" bottomAnnotationPosition="1" bottomAnnotationDirection="0" bottomAnnotationDisplay="2">
+      <spatialrefsys nativeFormat="Wkt">
+        <proj4>+proj=utm +zone=35 +datum=WGS84 +units=m +no_defs</proj4>
+        <authid>EPSG:32635</authid>
+      </spatialrefsys>
+      <text-style fontFamily="Old Standard TT" fontSize="13.37" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Regular" fontLetterSpacing="0.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
+        <families />
+        <text-buffer bufferDraw="0" bufferSize="0" bufferSizeUnits="MM" bufferColor="255,255,255,255" bufferOpacity="1" bufferNoFill="1" bufferJoinStyle="128" />
+      </text-style>
+    </ComposerMapGrid>
+  </LayoutItem>
+</Layout>

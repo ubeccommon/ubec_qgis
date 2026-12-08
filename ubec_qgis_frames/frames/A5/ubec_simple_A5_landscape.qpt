@@ -1,0 +1,84 @@
+<Layout name="UBEC simple A5 landscape" units="mm" printResolution="300" worldFileMap="">
+  <PageCollection>
+    <LayoutItem type="65638" uuid="{aadab406-9a3d-4f3c-a97b-f384768983b5}" position="0.000,0.000,mm" positionOnPage="0.000,0.000,mm" size="210.000,148.000,mm" zValue="0" referencePoint="0" visibility="1" opacity="1" frame="false" background="true" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="" groupUuid="">
+      <FrameColor red="0" green="0" blue="0" alpha="255" />
+      <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+      <symbol type="fill" name="" alpha="1" clip_to_extent="1" force_rhr="0">
+        <layer class="SimpleFill" enabled="1" pass="0" locked="0">
+          <Option type="Map">
+            <Option type="QString" name="color" value="255,255,255,255" />
+            <Option type="QString" name="style" value="solid" />
+            <Option type="QString" name="outline_style" value="no" />
+          </Option>
+        </layer>
+      </symbol>
+    </LayoutItem>
+    <GuideCollection visible="1" />
+  </PageCollection>
+  <ProjectStyleSettings />
+  <LayoutItem type="65639" uuid="{f02f7de4-b862-4d43-9e16-02b376369e5a}" position="4.783,12.527,mm" positionOnPage="4.783,12.527,mm" size="200.434,115.202,mm" zValue="1" referencePoint="0" visibility="1" opacity="1" frame="true" background="true" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.296,mm" frameJoinStyle="miter" positionLock="false" id="Map" groupUuid="" keepLayerSet="false" drawCanvasItems="true" mapRotation="0" followPreset="false" followPresetName="" labelMargin="0,mm" mapFlags="1" isTemporal="0">
+    <FrameColor red="0" green="0" blue="0" alpha="255" />
+    <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+    <Extent xmin="329989.154" ymin="5333119.957" xmax="340010.846" ymax="5338880.043" />
+    <crs>
+      <spatialrefsys nativeFormat="Wkt">
+        <proj4>+proj=utm +zone=35 +datum=WGS84 +units=m +no_defs</proj4>
+        <authid>EPSG:32635</authid>
+      </spatialrefsys>
+    </crs>
+    <LayerSet />
+  </LayoutItem>
+  <LayoutItem type="65641" uuid="{a81da4a8-b838-462f-805f-67d07e806107}" position="4.783,2.961,mm" positionOnPage="4.783,2.961,mm" size="200.434,6.696,mm" zValue="10" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Title" groupUuid="" labelText="Title of the map" htmlState="0" marginX="0" marginY="0" halign="4" valign="32">
+    <FrameColor red="0" green="0" blue="0" alpha="255" />
+    <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+    <text-style fontFamily="DejaVu Sans" fontSize="13.56" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="75" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Bold " fontLetterSpacing="0.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
+      <families />
+      <text-buffer bufferDraw="0" bufferSize="0" bufferSizeUnits="MM" bufferColor="255,255,255,255" bufferOpacity="1" bufferNoFill="1" bufferJoinStyle="128" />
+    </text-style>
+  </LayoutItem>
+  <LayoutItem type="65641" uuid="{c8ba74a0-f4e2-4531-abbd-73526a091596}" position="4.783,8.427,mm" positionOnPage="4.783,8.427,mm" size="200.434,4.145,mm" zValue="11" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Subtitle" groupUuid="" labelText="What the map shows" htmlState="0" marginX="0" marginY="0" halign="4" valign="32">
+    <FrameColor red="0" green="0" blue="0" alpha="255" />
+    <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+    <text-style fontFamily="DejaVu Sans" fontSize="8.39" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Regular" fontLetterSpacing="0.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
+      <families />
+      <text-buffer bufferDraw="0" bufferSize="0" bufferSizeUnits="MM" bufferColor="255,255,255,255" bufferOpacity="1" bufferNoFill="1" bufferJoinStyle="128" />
+    </text-style>
+  </LayoutItem>
+  <LayoutItem type="65646" uuid="{39382403-6698-4a0f-b06d-9e10bebba51e}" position="4.783,130.690,mm" positionOnPage="4.783,130.690,mm" size="33.666,4.738,mm" zValue="12" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Scale bar" groupUuid="" mapUuid="{f02f7de4-b862-4d43-9e16-02b376369e5a}" method="1" style="Line Ticks Up" unitType="km" unitLabel="km" numMapUnitsPerScaleBarUnit="1000" numSegments="1" numSegmentsLeft="0" numUnitsPerSegment="1000" segmentSizeMode="0" segmentMillimeters="20.000" height="1.594" outlineWidth="0.182" labelBarSpace="0.911" boxContentSpace="0" alignment="0" lineJoinStyle="miter" lineCapStyle="square" numSubdivisions="1" subdivisionsHeight="1.5" labelVerticalPlacement="0" labelHorizontalPlacement="0" minBarWidth="10" maxBarWidth="200">
+    <FrameColor red="0" green="0" blue="0" alpha="255" />
+    <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+    <text-style fontFamily="DejaVu Sans" fontSize="5.17" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Regular" fontLetterSpacing="0.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
+      <families />
+      <text-buffer bufferDraw="0" bufferSize="0" bufferSizeUnits="MM" bufferColor="255,255,255,255" bufferOpacity="1" bufferNoFill="1" bufferJoinStyle="128" />
+    </text-style>
+  </LayoutItem>
+  <LayoutItem type="65641" uuid="{8a85389a-1b2e-4394-b86e-e96af29f6036}" position="84.957,130.690,mm" positionOnPage="84.957,130.690,mm" size="120.260,5.922,mm" zValue="13" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Sources" groupUuid="" labelText="Data: © OpenStreetMap contributors (ODbL). Made by the UBEC cartographer." htmlState="0" marginX="0" marginY="0" halign="2" valign="32">
+    <FrameColor red="0" green="0" blue="0" alpha="255" />
+    <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+    <text-style fontFamily="DejaVu Sans" fontSize="5.17" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Regular" fontLetterSpacing="0.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
+      <families />
+      <text-buffer bufferDraw="0" bufferSize="0" bufferSizeUnits="MM" bufferColor="255,255,255,255" bufferOpacity="1" bufferNoFill="1" bufferJoinStyle="128" />
+    </text-style>
+  </LayoutItem>
+  <LayoutItem type="65640" uuid="{002dbc2c-d864-4d34-a392-4b570f5223f6}" position="195.651,17.310,mm" positionOnPage="195.651,17.310,mm" size="4.783,7.744,mm" zValue="14" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="North arrow" groupUuid="" file=":/images/north_arrows/layout_default_north_arrow.svg" mapUuid="{f02f7de4-b862-4d43-9e16-02b376369e5a}" northMode="0" northOffset="0" anchorPoint="4" mode="0" resizeMode="0" pictureRotation="0" pictureWidth="4.783" pictureHeight="7.744" svgFillColor="26,24,23,255" svgBorderColor="26,24,23,255" svgBorderWidth="0.2">
+    <FrameColor red="0" green="0" blue="0" alpha="255" />
+    <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+  </LayoutItem>
+  <LayoutItem type="65643" uuid="{acde1f1f-4976-47d7-9f63-35fe789e17c7}" position="0.091,0.091,mm" positionOnPage="0.091,0.091,mm" size="209.818,147.818,mm" zValue="15" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Sheet line" groupUuid="" shapeType="1" cornerRadiusMeasure="0,mm">
+    <FrameColor red="0" green="0" blue="0" alpha="255" />
+    <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+    <symbol type="fill" name="" alpha="1" clip_to_extent="1" force_rhr="0">
+      <layer class="SimpleFill" enabled="1" pass="0" locked="0">
+        <Option type="Map">
+          <Option type="QString" name="color" value="0,0,0,0" />
+          <Option type="QString" name="style" value="no" />
+          <Option type="QString" name="outline_color" value="0,0,0,255" />
+          <Option type="QString" name="outline_width" value="0.182" />
+          <Option type="QString" name="outline_width_unit" value="MM" />
+          <Option type="QString" name="outline_style" value="solid" />
+          <Option type="QString" name="joinstyle" value="miter" />
+        </Option>
+      </layer>
+    </symbol>
+  </LayoutItem>
+</Layout>

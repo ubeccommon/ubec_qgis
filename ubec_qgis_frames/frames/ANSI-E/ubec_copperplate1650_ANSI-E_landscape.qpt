@@ -1,0 +1,129 @@
+<Layout name="UBEC Copperplate 1650 ANSI-E landscape" units="mm" printResolution="300" worldFileMap="">
+  <PageCollection>
+    <LayoutItem type="65638" uuid="{d69a94f7-ef03-4e55-bdb6-14e08e0bd1e1}" position="0.000,0.000,mm" positionOnPage="0.000,0.000,mm" size="1117.600,863.600,mm" zValue="0" referencePoint="0" visibility="1" opacity="1" frame="false" background="true" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="" groupUuid="">
+      <FrameColor red="0" green="0" blue="0" alpha="255" />
+      <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+      <symbol type="fill" name="" alpha="1" clip_to_extent="1" force_rhr="0">
+        <layer class="SimpleFill" enabled="1" pass="0" locked="0">
+          <Option type="Map">
+            <Option type="QString" name="color" value="255,255,255,255" />
+            <Option type="QString" name="style" value="solid" />
+            <Option type="QString" name="outline_style" value="no" />
+          </Option>
+        </layer>
+      </symbol>
+    </LayoutItem>
+    <GuideCollection visible="1" />
+  </PageCollection>
+  <ProjectStyleSettings />
+  <LayoutItem type="65639" uuid="{450088ba-1301-43e2-bc12-684d387f21fd}" position="90.532,90.532,mm" positionOnPage="90.532,90.532,mm" size="936.536,666.927,mm" zValue="1" referencePoint="0" visibility="1" opacity="1" frame="true" background="true" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.728,mm" frameJoinStyle="miter" positionLock="false" id="Map" groupUuid="" keepLayerSet="false" drawCanvasItems="true" mapRotation="0" followPreset="false" followPresetName="" labelMargin="0,mm" mapFlags="1" isTemporal="0">
+    <FrameColor red="0" green="0" blue="0" alpha="255" />
+    <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+    <Extent xmin="311586.592" ymin="5319326.816" xmax="358413.408" ymax="5352673.184" />
+    <crs>
+      <spatialrefsys nativeFormat="Wkt">
+        <proj4>+proj=utm +zone=35 +datum=WGS84 +units=m +no_defs</proj4>
+        <authid>EPSG:32635</authid>
+      </spatialrefsys>
+    </crs>
+    <LayerSet />
+  </LayoutItem>
+  <LayoutItem type="65643" uuid="{119d742d-a567-4e80-a3ed-6c9a559977bf}" position="81.687,81.687,mm" positionOnPage="81.687,81.687,mm" size="954.226,684.618,mm" zValue="5" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Inner line" groupUuid="" shapeType="1" cornerRadiusMeasure="0,mm">
+    <FrameColor red="0" green="0" blue="0" alpha="255" />
+    <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+    <symbol type="fill" name="" alpha="1" clip_to_extent="1" force_rhr="0">
+      <layer class="SimpleFill" enabled="1" pass="0" locked="0">
+        <Option type="Map">
+          <Option type="QString" name="color" value="0,0,0,0" />
+          <Option type="QString" name="style" value="no" />
+          <Option type="QString" name="outline_color" value="0,0,0,255" />
+          <Option type="QString" name="outline_width" value="0.364" />
+          <Option type="QString" name="outline_width_unit" value="MM" />
+          <Option type="QString" name="outline_style" value="solid" />
+          <Option type="QString" name="joinstyle" value="miter" />
+        </Option>
+      </layer>
+    </symbol>
+  </LayoutItem>
+  <LayoutItem type="65643" uuid="{99249ad8-187a-4c12-ba76-e092681102e5}" position="73.882,73.882,mm" positionOnPage="73.882,73.882,mm" size="969.835,700.226,mm" zValue="5" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Heavy line" groupUuid="" shapeType="1" cornerRadiusMeasure="0,mm">
+    <FrameColor red="0" green="0" blue="0" alpha="255" />
+    <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+    <symbol type="fill" name="" alpha="1" clip_to_extent="1" force_rhr="0">
+      <layer class="SimpleFill" enabled="1" pass="0" locked="0">
+        <Option type="Map">
+          <Option type="QString" name="color" value="0,0,0,0" />
+          <Option type="QString" name="style" value="no" />
+          <Option type="QString" name="outline_color" value="0,0,0,255" />
+          <Option type="QString" name="outline_width" value="1.353" />
+          <Option type="QString" name="outline_width_unit" value="MM" />
+          <Option type="QString" name="outline_style" value="solid" />
+          <Option type="QString" name="joinstyle" value="miter" />
+        </Option>
+      </layer>
+    </symbol>
+  </LayoutItem>
+  <LayoutItem type="65641" uuid="{e3f0a857-0124-48b1-82d6-8b3bed24bb83}" position="90.532,48.908,mm" positionOnPage="90.532,48.908,mm" size="936.536,17.690,mm" zValue="10" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Septentrion" groupUuid="" labelText="SEPTENTRION" htmlState="0" marginX="0" marginY="0" halign="4" valign="128">
+    <FrameColor red="0" green="0" blue="0" alpha="255" />
+    <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+    <text-style fontFamily="IM FELL English" fontSize="35.40" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Regular" fontLetterSpacing="42.48" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
+      <families />
+      <text-buffer bufferDraw="0" bufferSize="0" bufferSizeUnits="MM" bufferColor="255,255,255,255" bufferOpacity="1" bufferNoFill="1" bufferJoinStyle="128" />
+    </text-style>
+  </LayoutItem>
+  <LayoutItem type="65641" uuid="{be5cc2ac-59a3-4560-88bc-f53c15400978}" position="90.532,776.190,mm" positionOnPage="90.532,776.190,mm" size="936.536,17.690,mm" zValue="10" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Midy" groupUuid="" labelText="MIDY" htmlState="0" marginX="0" marginY="0" halign="4" valign="128">
+    <FrameColor red="0" green="0" blue="0" alpha="255" />
+    <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+    <text-style fontFamily="IM FELL English" fontSize="35.40" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Regular" fontLetterSpacing="42.48" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
+      <families />
+      <text-buffer bufferDraw="0" bufferSize="0" bufferSizeUnits="MM" bufferColor="255,255,255,255" bufferOpacity="1" bufferNoFill="1" bufferJoinStyle="128" />
+    </text-style>
+  </LayoutItem>
+  <LayoutItem type="65641" uuid="{c496f100-c8a7-49c1-a2ac-0f336e9f46d5}" position="55.672,757.459,mm" positionOnPage="55.672,757.459,mm" size="666.927,17.690,mm" zValue="10" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="-90" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Occident" groupUuid="" labelText="OCCIDENT" htmlState="0" marginX="0" marginY="0" halign="4" valign="128">
+    <FrameColor red="0" green="0" blue="0" alpha="255" />
+    <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+    <text-style fontFamily="IM FELL English" fontSize="35.40" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Regular" fontLetterSpacing="42.48" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
+      <families />
+      <text-buffer bufferDraw="0" bufferSize="0" bufferSizeUnits="MM" bufferColor="255,255,255,255" bufferOpacity="1" bufferNoFill="1" bufferJoinStyle="128" />
+    </text-style>
+  </LayoutItem>
+  <LayoutItem type="65641" uuid="{1baa0dfa-c607-456a-bf2b-b21b7710fd6e}" position="1048.400,757.459,mm" positionOnPage="1048.400,757.459,mm" size="666.927,17.690,mm" zValue="10" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="-90" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Orient" groupUuid="" labelText="ORIENT" htmlState="0" marginX="0" marginY="0" halign="4" valign="128">
+    <FrameColor red="0" green="0" blue="0" alpha="255" />
+    <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+    <text-style fontFamily="IM FELL English" fontSize="35.40" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Regular" fontLetterSpacing="42.48" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
+      <families />
+      <text-buffer bufferDraw="0" bufferSize="0" bufferSizeUnits="MM" bufferColor="255,255,255,255" bufferOpacity="1" bufferNoFill="1" bufferJoinStyle="128" />
+    </text-style>
+  </LayoutItem>
+  <LayoutItem type="65640" uuid="{f8079b33-7ab8-4c90-9a78-3cc9b606a2d2}" position="97.296,587.322,mm" positionOnPage="97.296,587.322,mm" size="300.732,163.374,mm" zValue="20" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Cartouche" groupUuid="" file="base64:PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAuNzMybW0iIGhlaWdodD0iMTYzLjM3NG1tIiB2aWV3Qm94PSIwIDAgNTc4LjAwMCAzMTQuMDAwIj4KPHBhdGggZD0iTTUzNy41MiAzMTIuMDBMNTM4LjEwIDMwNS4zMkw1MzkuODQgMjk4Ljg0TDU0Mi42OCAyOTIuNzZMNTQ2LjUyIDI4Ny4yN0w1NTEuMjcgMjgyLjUyTDU1Ni43NiAyNzguNjhMNTYyLjg0IDI3NS44NEw1NjkuMzIgMjc0LjEwTDU3Ni4wMCAyNzMuNTJMNTc2LjAwIDQwLjQ4TDU2OS4zMiAzOS45MEw1NjIuODQgMzguMTZMNTU2Ljc2IDM1LjMyTDU1MS4yNyAzMS40OEw1NDYuNTIgMjYuNzNMNTQyLjY4IDIxLjI0TDUzOS44NCAxNS4xNkw1MzguMTAgOC42OEw1MzcuNTIgMi4wMEw0MC40OCAyLjAwTDM5LjkwIDguNjhMMzguMTYgMTUuMTZMMzUuMzIgMjEuMjRMMzEuNDggMjYuNzNMMjYuNzMgMzEuNDhMMjEuMjQgMzUuMzJMMTUuMTYgMzguMTZMOC42OCAzOS45MEwyLjAwIDQwLjQ4TDIuMDAgMjczLjUyTDguNjggMjc0LjEwTDE1LjE2IDI3NS44NEwyMS4yNCAyNzguNjhMMjYuNzMgMjgyLjUyTDMxLjQ4IDI4Ny4yN0wzNS4zMiAyOTIuNzZMMzguMTYgMjk4Ljg0TDM5LjkwIDMwNS4zMkw0MC40OCAzMTIuMDBaIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTUzMC41MiAzMDUuMDBMNTMxLjEwIDI5OC4zMkw1MzIuODQgMjkxLjg0TDUzNS42OCAyODUuNzZMNTM5LjUyIDI4MC4yN0w1NDQuMjcgMjc1LjUyTDU0OS43NiAyNzEuNjhMNTU1Ljg0IDI2OC44NEw1NjIuMzIgMjY3LjEwTDU2OS4wMCAyNjYuNTJMNTY5LjAwIDQ3LjQ4TDU2Mi4zMiA0Ni45MEw1NTUuODQgNDUuMTZMNTQ5Ljc2IDQyLjMyTDU0NC4yNyAzOC40OEw1MzkuNTIgMzMuNzNMNTM1LjY4IDI4LjI0TDUzMi44NCAyMi4xNkw1MzEuMTAgMTUuNjhMNTMwLjUyIDkuMDBMNDcuNDggOS4wMEw0Ni45MCAxNS42OEw0NS4xNiAyMi4xNkw0Mi4zMiAyOC4yNEwzOC40OCAzMy43M0wzMy43MyAzOC40OEwyOC4yNCA0Mi4zMkwyMi4xNiA0NS4xNkwxNS42OCA0Ni45MEw5LjAwIDQ3LjQ4TDkuMDAgMjY2LjUyTDE1LjY4IDI2Ny4xMEwyMi4xNiAyNjguODRMMjguMjQgMjcxLjY4TDMzLjczIDI3NS41MkwzOC40OCAyODAuMjdMNDIuMzIgMjg1Ljc2TDQ1LjE2IDI5MS44NEw0Ni45MCAyOTguMzJMNDcuNDggMzA1LjAwWiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjIuMiIvPgo8cGF0aCBkPSJNNTIzLjUyIDI5OC4wMEw1MjQuMTAgMjkxLjMyTDUyNS44NCAyODQuODRMNTI4LjY4IDI3OC43Nkw1MzIuNTIgMjczLjI3TDUzNy4yNyAyNjguNTJMNTQyLjc2IDI2NC42OEw1NDguODQgMjYxLjg0TDU1NS4zMiAyNjAuMTBMNTYyLjAwIDI1OS41Mkw1NjIuMDAgNTQuNDhMNTU1LjMyIDUzLjkwTDU0OC44NCA1Mi4xNkw1NDIuNzYgNDkuMzJMNTM3LjI3IDQ1LjQ4TDUzMi41MiA0MC43M0w1MjguNjggMzUuMjRMNTI1Ljg0IDI5LjE2TDUyNC4xMCAyMi42OEw1MjMuNTIgMTYuMDBMNTQuNDggMTYuMDBMNTMuOTAgMjIuNjhMNTIuMTYgMjkuMTZMNDkuMzIgMzUuMjRMNDUuNDggNDAuNzNMNDAuNzMgNDUuNDhMMzUuMjQgNDkuMzJMMjkuMTYgNTIuMTZMMjIuNjggNTMuOTBMMTYuMDAgNTQuNDhMMTYuMDAgMjU5LjUyTDIyLjY4IDI2MC4xMEwyOS4xNiAyNjEuODRMMzUuMjQgMjY0LjY4TDQwLjczIDI2OC41Mkw0NS40OCAyNzMuMjdMNDkuMzIgMjc4Ljc2TDUyLjE2IDI4NC44NEw1My45MCAyOTEuMzJMNTQuNDggMjk4LjAwWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjAuNyIvPgo8L3N2Zz4K" mode="0" resizeMode="1" anchorPoint="4" pictureRotation="0" pictureWidth="300.732" pictureHeight="163.374" svgFillColor="0,0,0,255" svgBorderColor="0,0,0,255" svgBorderWidth="0" northMode="0" northOffset="0" mapUuid="">
+    <FrameColor red="0" green="0" blue="0" alpha="255" />
+    <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+  </LayoutItem>
+  <LayoutItem type="65641" uuid="{77b16e8a-c3fc-48e0-83ab-0d183bd3c263}" position="117.587,601.370,mm" positionOnPage="117.587,601.370,mm" size="260.149,106.141,mm" zValue="21" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Title" groupUuid="" labelText="CARTE&#10;de la contrée&#10;dessinée à la manière de 1650&#10;sur des données de 2026" htmlState="0" marginX="0" marginY="0" halign="4" valign="32">
+    <FrameColor red="0" green="0" blue="0" alpha="255" />
+    <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+    <text-style fontFamily="IM FELL English" fontSize="30.97" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Regular" fontLetterSpacing="0.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
+      <families />
+      <text-buffer bufferDraw="0" bufferSize="0" bufferSizeUnits="MM" bufferColor="255,255,255,255" bufferOpacity="1" bufferNoFill="1" bufferJoinStyle="128" />
+    </text-style>
+  </LayoutItem>
+  <LayoutItem type="65646" uuid="{45f5d0e6-6e80-4289-b464-bdb25f35c976}" position="197.662,709.592,mm" positionOnPage="197.662,709.592,mm" size="131.218,20.292,mm" zValue="22" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Scale bar" groupUuid="" mapUuid="{450088ba-1301-43e2-bc12-684d387f21fd}" method="1" style="Single Box" unitType="km" unitLabel="km" numMapUnitsPerScaleBarUnit="1000" numSegments="4" numSegmentsLeft="0" numUnitsPerSegment="1250" segmentSizeMode="0" segmentMillimeters="25.000" height="3.642" outlineWidth="0.416" labelBarSpace="2.081" boxContentSpace="0" alignment="0" lineJoinStyle="miter" lineCapStyle="square" numSubdivisions="1" subdivisionsHeight="1.5" labelVerticalPlacement="0" labelHorizontalPlacement="0" minBarWidth="10" maxBarWidth="200">
+    <FrameColor red="0" green="0" blue="0" alpha="255" />
+    <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+    <text-style fontFamily="IM FELL English" fontSize="22.12" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="1" forcedBold="0" forcedItalic="0" namedStyle="Italic" fontLetterSpacing="0.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
+      <families />
+      <text-buffer bufferDraw="0" bufferSize="0" bufferSizeUnits="MM" bufferColor="255,255,255,255" bufferOpacity="1" bufferNoFill="1" bufferJoinStyle="128" />
+    </text-style>
+  </LayoutItem>
+  <LayoutItem type="65640" uuid="{b6263543-a4d1-43b1-851f-49fa3ddf6c97}" position="870.479,127.161,mm" positionOnPage="870.479,127.161,mm" size="132.780,132.780,mm" zValue="23" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Wind rose" groupUuid="" file="base64:PHN2ZyB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgd2lkdGg9IjI1NS4ycHQiIGhlaWdodD0iMjU1LjJwdCIgdmlld0JveD0iMCAwIDI1NS4yIDI1NS4yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSI+CiA8bWV0YWRhdGE+CiAgPHJkZjpSREYgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIiB4bWxuczpjYz0iaHR0cDovL2NyZWF0aXZlY29tbW9ucy5vcmcvbnMjIiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPgogICA8Y2M6V29yaz4KICAgIDxkYzp0eXBlIHJkZjpyZXNvdXJjZT0iaHR0cDovL3B1cmwub3JnL2RjL2RjbWl0eXBlL1N0aWxsSW1hZ2UiLz4KICAgIDxkYzpkYXRlPjIwMjYtMTItMDhUMDg6MjQ6NDYuMjk3NTEyPC9kYzpkYXRlPgogICAgPGRjOmZvcm1hdD5pbWFnZS9zdmcreG1sPC9kYzpmb3JtYXQ+CiAgICA8ZGM6Y3JlYXRvcj4KICAgICA8Y2M6QWdlbnQ+CiAgICAgIDxkYzp0aXRsZT5NYXRwbG90bGliIHYzLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvPC9kYzp0aXRsZT4KICAgICA8L2NjOkFnZW50PgogICAgPC9kYzpjcmVhdG9yPgogICA8L2NjOldvcms+CiAgPC9yZGY6UkRGPgogPC9tZXRhZGF0YT4KIDxkZWZzPgogIDxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyI+KntzdHJva2UtbGluZWpvaW46IHJvdW5kOyBzdHJva2UtbGluZWNhcDogYnV0dH08L3N0eWxlPgogPC9kZWZzPgogPGcgaWQ9ImZpZ3VyZV8xIj4KICA8ZyBpZD0icGF0Y2hfMSI+CiAgIDxwYXRoIGQ9Ik0gMCAyNTUuMiAKTCAyNTUuMiAyNTUuMiAKTCAyNTUuMiAwIApMIDAgMCAKTCAwIDI1NS4yIAp6CiIgc3R5bGU9ImZpbGw6IG5vbmU7IG9wYWNpdHk6IDAiLz4KICA8L2c+CiAgPGcgaWQ9ImF4ZXNfMSI+CiAgIDxnIGlkPSJwYXRjaF8yIj4KICAgIDxwYXRoIGQ9Ik0gMTI3LjYgMTgyLjE2IApDIDE0Mi4wNjk0ODEgMTgyLjE2IDE1NS45NDgyNzggMTc2LjQxMTIxNCAxNjYuMTc5NzQ2IDE2Ni4xNzk3NDYgCkMgMTc2LjQxMTIxNCAxNTUuOTQ4Mjc4IDE4Mi4xNiAxNDIuMDY5NDgxIDE4Mi4xNiAxMjcuNiAKQyAxODIuMTYgMTEzLjEzMDUxOSAxNzYuNDExMjE0IDk5LjI1MTcyMiAxNjYuMTc5NzQ2IDg5LjAyMDI1NCAKQyAxNTUuOTQ4Mjc4IDc4Ljc4ODc4NiAxNDIuMDY5NDgxIDczLjA0IDEyNy42IDczLjA0IApDIDExMy4xMzA1MTkgNzMuMDQgOTkuMjUxNzIyIDc4Ljc4ODc4NiA4OS4wMjAyNTQgODkuMDIwMjU0IApDIDc4Ljc4ODc4NiA5OS4yNTE3MjIgNzMuMDQgMTEzLjEzMDUxOSA3My4wNCAxMjcuNiAKQyA3My4wNCAxNDIuMDY5NDgxIDc4Ljc4ODc4NiAxNTUuOTQ4Mjc4IDg5LjAyMDI1NCAxNjYuMTc5NzQ2IApDIDk5LjI1MTcyMiAxNzYuNDExMjE0IDExMy4xMzA1MTkgMTgyLjE2IDEyNy42IDE4Mi4xNiAKTCAxMjcuNiAxODIuMTYgCnoKIiBjbGlwLXBhdGg9InVybCgjcDRlNjEzZjU4NDEpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMDAwMDAwOyBzdHJva2Utd2lkdGg6IDAuODsgc3Ryb2tlLWxpbmVqb2luOiBtaXRlciIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF8zIj4KICAgIDxwYXRoIGQ9Ik0gMTI3LjYgMTc4LjY0IApDIDE0MS4xMzU5NjYgMTc4LjY0IDE1NC4xMTkzNTcgMTczLjI2MjEwNCAxNjMuNjkwNzMgMTYzLjY5MDczIApDIDE3My4yNjIxMDQgMTU0LjExOTM1NyAxNzguNjQgMTQxLjEzNTk2NiAxNzguNjQgMTI3LjYgCkMgMTc4LjY0IDExNC4wNjQwMzQgMTczLjI2MjEwNCAxMDEuMDgwNjQzIDE2My42OTA3MyA5MS41MDkyNyAKQyAxNTQuMTE5MzU3IDgxLjkzNzg5NiAxNDEuMTM1OTY2IDc2LjU2IDEyNy42IDc2LjU2IApDIDExNC4wNjQwMzQgNzYuNTYgMTAxLjA4MDY0MyA4MS45Mzc4OTYgOTEuNTA5MjcgOTEuNTA5MjcgCkMgODEuOTM3ODk2IDEwMS4wODA2NDMgNzYuNTYgMTE0LjA2NDAzNCA3Ni41NiAxMjcuNiAKQyA3Ni41NiAxNDEuMTM1OTY2IDgxLjkzNzg5NiAxNTQuMTE5MzU3IDkxLjUwOTI3IDE2My42OTA3MyAKQyAxMDEuMDgwNjQzIDE3My4yNjIxMDQgMTE0LjA2NDAzNCAxNzguNjQgMTI3LjYgMTc4LjY0IApMIDEyNy42IDE3OC42NCAKegoiIGNsaXAtcGF0aD0idXJsKCNwNGU2MTNmNTg0MSkiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICMwMDAwMDA7IHN0cm9rZS13aWR0aDogMC41OyBzdHJva2UtbGluZWpvaW46IG1pdGVyIi8+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzQiPgogICAgPHBhdGggZD0iTSAxMjcuNiAxMjcuNiAKTCAxMTMuNzc4NzYyIDEyMS44NzUwNTYgCkwgOTAuMjY0NzYyIDkwLjI2NDc2MiAKegoiIGNsaXAtcGF0aD0idXJsKCNwNGU2MTNmNTg0MSkiIHN0eWxlPSJzdHJva2U6ICMwMDAwMDA7IHN0cm9rZS13aWR0aDogMC43OyBzdHJva2UtbGluZWpvaW46IG1pdGVyIi8+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzUiPgogICAgPHBhdGggZD0iTSAxMjcuNiAxMjcuNiAKTCAxMjEuODc1MDU2IDExMy43Nzg3NjIgCkwgOTAuMjY0NzYyIDkwLjI2NDc2MiAKegoiIGNsaXAtcGF0aD0idXJsKCNwNGU2MTNmNTg0MSkiIHN0eWxlPSJmaWxsOiAjZmZmZmZmOyBzdHJva2U6ICMwMDAwMDA7IHN0cm9rZS13aWR0aDogMC43OyBzdHJva2UtbGluZWpvaW46IG1pdGVyIi8+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzYiPgogICAgPHBhdGggZD0iTSAxMjcuNiAxMjcuNiAKTCAxMjEuODc1MDU2IDE0MS40MjEyMzggCkwgOTAuMjY0NzYyIDE2NC45MzUyMzggCnoKIiBjbGlwLXBhdGg9InVybCgjcDRlNjEzZjU4NDEpIiBzdHlsZT0ic3Ryb2tlOiAjMDAwMDAwOyBzdHJva2Utd2lkdGg6IDAuNzsgc3Ryb2tlLWxpbmVqb2luOiBtaXRlciIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF83Ij4KICAgIDxwYXRoIGQ9Ik0gMTI3LjYgMTI3LjYgCkwgMTEzLjc3ODc2MiAxMzMuMzI0OTQ0IApMIDkwLjI2NDc2MiAxNjQuOTM1MjM4IAp6CiIgY2xpcC1wYXRoPSJ1cmwoI3A0ZTYxM2Y1ODQxKSIgc3R5bGU9ImZpbGw6ICNmZmZmZmY7IHN0cm9rZTogIzAwMDAwMDsgc3Ryb2tlLXdpZHRoOiAwLjc7IHN0cm9rZS1saW5lam9pbjogbWl0ZXIiLz4KICAgPC9nPgogICA8ZyBpZD0icGF0Y2hfOCI+CiAgICA8cGF0aCBkPSJNIDEyNy42IDEyNy42IApMIDE0MS40MjEyMzggMTMzLjMyNDk0NCAKTCAxNjQuOTM1MjM4IDE2NC45MzUyMzggCnoKIiBjbGlwLXBhdGg9InVybCgjcDRlNjEzZjU4NDEpIiBzdHlsZT0ic3Ryb2tlOiAjMDAwMDAwOyBzdHJva2Utd2lkdGg6IDAuNzsgc3Ryb2tlLWxpbmVqb2luOiBtaXRlciIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF85Ij4KICAgIDxwYXRoIGQ9Ik0gMTI3LjYgMTI3LjYgCkwgMTMzLjMyNDk0NCAxNDEuNDIxMjM4IApMIDE2NC45MzUyMzggMTY0LjkzNTIzOCAKegoiIGNsaXAtcGF0aD0idXJsKCNwNGU2MTNmNTg0MSkiIHN0eWxlPSJmaWxsOiAjZmZmZmZmOyBzdHJva2U6ICMwMDAwMDA7IHN0cm9rZS13aWR0aDogMC43OyBzdHJva2UtbGluZWpvaW46IG1pdGVyIi8+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzEwIj4KICAgIDxwYXRoIGQ9Ik0gMTI3LjYgMTI3LjYgCkwgMTMzLjMyNDk0NCAxMTMuNzc4NzYyIApMIDE2NC45MzUyMzggOTAuMjY0NzYyIAp6CiIgY2xpcC1wYXRoPSJ1cmwoI3A0ZTYxM2Y1ODQxKSIgc3R5bGU9InN0cm9rZTogIzAwMDAwMDsgc3Ryb2tlLXdpZHRoOiAwLjc7IHN0cm9rZS1saW5lam9pbjogbWl0ZXIiLz4KICAgPC9nPgogICA8ZyBpZD0icGF0Y2hfMTEiPgogICAgPHBhdGggZD0iTSAxMjcuNiAxMjcuNiAKTCAxNDEuNDIxMjM4IDEyMS44NzUwNTYgCkwgMTY0LjkzNTIzOCA5MC4yNjQ3NjIgCnoKIiBjbGlwLXBhdGg9InVybCgjcDRlNjEzZjU4NDEpIiBzdHlsZT0iZmlsbDogI2ZmZmZmZjsgc3Ryb2tlOiAjMDAwMDAwOyBzdHJva2Utd2lkdGg6IDAuNzsgc3Ryb2tlLWxpbmVqb2luOiBtaXRlciIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF8xMiI+CiAgICA8cGF0aCBkPSJNIDEyNy42IDEyNy42IApMIDEyMS44NzUwNTYgMTEzLjc3ODc2MiAKTCAxMjcuNiAzOS42IAp6CiIgY2xpcC1wYXRoPSJ1cmwoI3A0ZTYxM2Y1ODQxKSIgc3R5bGU9InN0cm9rZTogIzAwMDAwMDsgc3Ryb2tlLXdpZHRoOiAwLjc7IHN0cm9rZS1saW5lam9pbjogbWl0ZXIiLz4KICAgPC9nPgogICA8ZyBpZD0icGF0Y2hfMTMiPgogICAgPHBhdGggZD0iTSAxMjcuNiAxMjcuNiAKTCAxMzMuMzI0OTQ0IDExMy43Nzg3NjIgCkwgMTI3LjYgMzkuNiAKegoiIGNsaXAtcGF0aD0idXJsKCNwNGU2MTNmNTg0MSkiIHN0eWxlPSJmaWxsOiAjZmZmZmZmOyBzdHJva2U6ICMwMDAwMDA7IHN0cm9rZS13aWR0aDogMC43OyBzdHJva2UtbGluZWpvaW46IG1pdGVyIi8+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzE0Ij4KICAgIDxwYXRoIGQ9Ik0gMTI3LjYgMTI3LjYgCkwgMTEzLjc3ODc2MiAxMzMuMzI0OTQ0IApMIDM5LjYgMTI3LjYgCnoKIiBjbGlwLXBhdGg9InVybCgjcDRlNjEzZjU4NDEpIiBzdHlsZT0ic3Ryb2tlOiAjMDAwMDAwOyBzdHJva2Utd2lkdGg6IDAuNzsgc3Ryb2tlLWxpbmVqb2luOiBtaXRlciIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF8xNSI+CiAgICA8cGF0aCBkPSJNIDEyNy42IDEyNy42IApMIDExMy43Nzg3NjIgMTIxLjg3NTA1NiAKTCAzOS42IDEyNy42IAp6CiIgY2xpcC1wYXRoPSJ1cmwoI3A0ZTYxM2Y1ODQxKSIgc3R5bGU9ImZpbGw6ICNmZmZmZmY7IHN0cm9rZTogIzAwMDAwMDsgc3Ryb2tlLXdpZHRoOiAwLjc7IHN0cm9rZS1saW5lam9pbjogbWl0ZXIiLz4KICAgPC9nPgogICA8ZyBpZD0icGF0Y2hfMTYiPgogICAgPHBhdGggZD0iTSAxMjcuNiAxMjcuNiAKTCAxMzMuMzI0OTQ0IDE0MS40MjEyMzggCkwgMTI3LjYgMjE1LjYgCnoKIiBjbGlwLXBhdGg9InVybCgjcDRlNjEzZjU4NDEpIiBzdHlsZT0ic3Ryb2tlOiAjMDAwMDAwOyBzdHJva2Utd2lkdGg6IDAuNzsgc3Ryb2tlLWxpbmVqb2luOiBtaXRlciIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF8xNyI+CiAgICA8cGF0aCBkPSJNIDEyNy42IDEyNy42IApMIDEyMS44NzUwNTYgMTQxLjQyMTIzOCAKTCAxMjcuNiAyMTUuNiAKegoiIGNsaXAtcGF0aD0idXJsKCNwNGU2MTNmNTg0MSkiIHN0eWxlPSJmaWxsOiAjZmZmZmZmOyBzdHJva2U6ICMwMDAwMDA7IHN0cm9rZS13aWR0aDogMC43OyBzdHJva2UtbGluZWpvaW46IG1pdGVyIi8+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzE4Ij4KICAgIDxwYXRoIGQ9Ik0gMTI3LjYgMTI3LjYgCkwgMTQxLjQyMTIzOCAxMjEuODc1MDU2IApMIDIxNS42IDEyNy42IAp6CiIgY2xpcC1wYXRoPSJ1cmwoI3A0ZTYxM2Y1ODQxKSIgc3R5bGU9InN0cm9rZTogIzAwMDAwMDsgc3Ryb2tlLXdpZHRoOiAwLjc7IHN0cm9rZS1saW5lam9pbjogbWl0ZXIiLz4KICAgPC9nPgogICA8ZyBpZD0icGF0Y2hfMTkiPgogICAgPHBhdGggZD0iTSAxMjcuNiAxMjcuNiAKTCAxNDEuNDIxMjM4IDEzMy4zMjQ5NDQgCkwgMjE1LjYgMTI3LjYgCnoKIiBjbGlwLXBhdGg9InVybCgjcDRlNjEzZjU4NDEpIiBzdHlsZT0iZmlsbDogI2ZmZmZmZjsgc3Ryb2tlOiAjMDAwMDAwOyBzdHJva2Utd2lkdGg6IDAuNzsgc3Ryb2tlLWxpbmVqb2luOiBtaXRlciIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF8yMCI+CiAgICA8cGF0aCBkPSJNIDEyNy42IDcuOTIgCkwgMTE5LjY4IDI5LjA0IApMIDEzNS41MiAyOS4wNCAKegoiIGNsaXAtcGF0aD0idXJsKCNwNGU2MTNmNTg0MSkiLz4KICAgPC9nPgogIDwvZz4KIDwvZz4KIDxkZWZzPgogIDxjbGlwUGF0aCBpZD0icDRlNjEzZjU4NDEiPgogICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMjU1LjIiIGhlaWdodD0iMjU1LjIiLz4KICA8L2NsaXBQYXRoPgogPC9kZWZzPgo8L3N2Zz4K" mode="0" resizeMode="1" anchorPoint="4" pictureRotation="0" pictureWidth="132.780" pictureHeight="132.780" svgFillColor="0,0,0,255" svgBorderColor="0,0,0,255" svgBorderWidth="0" northMode="0" northOffset="0" mapUuid="{450088ba-1301-43e2-bc12-684d387f21fd}">
+    <FrameColor red="0" green="0" blue="0" alpha="255" />
+    <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+  </LayoutItem>
+  <LayoutItem type="65641" uuid="{293a6f8d-16ff-4c30-85f4-bb1908fffc7d}" position="858.825,108.763,mm" positionOnPage="858.825,108.763,mm" size="156.089,14.568,mm" zValue="24" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Septentrion under the rose" groupUuid="" labelText="Septentrion" htmlState="0" marginX="0" marginY="0" halign="4" valign="64">
+    <FrameColor red="0" green="0" blue="0" alpha="255" />
+    <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+    <text-style fontFamily="IM FELL English" fontSize="25.07" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="1" forcedBold="0" forcedItalic="0" namedStyle="Italic" fontLetterSpacing="0.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
+      <families />
+      <text-buffer bufferDraw="0" bufferSize="0" bufferSizeUnits="MM" bufferColor="255,255,255,255" bufferOpacity="1" bufferNoFill="1" bufferJoinStyle="128" />
+    </text-style>
+  </LayoutItem>
+</Layout>

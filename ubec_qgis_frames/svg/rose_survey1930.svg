@@ -1,0 +1,104 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="119pt" height="119pt" viewBox="0 0 119 119" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-08T08:24:49.764616</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 119 
+L 119 119 
+L 119 0 
+L 0 0 
+L 0 119 
+z
+" style="fill: none; opacity: 0"/>
+  </g>
+  <g id="axes_1">
+   <g id="LineCollection_1">
+    <path d="M 59.5 93.5 
+L 59.5 42.5 
+" clip-path="url(#p4fcd205bea)" style="fill: none; stroke: #000000; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 45.22 59.5 
+L 73.78 59.5 
+" clip-path="url(#p4fcd205bea)" style="fill: none; stroke: #000000; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="LineCollection_2">
+    <path d="M 45.22 61.88 
+L 45.22 57.12 
+" clip-path="url(#p4fcd205bea)" style="fill: none; stroke: #000000; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="LineCollection_3">
+    <path d="M 73.78 61.88 
+L 73.78 57.12 
+" clip-path="url(#p4fcd205bea)" style="fill: none; stroke: #000000; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 59.5 25.5 
+L 52.7 45.22 
+L 59.5 41.82 
+z
+" clip-path="url(#p4fcd205bea)" style="stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 59.5 25.5 
+L 66.3 45.22 
+L 59.5 41.82 
+z
+" clip-path="url(#p4fcd205bea)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 56.710938 9.400469 
+L 56.644531 9.400469 
+L 56.644531 15.879062 
+Q 56.644531 16.66 57.2475 17.154062 
+Q 57.850469 17.645469 58.785469 17.645469 
+L 58.785469 18.19 
+L 53.820938 18.19 
+L 53.820938 17.645469 
+Q 54.755938 17.645469 55.358906 17.154062 
+Q 55.964531 16.66 55.964531 15.879062 
+L 55.964531 8.619531 
+Q 55.964531 8.430937 55.93 8.345937 
+Q 55.895469 8.260937 55.775938 8.090937 
+L 55.095938 7.070937 
+Q 54.925938 6.815937 54.721406 6.722969 
+Q 54.519531 6.63 54.126406 6.63 
+L 53.820938 6.63 
+L 53.820938 6.085469 
+L 57.595469 6.085469 
+L 63.035469 13.855 
+L 63.035469 8.399062 
+Q 63.035469 7.615469 62.4325 7.124062 
+Q 61.829531 6.63 60.894531 6.63 
+L 60.894531 6.085469 
+L 65.856406 6.085469 
+L 65.856406 6.63 
+Q 64.921406 6.63 64.318438 7.124062 
+Q 63.715469 7.615469 63.715469 8.399062 
+L 63.715469 18.495469 
+L 63.07 18.495469 
+L 56.710938 9.400469 
+z
+" clip-path="url(#p4fcd205bea)"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p4fcd205bea">
+   <rect x="0" y="0" width="119" height="119"/>
+  </clipPath>
+ </defs>
+</svg>

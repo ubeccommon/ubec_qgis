@@ -1,0 +1,76 @@
+<Layout name="UBEC Survey 1930 A2 landscape" units="mm" printResolution="300" worldFileMap="">
+  <PageCollection>
+    <LayoutItem type="65638" uuid="{f4ca627b-68ed-418a-90f6-6daae219ee20}" position="0.000,0.000,mm" positionOnPage="0.000,0.000,mm" size="594.000,420.000,mm" zValue="0" referencePoint="0" visibility="1" opacity="1" frame="false" background="true" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="" groupUuid="">
+      <FrameColor red="0" green="0" blue="0" alpha="255" />
+      <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+      <symbol type="fill" name="" alpha="1" clip_to_extent="1" force_rhr="0">
+        <layer class="SimpleFill" enabled="1" pass="0" locked="0">
+          <Option type="Map">
+            <Option type="QString" name="color" value="255,255,255,255" />
+            <Option type="QString" name="style" value="solid" />
+            <Option type="QString" name="outline_style" value="no" />
+          </Option>
+        </layer>
+      </symbol>
+    </LayoutItem>
+    <GuideCollection visible="1" />
+  </PageCollection>
+  <ProjectStyleSettings />
+  <LayoutItem type="65639" uuid="{eda0fa8c-0053-48a7-b10a-966ab5e308a4}" position="47.187,55.514,mm" positionOnPage="47.187,55.514,mm" size="499.626,295.093,mm" zValue="1" referencePoint="0" visibility="1" opacity="1" frame="true" background="true" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.278,mm" frameJoinStyle="miter" positionLock="false" id="Map" groupUuid="" keepLayerSet="false" drawCanvasItems="true" mapRotation="0" followPreset="false" followPresetName="" labelMargin="0,mm" mapFlags="1" isTemporal="0">
+    <FrameColor red="0" green="0" blue="0" alpha="255" />
+    <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+    <Extent xmin="322509.346" ymin="5328622.664" xmax="347490.654" ymax="5343377.336" />
+    <crs>
+      <spatialrefsys nativeFormat="Wkt">
+        <proj4>+proj=utm +zone=35 +datum=WGS84 +units=m +no_defs</proj4>
+        <authid>EPSG:32635</authid>
+      </spatialrefsys>
+    </crs>
+    <LayerSet />
+  </LayoutItem>
+  <LayoutItem type="65643" uuid="{f109d11b-8906-4077-800e-515548b34cee}" position="39.415,47.742,mm" positionOnPage="39.415,47.742,mm" size="515.170,310.637,mm" zValue="5" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Outer line" groupUuid="" shapeType="1" cornerRadiusMeasure="0,mm">
+    <FrameColor red="0" green="0" blue="0" alpha="255" />
+    <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+    <symbol type="fill" name="" alpha="1" clip_to_extent="1" force_rhr="0">
+      <layer class="SimpleFill" enabled="1" pass="0" locked="0">
+        <Option type="Map">
+          <Option type="QString" name="color" value="0,0,0,0" />
+          <Option type="QString" name="style" value="no" />
+          <Option type="QString" name="outline_color" value="0,0,0,255" />
+          <Option type="QString" name="outline_width" value="0.888" />
+          <Option type="QString" name="outline_width_unit" value="MM" />
+          <Option type="QString" name="outline_style" value="solid" />
+          <Option type="QString" name="joinstyle" value="miter" />
+        </Option>
+      </layer>
+    </symbol>
+  </LayoutItem>
+  <LayoutItem type="65641" uuid="{311aa483-0185-4358-b72c-6e569527f5fa}" position="47.187,19.430,mm" positionOnPage="47.187,19.430,mm" size="499.626,16.654,mm" zValue="10" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Title" groupUuid="" labelText="TITLE OF THE MAP" htmlState="0" marginX="0" marginY="0" halign="4" valign="64">
+    <FrameColor red="0" green="0" blue="0" alpha="255" />
+    <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+    <text-style fontFamily="Old Standard TT" fontSize="34.62" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="75" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Bold " fontLetterSpacing="4.85" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
+      <families />
+      <text-buffer bufferDraw="0" bufferSize="0" bufferSizeUnits="MM" bufferColor="255,255,255,255" bufferOpacity="1" bufferNoFill="1" bufferJoinStyle="128" />
+    </text-style>
+  </LayoutItem>
+  <LayoutItem type="65646" uuid="{b9af6290-da19-445a-974b-7e1b42329087}" position="277.000,372.258,mm" positionOnPage="277.000,372.258,mm" size="56.654,10.825,mm" zValue="11" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Scale bar" groupUuid="" mapUuid="{eda0fa8c-0053-48a7-b10a-966ab5e308a4}" method="1" style="Single Box" unitType="km" unitLabel="km" numMapUnitsPerScaleBarUnit="1000" numSegments="4" numSegmentsLeft="0" numUnitsPerSegment="500" segmentSizeMode="0" segmentMillimeters="10.000" height="1.943" outlineWidth="0.222" labelBarSpace="1.110" boxContentSpace="0" alignment="0" lineJoinStyle="miter" lineCapStyle="square" numSubdivisions="1" subdivisionsHeight="1.5" labelVerticalPlacement="0" labelHorizontalPlacement="0" minBarWidth="10" maxBarWidth="200">
+    <FrameColor red="0" green="0" blue="0" alpha="255" />
+    <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+    <text-style fontFamily="Old Standard TT" fontSize="11.80" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Regular" fontLetterSpacing="0.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
+      <families />
+      <text-buffer bufferDraw="0" bufferSize="0" bufferSizeUnits="MM" bufferColor="255,255,255,255" bufferOpacity="1" bufferNoFill="1" bufferJoinStyle="128" />
+    </text-style>
+  </LayoutItem>
+  <LayoutItem type="65640" uuid="{5aefaf80-fc19-448f-a27e-eaf70ff12dd9}" position="337.124,359.073,mm" positionOnPage="337.124,359.073,mm" size="33.031,33.031,mm" zValue="12" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Wind rose" groupUuid="" file="base64:PHN2ZyB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgd2lkdGg9IjExOXB0IiBoZWlnaHQ9IjExOXB0IiB2aWV3Qm94PSIwIDAgMTE5IDExOSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2ZXJzaW9uPSIxLjEiPgogPG1ldGFkYXRhPgogIDxyZGY6UkRGIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1sbnM6Y2M9Imh0dHA6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL25zIyIgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4KICAgPGNjOldvcms+CiAgICA8ZGM6dHlwZSByZGY6cmVzb3VyY2U9Imh0dHA6Ly9wdXJsLm9yZy9kYy9kY21pdHlwZS9TdGlsbEltYWdlIi8+CiAgICA8ZGM6ZGF0ZT4yMDI2LTEyLTA4VDA4OjI0OjQ0LjA4ODEyNzwvZGM6ZGF0ZT4KICAgIDxkYzpmb3JtYXQ+aW1hZ2Uvc3ZnK3htbDwvZGM6Zm9ybWF0PgogICAgPGRjOmNyZWF0b3I+CiAgICAgPGNjOkFnZW50PgogICAgICA8ZGM6dGl0bGU+TWF0cGxvdGxpYiB2My4xMS4yLCBodHRwczovL21hdHBsb3RsaWIub3JnLzwvZGM6dGl0bGU+CiAgICAgPC9jYzpBZ2VudD4KICAgIDwvZGM6Y3JlYXRvcj4KICAgPC9jYzpXb3JrPgogIDwvcmRmOlJERj4KIDwvbWV0YWRhdGE+CiA8ZGVmcz4KICA8c3R5bGUgdHlwZT0idGV4dC9jc3MiPip7c3Ryb2tlLWxpbmVqb2luOiByb3VuZDsgc3Ryb2tlLWxpbmVjYXA6IGJ1dHR9PC9zdHlsZT4KIDwvZGVmcz4KIDxnIGlkPSJmaWd1cmVfMSI+CiAgPGcgaWQ9InBhdGNoXzEiPgogICA8cGF0aCBkPSJNIDAgMTE5IApMIDExOSAxMTkgCkwgMTE5IDAgCkwgMCAwIApMIDAgMTE5IAp6CiIgc3R5bGU9ImZpbGw6IG5vbmU7IG9wYWNpdHk6IDAiLz4KICA8L2c+CiAgPGcgaWQ9ImF4ZXNfMSI+CiAgIDxnIGlkPSJMaW5lQ29sbGVjdGlvbl8xIj4KICAgIDxwYXRoIGQ9Ik0gNTkuNSA5My41IApMIDU5LjUgNDIuNSAKIiBjbGlwLXBhdGg9InVybCgjcDRmY2QyMDViZWEpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMDAwMDAwOyBzdHJva2Utd2lkdGg6IDEuMTsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kIi8+CiAgICA8cGF0aCBkPSJNIDQ1LjIyIDU5LjUgCkwgNzMuNzggNTkuNSAKIiBjbGlwLXBhdGg9InVybCgjcDRmY2QyMDViZWEpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMDAwMDAwOyBzdHJva2Utd2lkdGg6IDEuMTsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kIi8+CiAgIDwvZz4KICAgPGcgaWQ9IkxpbmVDb2xsZWN0aW9uXzIiPgogICAgPHBhdGggZD0iTSA0NS4yMiA2MS44OCAKTCA0NS4yMiA1Ny4xMiAKIiBjbGlwLXBhdGg9InVybCgjcDRmY2QyMDViZWEpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMDAwMDAwOyBzdHJva2Utd2lkdGg6IDEuMTsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kIi8+CiAgIDwvZz4KICAgPGcgaWQ9IkxpbmVDb2xsZWN0aW9uXzMiPgogICAgPHBhdGggZD0iTSA3My43OCA2MS44OCAKTCA3My43OCA1Ny4xMiAKIiBjbGlwLXBhdGg9InVybCgjcDRmY2QyMDViZWEpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMDAwMDAwOyBzdHJva2Utd2lkdGg6IDEuMTsgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kIi8+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzIiPgogICAgPHBhdGggZD0iTSA1OS41IDI1LjUgCkwgNTIuNyA0NS4yMiAKTCA1OS41IDQxLjgyIAp6CiIgY2xpcC1wYXRoPSJ1cmwoI3A0ZmNkMjA1YmVhKSIgc3R5bGU9InN0cm9rZTogIzAwMDAwMDsgc3Ryb2tlLXdpZHRoOiAwLjg7IHN0cm9rZS1saW5lam9pbjogbWl0ZXIiLz4KICAgPC9nPgogICA8ZyBpZD0icGF0Y2hfMyI+CiAgICA8cGF0aCBkPSJNIDU5LjUgMjUuNSAKTCA2Ni4zIDQ1LjIyIApMIDU5LjUgNDEuODIgCnoKIiBjbGlwLXBhdGg9InVybCgjcDRmY2QyMDViZWEpIiBzdHlsZT0iZmlsbDogI2ZmZmZmZjsgc3Ryb2tlOiAjMDAwMDAwOyBzdHJva2Utd2lkdGg6IDAuODsgc3Ryb2tlLWxpbmVqb2luOiBtaXRlciIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF80Ij4KICAgIDxwYXRoIGQ9Ik0gNTYuNzEwOTM4IDkuNDAwNDY5IApMIDU2LjY0NDUzMSA5LjQwMDQ2OSAKTCA1Ni42NDQ1MzEgMTUuODc5MDYyIApRIDU2LjY0NDUzMSAxNi42NiA1Ny4yNDc1IDE3LjE1NDA2MiAKUSA1Ny44NTA0NjkgMTcuNjQ1NDY5IDU4Ljc4NTQ2OSAxNy42NDU0NjkgCkwgNTguNzg1NDY5IDE4LjE5IApMIDUzLjgyMDkzOCAxOC4xOSAKTCA1My44MjA5MzggMTcuNjQ1NDY5IApRIDU0Ljc1NTkzOCAxNy42NDU0NjkgNTUuMzU4OTA2IDE3LjE1NDA2MiAKUSA1NS45NjQ1MzEgMTYuNjYgNTUuOTY0NTMxIDE1Ljg3OTA2MiAKTCA1NS45NjQ1MzEgOC42MTk1MzEgClEgNTUuOTY0NTMxIDguNDMwOTM3IDU1LjkzIDguMzQ1OTM3IApRIDU1Ljg5NTQ2OSA4LjI2MDkzNyA1NS43NzU5MzggOC4wOTA5MzcgCkwgNTUuMDk1OTM4IDcuMDcwOTM3IApRIDU0LjkyNTkzOCA2LjgxNTkzNyA1NC43MjE0MDYgNi43MjI5NjkgClEgNTQuNTE5NTMxIDYuNjMgNTQuMTI2NDA2IDYuNjMgCkwgNTMuODIwOTM4IDYuNjMgCkwgNTMuODIwOTM4IDYuMDg1NDY5IApMIDU3LjU5NTQ2OSA2LjA4NTQ2OSAKTCA2My4wMzU0NjkgMTMuODU1IApMIDYzLjAzNTQ2OSA4LjM5OTA2MiAKUSA2My4wMzU0NjkgNy42MTU0NjkgNjIuNDMyNSA3LjEyNDA2MiAKUSA2MS44Mjk1MzEgNi42MyA2MC44OTQ1MzEgNi42MyAKTCA2MC44OTQ1MzEgNi4wODU0NjkgCkwgNjUuODU2NDA2IDYuMDg1NDY5IApMIDY1Ljg1NjQwNiA2LjYzIApRIDY0LjkyMTQwNiA2LjYzIDY0LjMxODQzOCA3LjEyNDA2MiAKUSA2My43MTU0NjkgNy42MTU0NjkgNjMuNzE1NDY5IDguMzk5MDYyIApMIDYzLjcxNTQ2OSAxOC40OTU0NjkgCkwgNjMuMDcgMTguNDk1NDY5IApMIDU2LjcxMDkzOCA5LjQwMDQ2OSAKegoiIGNsaXAtcGF0aD0idXJsKCNwNGZjZDIwNWJlYSkiLz4KICAgPC9nPgogIDwvZz4KIDwvZz4KIDxkZWZzPgogIDxjbGlwUGF0aCBpZD0icDRmY2QyMDViZWEiPgogICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTE5IiBoZWlnaHQ9IjExOSIvPgogIDwvY2xpcFBhdGg+CiA8L2RlZnM+Cjwvc3ZnPgo=" mode="0" resizeMode="1" anchorPoint="4" pictureRotation="0" pictureWidth="33.031" pictureHeight="33.031" svgFillColor="0,0,0,255" svgBorderColor="0,0,0,255" svgBorderWidth="0" northMode="0" northOffset="0" mapUuid="{eda0fa8c-0053-48a7-b10a-966ab5e308a4}">
+    <FrameColor red="0" green="0" blue="0" alpha="255" />
+    <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+  </LayoutItem>
+  <LayoutItem type="65641" uuid="{b242f216-ea63-411c-8a10-e7cd272da16c}" position="39.415,365.596,mm" positionOnPage="39.415,365.596,mm" size="209.843,16.654,mm" zValue="13" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Note" groupUuid="" labelText="Drawn in the manner of a military survey sheet of the 1930s.&#10;Data: © OpenStreetMap contributors (ODbL)." htmlState="0" marginX="0" marginY="0" halign="1" valign="32">
+    <FrameColor red="0" green="0" blue="0" alpha="255" />
+    <BackgroundColor red="255" green="255" blue="255" alpha="255" />
+    <text-style fontFamily="Old Standard TT" fontSize="11.80" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="1" forcedBold="0" forcedItalic="0" namedStyle="Italic" fontLetterSpacing="0.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
+      <families />
+      <text-buffer bufferDraw="0" bufferSize="0" bufferSizeUnits="MM" bufferColor="255,255,255,255" bufferOpacity="1" bufferNoFill="1" bufferJoinStyle="128" />
+    </text-style>
+  </LayoutItem>
+</Layout>
