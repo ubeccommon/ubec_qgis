@@ -53,3 +53,10 @@ a north arrow: Add Picture -> the SVG -> "Image rotation: Sync with map".
 
 Old Standard TT, IM FELL English and Lora, under the SIL Open Font License (licences beside them). Install them
 before opening the templates, else QGIS draws the text in another face. The simple frame uses DejaVu Sans.
+
+## Licence
+
+Templates, SVGs and this README: © 2026 UBEC (Ubuntu Bioregional Economic Commons), CC BY-SA 4.0
+(https://creativecommons.org/licenses/by-sa/4.0/, full text in ../LICENSE). Credit on a map: "Map frame: UBEC (Ubuntu
+Bioregional Economic Commons), CC BY-SA 4.0, github.com/ubeccommon/ubec_qgis". The fonts in fonts/ keep their own SIL
+Open Font License and are not covered by CC BY-SA.

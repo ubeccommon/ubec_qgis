@@ -60,4 +60,16 @@ The templates open at 1:50,000 on Verkhovyna in EPSG:32635 (WGS 84 / UTM 35N). O
 
 ## Licences
 
-Fonts: SIL Open Font License 1.1, licence files beside them in `ubec_qgis_frames/fonts/` (Old Standard TT, IM FELL English, Lora).
+| What | Licence |
+|---|---|
+| Templates (`.qpt`), SVGs (roses, cartouche, cross-stitch frames) and READMEs | © 2026 UBEC (Ubuntu Bioregional Economic Commons), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), full text in [LICENSE](LICENSE) |
+| Fonts in `ubec_qgis_frames/fonts/` (Old Standard TT, IM FELL English, Lora) | SIL Open Font License 1.1, licence files beside them. **Not** covered by CC BY-SA |
+| DejaVu Sans (used by the simple frame, not included) | Bitstream Vera / DejaVu licence |
+
+### Credit on maps that use a frame
+
+Put this in the map's credits block:
+
+> Map frame: UBEC (Ubuntu Bioregional Economic Commons), CC BY-SA 4.0, github.com/ubeccommon/ubec_qgis
+
+ShareAlike: if you change the templates or SVGs and share the result, share it under CC BY-SA 4.0 too.
