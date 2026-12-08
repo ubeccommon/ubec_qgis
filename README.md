@@ -7,6 +7,7 @@ Shared QGIS assets for UBEC maps. Download them when a QGIS project needs them.
 | Folder | What |
 |---|---|
 | `ubec_qgis_frames/` | Print-layout frames from "Ask for a map" (gis.ubec.network/cartographer/): 6 looks × 17 sheets × landscape/portrait, matching coordinate grids, roses, cross-stitch borders, cartouche and fonts. See [ubec_qgis_frames/README.md](ubec_qgis_frames/README.md). |
+| `tools/` | `neutralise_templates.py` (makes the templates independent of place and CRS), `test_templates.py` (checks them in QGIS). |
 
 ### Frame looks
 
@@ -48,7 +49,7 @@ Without git: GitHub → Code → Download ZIP.
 3. Optional coordinate grid: Layout → Add Items from Template… → the matching `_grid.qpt` from `ubec_qgis_frames/grids/<sheet>/`. It follows the map item with the id `Map`.
 4. To list the frames under "User templates", copy the sheets you use into your profile's `composer_templates` folder (Settings → User Profiles → Open Active Profile Folder).
 
-The templates open at 1:50,000 on Verkhovyna in EPSG:32635 (WGS 84 / UTM 35N). Outside 24–30° E, set the grid CRS to your UTM zone.
+The templates are tied to no place and no coordinate system: the map takes the project's CRS, the grid draws in the map's CRS, and the grid interval and scale bar follow the map's scale (kilometre figures in projected CRSs, degrees and minutes in geographic ones). After creating a layout, select "Map" → **Set Map Extent to Match Main Canvas Extent** and type a scale; a template cannot know your canvas, so the map opens on a placeholder centred on 0,0.
 
 ## Known gaps
 
@@ -56,7 +57,8 @@ The templates open at 1:50,000 on Verkhovyna in EPSG:32635 (WGS 84 / UTM 35N). O
 - **Lora** is included as a variable font; static files work more reliably in QGIS.
 - **DejaVu Sans** (simple frame) is under the Bitstream Vera / DejaVu licence, not SIL OFL.
 - Placeholder text in the templates is English.
-- Stated for QGIS 3.28 or newer; not yet tested in the QGIS 4.x line.
+- The coordinate grid follows the map's extent, rotation and CRS, but not its position: if you move or resize "Map", move or resize "Coordinate grid" with it.
+- Tested headless in QGIS 3.34 (all 204 frames with their grids, nine CRSs and places); not yet opened in the desktop app of 3.40 or 4.x.
 
 ## Licences
 
