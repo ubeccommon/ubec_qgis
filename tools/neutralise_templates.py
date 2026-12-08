@@ -17,6 +17,8 @@ Frames (ubec_qgis_frames/frames/**/*.qpt):
     data-defined segment size from the scale of "Map": a 1-2-2.5-5 value near
     the original segment length on paper. Recalculated on refresh and export.
   * pictures linked to the map (wind roses, north arrow): true north.
+  * Kosiv key: the Carpathian placeholder ("meadow and polonyna", 100 m
+    contours) becomes a neutral one, like the other placeholder texts.
 Grids (ubec_qgis_frames/grids/**/*_grid.qpt):
   * drop the stored CRS of the grid item and centre its extent on 0,0 like the
     map's (extent, rotation and CRS already follow "Map" by data-defined values).
@@ -83,6 +85,10 @@ ANNOTATION_EXPR = (
 
 MARK = "<!-- ubec: place and CRS independent -->"
 
+KEY_OLD = ('labelText="Green: wood. Yellow: meadow and polonyna.&#10;'
+           'Fine lines: every 100 m of height. Waves: streams."')
+KEY_NEW = 'labelText="What the colours, lines and symbols mean."' 
+
 
 def xml_attr(s):
     return (s.replace("&", "&amp;").replace('"', "&quot;")
@@ -143,6 +149,7 @@ def add_template_uuids(s):
 
 
 def do_frame(s):
+    s = s.replace(KEY_OLD, KEY_NEW)
     if MARK in s:
         return s
     s = add_template_uuids(s)

@@ -83,7 +83,7 @@
       </dataDefinedProperties>
     </LayoutObject>
   </LayoutItem>
-  <LayoutItem type="65641" uuid="{5d839fb6-9cbd-47f8-8dcc-c4f698f053c1}" templateUuid="{5d839fb6-9cbd-47f8-8dcc-c4f698f053c1}" position="15.763,257.451,mm" positionOnPage="15.763,257.451,mm" size="129.301,13.968,mm" zValue="13" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Key" groupUuid="" labelText="Green: wood. Yellow: meadow and polonyna.&#10;Fine lines: every 100 m of height. Waves: streams." htmlState="0" marginX="0" marginY="0" halign="1" valign="32">
+  <LayoutItem type="65641" uuid="{5d839fb6-9cbd-47f8-8dcc-c4f698f053c1}" templateUuid="{5d839fb6-9cbd-47f8-8dcc-c4f698f053c1}" position="15.763,257.451,mm" positionOnPage="15.763,257.451,mm" size="129.301,13.968,mm" zValue="13" referencePoint="0" visibility="1" opacity="1" frame="false" background="false" blendMode="0" excludeFromExports="0" itemRotation="0" outlineWidthM="0.3,mm" frameJoinStyle="miter" positionLock="false" id="Key" groupUuid="" labelText="What the colours, lines and symbols mean." htmlState="0" marginX="0" marginY="0" halign="1" valign="32">
     <FrameColor red="0" green="0" blue="0" alpha="255" />
     <BackgroundColor red="255" green="255" blue="255" alpha="255" />
     <text-style fontFamily="Lora" fontSize="8.48" fontSizeUnit="Point" textColor="26,24,23,255" fontWeight="50" fontItalic="0" forcedBold="0" forcedItalic="0" namedStyle="Regular" fontLetterSpacing="0.00" fontWordSpacing="0" multilineHeight="1" textOpacity="1" capitalization="0" allowHtml="0" blendMode="0" previewBkgrdColor="255,255,255,255">
