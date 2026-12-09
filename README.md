@@ -8,6 +8,7 @@ Shared QGIS assets for UBEC maps. Download them when a QGIS project needs them.
 |---|---|
 | `ubec_qgis_frames/` | Print-layout frames from "Ask for a map" (gis.ubec.network/cartographer/): 6 looks × 17 sheets × landscape/portrait, matching coordinate grids, roses, cross-stitch borders, cartouche and fonts. See [ubec_qgis_frames/README.md](ubec_qgis_frames/README.md). |
 | `tools/` | `neutralise_templates.py` (makes the templates independent of place and CRS), `test_templates.py` (checks them in QGIS). |
+| `cartospec/` | `CARTOGRAPHIC_SPEC.md`: the binding cartographic specification for QGIS, MapServer and Mapbender work (themes, colour tokens, fonts, scales, symbols, reference Mapfile, release checklist, agent contract), with the scripts that generate its tables and the checking tools. See [cartospec/README.md](cartospec/README.md). |
 
 ### Frame looks
 
@@ -63,6 +64,7 @@ The templates are tied to no place and no coordinate system: the map takes the p
 |---|---|
 | Templates (`.qpt`), SVGs (roses, cartouche, cross-stitch frames) and READMEs | © 2026 UBEC (Ubuntu Bioregional Economic Commons), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), full text in [LICENSE](LICENSE) |
 | Fonts in `ubec_qgis_frames/fonts/` (Old Standard TT, EB Garamond, Lora, Source Sans 3) | SIL Open Font License 1.1, licence files beside them. **Not** covered by CC BY-SA |
+| `cartospec/` (specification text, generators, tools, reference Mapfile) | © 2026 UBEC, CC BY-SA 4.0, as above |
 
 ### Credit on maps that use a frame
 
