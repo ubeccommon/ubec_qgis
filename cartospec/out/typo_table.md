@@ -1,0 +1,30 @@
+| Role | Workhorse font (QGIS) | Field-journal font | Size pt | Size mm | Tracking pt | Case | Colour | Opacity | Halo (QGIS buffer, colour `paper`, 80 %) | MapServer `FONT` | `SIZE` mu | `OUTLINEWIDTH` mu | `COLOR` / `OUTLINECOLOR` | QGIS priority = `PRIORITY` | Use |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `title` | Source Serif 4 Bold | Alegreya Bold | 24 | 8.47 | 0 | Sentence | `ink` | 100 % | none | `sf4-bold` / `alg-bold` | 48 | — | `43 40 36` / — | — | layout |
+| `subtitle` | Source Sans 3 Regular | Alegreya Sans Regular | 11 | 3.88 | 0 | Sentence | `ink_soft` | 100 % | none | `ss3-regular` / `algs-regular` | 22 | — | `64 80 100` / — | — | layout |
+| `panel_title` | Source Serif 4 Italic | Alegreya Italic | 11 | 3.88 | 0 | Sentence | `ink` | 100 % | none | `sf4-italic` / `alg-italic` | 22 | — | `43 40 36` / — | — | layout |
+| `legend_title` | Source Sans 3 Semibold | Alegreya Sans Medium | 8 | 2.82 | 0 | Sentence | `ink` | 100 % | none | `ss3-semibold` / `algs-medium` | 16 | — | `43 40 36` / — | — | layout |
+| `legend_label` | Source Sans 3 Regular | Alegreya Sans Regular | 7 | 2.47 | 0 | Sentence | `ink` | 100 % | none | `ss3-regular` / `algs-regular` | 14 | — | `43 40 36` / — | — | layout |
+| `note` | Source Sans 3 Regular | Alegreya Sans Regular | 7 | 2.47 | 0 | Sentence | `ink_soft` | 100 % | none | `ss3-regular` / `algs-regular` | 14 | — | `64 80 100` / — | — | layout: how-to-read, annotations |
+| `credits` | Source Sans 3 Regular | Alegreya Sans Regular | 5.5 | 1.94 | 0 | Sentence | `ink_soft` | 100 % | none | `ss3-regular` / `algs-regular` | 11 | — | `64 80 100` / — | — | layout: minimum size on the sheet |
+| `scale_text` | Source Sans 3 Regular | Alegreya Sans Regular | 7 | 2.47 | 0 | Sentence | `ink` | 100 % | none | `ss3-regular` / `algs-regular` | 14 | — | `43 40 36` / — | — | layout: "Scale 1:50 000 at A3" |
+| `scalebar_numbers` | Source Sans 3 Regular | Alegreya Sans Regular | 6.5 | 2.29 | 0 | Sentence | `ink` | 100 % | none | `ss3-regular` / `algs-regular` | 13 | — | `43 40 36` / — | — | layout |
+| `north_letter` | Source Sans 3 Semibold | Alegreya Sans Medium | 7 | 2.47 | 0 | UPPER | `ink` | 100 % | none | `ss3-semibold` / `algs-medium` | 14 | — | `43 40 36` / — | — | layout |
+| `grid_label` | Source Sans 3 Regular | Alegreya Sans Regular | 5.5 | 1.94 | 0 | Sentence | `ink_soft` | 100 % | none | `ss3-regular` / `algs-regular` | 11 | — | `64 80 100` / — | — | layout: outer edges only |
+| `place_city` | Source Sans 3 Semibold | Alegreya Sans Medium | 11 | 3.88 | 1.5 | UPPER | `ink` | 100 % | 1.0 mm | `ss3-semibold` / `algs-medium` | 22 | 6 | `43 40 36` / `#F7F3E7CC` | 10 | feature |
+| `place_town` | Source Sans 3 Regular | Alegreya Sans Regular | 8 | 2.82 | 0 | Sentence | `ink` | 100 % | 0.7 mm | `ss3-regular` / `algs-regular` | 16 | 4 | `43 40 36` / `#F7F3E7CC` | 8 | feature |
+| `place_village` | Source Sans 3 Regular | Alegreya Sans Regular | 6.5 | 2.29 | 0 | Sentence | `ink` | 100 % | 0.5 mm | `ss3-regular` / `algs-regular` | 13 | 3 | `43 40 36` / `#F7F3E7CC` | 4 | feature |
+| `place_hamlet` | Source Sans 3 Regular | Alegreya Sans Regular | 6 | 2.12 | 0 | Sentence | `ink_soft` | 100 % | 0.5 mm | `ss3-regular` / `algs-regular` | 12 | 3 | `64 80 100` / `#F7F3E7CC` | 2 | feature |
+| `water_large` | Source Serif 4 Italic | Alegreya Italic | 10 | 3.53 | 2.4 | Sentence | `water_text` | 100 % | none | `sf4-italic` / `alg-italic` | 20 | — | `66 104 137` / — | 7 | feature: sea, gulf, lake > 50 mm² |
+| `water_lake` | Source Serif 4 Italic | Alegreya Italic | 7 | 2.47 | 0 | Sentence | `water_text` | 100 % | none | `sf4-italic` / `alg-italic` | 14 | — | `66 104 137` / — | 5 | feature: inside the lake |
+| `water_river` | Source Serif 4 Italic | Alegreya Italic | 7 | 2.47 | 0.3 | Sentence | `water_text` | 100 % | 0.5 mm | `sf4-italic` / `alg-italic` | 14 | 3 | `66 104 137` / `#F7F3E7CC` | 6 | feature: curved along line |
+| `water_stream` | Source Serif 4 Italic | Alegreya Italic | 6 | 2.12 | 0.2 | Sentence | `water_text` | 100 % | 0.5 mm | `sf4-italic` / `alg-italic` | 12 | 3 | `66 104 137` / `#F7F3E7CC` | 3 | feature: curved along line |
+| `landform_large` | Source Sans 3 Regular | Alegreya Sans Regular | 8.5 | 3.00 | 2.6 | UPPER | `ink_soft` | 75 % | none | `ss3-regular` / `algs-regular` | 17 | — | `#405064BF` / — | 5 | feature: range, peninsula, region |
+| `landform_small` | Source Sans 3 Regular | Alegreya Sans Regular | 6 | 2.12 | 0.8 | UPPER | `ink_soft` | 80 % | none | `ss3-regular` / `algs-regular` | 12 | — | `#405064CC` / — | 1 | feature: hill, island, small area |
+| `peak` | Source Sans 3 Regular | Alegreya Sans Regular | 6 | 2.12 | 0 | Sentence | `ink` | 100 % | 0.5 mm | `ss3-regular` / `algs-regular` | 12 | 3 | `43 40 36` / `#F7F3E7CC` | 5 | feature: name; elevation 5.5 pt below |
+| `contour_label` | Source Sans 3 Regular | Alegreya Sans Regular | 5.5 | 1.94 | 0 | Sentence | `ink_soft` | 100 % | 0.4 mm | `ss3-regular` / `algs-regular` | 11 | 2 | `64 80 100` / `#F7F3E7CC` | 1 | feature: index contours only |
+| `protected_area` | Source Sans 3 Italic | Alegreya Sans Italic | 7 | 2.47 | 0.5 | Sentence | `green_dark` | 100 % | 0.5 mm | `ss3-italic` / `algs-italic` | 14 | 3 | `33 92 55` / `#F7F3E7CC` | 4 | feature |
+| `admin_area` | Source Sans 3 Regular | Alegreya Sans Regular | 7 | 2.47 | 1.5 | UPPER | `ink_soft` | 70 % | none | `ss3-regular` / `algs-regular` | 14 | — | `#405064B2` / — | 3 | feature: district / state names |
+| `road_ref` | Source Sans 3 Semibold | Alegreya Sans Medium | 5.5 | 1.94 | 0 | Sentence | `ink` | 100 % | 0.5 mm | `ss3-semibold` / `algs-medium` | 11 | 3 | `43 40 36` / `#F7F3E7CC` | 2 | feature |
+| `thematic_value` | Source Sans 3 Semibold | Alegreya Sans Medium | 6.5 | 2.29 | 0 | Sentence | `ink` | 100 % | 0.6 mm | `ss3-semibold` / `algs-medium` | 13 | 3 | `43 40 36` / `#F7F3E7CC` | 9 | feature: values beside thematic symbols |
+| `station_number` | Source Sans 3 Semibold | Alegreya Sans Medium | 6.5 | 2.29 | 0 | Sentence | `paper` | 100 % | none | `ss3-semibold` / `algs-medium` | 13 | — | `247 243 231` / — | 10 | feature: digits inside station marker |
