@@ -5,7 +5,7 @@ Map work of Michel Garand and UBEC (Ubuntu Bioregional Economic Commons), own pr
 
 | | |
 |---|---|
-| Version | **1.0.0** |
+| Version | **1.1.0** |
 | Date | 2026-12-09 |
 | Status | Binding for every map project that names this version in its README |
 | Owner | Michel Garand |
@@ -16,6 +16,7 @@ Map work of Michel Garand and UBEC (Ubuntu Bioregional Economic Commons), own pr
 
 | Version | Date | Change |
 |---|---|---|
+| 1.1.0 | 2026-12-19 | MapServer `DEFRESOLUTION` 144 → 192 (decision of 2026-12-19). Measured (Appendix F): at 144, label `SIZE` = pt × 2 drew every label about 35 % too large, and `OUTLINEWIDTH` = halo mm × 5.67 drew halos of about 0.1 mm. Widths and symbol sizes: mu = mm × 7.5591. Label `SIZE` = pt × 2 (now right). `OUTLINEWIDTH` per role and font from `halo_calibration.json` (`tools/calibrate_halo.py`), because no formula holds. Mapfiles of 1.0.0 must be regenerated. |
 | 1.0.0 | 2026-12-09 | First binding version, derived from a review of the Kosiv–Verkhovyna map (Stage 4, 2026-12-09) and the Adelaide brand map (2026-12-09). Corrections to both are listed in Appendix A. |
 
 **Units used in this document**
@@ -24,7 +25,7 @@ Map work of Michel Garand and UBEC (Ubuntu Bioregional Economic Commons), own pr
 |---|---|---|
 | mm | millimetres on the printed sheet (QGIS symbol unit "Millimeters") | — |
 | pt | typographic point (QGIS text unit "Points") | 1 pt = 0.3528 mm |
-| mu | MapServer size unit at `DEFRESOLUTION 144` | 1 mu = 1/144 in = 0.5 pt = 0.1764 mm; mu = mm × 5.6693 = pt × 2 |
+| mu | MapServer size unit at `DEFRESOLUTION 192` | 1 mu = 1/192 in = 0.375 pt = 0.1323 mm; widths and symbol sizes: mu = mm × 7.5591; label `SIZE` = pt × 2 and `OUTLINEWIDTH` per role are measured values, not unit conversions (Appendix F) |
 | px | screen pixel at 96 dpi (CSS, web images) | 1 px = 0.2646 mm; px = pt × 1.3333 |
 
 `[TBD: needs X]` marks a value that depends on information or files not yet supplied. Agents must not fill a `[TBD]` themselves (section 13).
@@ -436,9 +437,9 @@ fc-cache -f; fc-list : family style | grep -E 'Source Sans 3|Source Serif 4|Aleg
 
 ### 5.2 Role table (QGIS · MapServer · CSS side by side)
 
-Sizes are for type scale 1.0 (A4–A3 sheets and figures). Text sizes are multiples of 0.5 pt so that MapServer `SIZE` (an integer) is exact at `DEFRESOLUTION 144` (mu = pt × 2). QGIS: Label / text item ▸ Text: size unit **Points**; Buffer: size unit **Millimeters**, colour `paper`, opacity 80 %, "Fill buffer interior" on. Letter spacing: Text ▸ Spacing ▸ Letter (points). Case: Text ▸ Type case. Web (CSS) size in px = pt × 1.3333; minimum on screen 11 px. The MapServer colour values shown are theme T2; for T1 and T3 use the same token from 4.4.
+Sizes are for type scale 1.0 (A4–A3 sheets and figures). Text sizes are multiples of 0.5 pt so that MapServer `SIZE` (an integer) is exact at `DEFRESOLUTION 192` (`SIZE` = pt × 2, measured per font in Appendix F). The MapServer halo (`OUTLINEWIDTH`) of each role is the measured value of `halo_calibration.json`, shown for both font sets; it is never computed from the halo in mm. QGIS: Label / text item ▸ Text: size unit **Points**; Buffer: size unit **Millimeters**, colour `paper`, opacity 80 %, "Fill buffer interior" on. Letter spacing: Text ▸ Spacing ▸ Letter (points). Case: Text ▸ Type case. Web (CSS) size in px = pt × 1.3333; minimum on screen 11 px. The MapServer colour values shown are theme T2; for T1 and T3 use the same token from 4.4.
 
-| Role | Workhorse font (QGIS) | Field-journal font | Size pt | Size mm | Tracking pt | Case | Colour | Opacity | Halo (QGIS buffer, colour `paper`, 80 %) | MapServer `FONT` | `SIZE` mu | `OUTLINEWIDTH` mu | `COLOR` / `OUTLINECOLOR` | QGIS priority = `PRIORITY` | Use |
+| Role | Workhorse font (QGIS) | Field-journal font | Size pt | Size mm | Tracking pt | Case | Colour | Opacity | Halo (QGIS buffer, colour `paper`, 80 %) | MapServer `FONT` | `SIZE` mu | `OUTLINEWIDTH` (Workhorse / Field journal, measured) | `COLOR` / `OUTLINECOLOR` | QGIS priority = `PRIORITY` | Use |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `title` | Source Serif 4 Bold | Alegreya Bold | 24 | 8.47 | 0 | Sentence | `ink` | 100 % | none | `sf4-bold` / `alg-bold` | 48 | — | `43 40 36` / — | — | layout |
 | `subtitle` | Source Sans 3 Regular | Alegreya Sans Regular | 11 | 3.88 | 0 | Sentence | `ink_soft` | 100 % | none | `ss3-regular` / `algs-regular` | 22 | — | `64 80 100` / — | — | layout |
@@ -451,22 +452,22 @@ Sizes are for type scale 1.0 (A4–A3 sheets and figures). Text sizes are multip
 | `scalebar_numbers` | Source Sans 3 Regular | Alegreya Sans Regular | 6.5 | 2.29 | 0 | Sentence | `ink` | 100 % | none | `ss3-regular` / `algs-regular` | 13 | — | `43 40 36` / — | — | layout |
 | `north_letter` | Source Sans 3 Semibold | Alegreya Sans Medium | 7 | 2.47 | 0 | UPPER | `ink` | 100 % | none | `ss3-semibold` / `algs-medium` | 14 | — | `43 40 36` / — | — | layout |
 | `grid_label` | Source Sans 3 Regular | Alegreya Sans Regular | 5.5 | 1.94 | 0 | Sentence | `ink_soft` | 100 % | none | `ss3-regular` / `algs-regular` | 11 | — | `64 80 100` / — | — | layout: outer edges only |
-| `place_city` | Source Sans 3 Semibold | Alegreya Sans Medium | 11 | 3.88 | 1.5 | UPPER | `ink` | 100 % | 1.0 mm | `ss3-semibold` / `algs-medium` | 22 | 6 | `43 40 36` / `#F7F3E7CC` | 10 | feature |
-| `place_town` | Source Sans 3 Regular | Alegreya Sans Regular | 8 | 2.82 | 0 | Sentence | `ink` | 100 % | 0.7 mm | `ss3-regular` / `algs-regular` | 16 | 4 | `43 40 36` / `#F7F3E7CC` | 8 | feature |
-| `place_village` | Source Sans 3 Regular | Alegreya Sans Regular | 6.5 | 2.29 | 0 | Sentence | `ink` | 100 % | 0.5 mm | `ss3-regular` / `algs-regular` | 13 | 3 | `43 40 36` / `#F7F3E7CC` | 4 | feature |
-| `place_hamlet` | Source Sans 3 Regular | Alegreya Sans Regular | 6 | 2.12 | 0 | Sentence | `ink_soft` | 100 % | 0.5 mm | `ss3-regular` / `algs-regular` | 12 | 3 | `64 80 100` / `#F7F3E7CC` | 2 | feature |
+| `place_city` | Source Sans 3 Semibold | Alegreya Sans Medium | 11 | 3.88 | 1.5 | UPPER | `ink` | 100 % | 1.0 mm | `ss3-semibold` / `algs-medium` | 22 | 19 / 18 | `43 40 36` / `#F7F3E7CC` | 10 | feature |
+| `place_town` | Source Sans 3 Regular | Alegreya Sans Regular | 8 | 2.82 | 0 | Sentence | `ink` | 100 % | 0.7 mm | `ss3-regular` / `algs-regular` | 16 | 11 / 11 | `43 40 36` / `#F7F3E7CC` | 8 | feature |
+| `place_village` | Source Sans 3 Regular | Alegreya Sans Regular | 6.5 | 2.29 | 0 | Sentence | `ink` | 100 % | 0.5 mm | `ss3-regular` / `algs-regular` | 13 | 8 / 8 | `43 40 36` / `#F7F3E7CC` | 4 | feature |
+| `place_hamlet` | Source Sans 3 Regular | Alegreya Sans Regular | 6 | 2.12 | 0 | Sentence | `ink_soft` | 100 % | 0.5 mm | `ss3-regular` / `algs-regular` | 12 | 7 / 7 | `64 80 100` / `#F7F3E7CC` | 2 | feature |
 | `water_large` | Source Serif 4 Italic | Alegreya Italic | 10 | 3.53 | 2.4 | Sentence | `water_text` | 100 % | none | `sf4-italic` / `alg-italic` | 20 | — | `66 104 137` / — | 7 | feature: sea, gulf, lake > 50 mm² |
 | `water_lake` | Source Serif 4 Italic | Alegreya Italic | 7 | 2.47 | 0 | Sentence | `water_text` | 100 % | none | `sf4-italic` / `alg-italic` | 14 | — | `66 104 137` / — | 5 | feature: inside the lake |
-| `water_river` | Source Serif 4 Italic | Alegreya Italic | 7 | 2.47 | 0.3 | Sentence | `water_text` | 100 % | 0.5 mm | `sf4-italic` / `alg-italic` | 14 | 3 | `66 104 137` / `#F7F3E7CC` | 6 | feature: curved along line |
-| `water_stream` | Source Serif 4 Italic | Alegreya Italic | 6 | 2.12 | 0.2 | Sentence | `water_text` | 100 % | 0.5 mm | `sf4-italic` / `alg-italic` | 12 | 3 | `66 104 137` / `#F7F3E7CC` | 3 | feature: curved along line |
+| `water_river` | Source Serif 4 Italic | Alegreya Italic | 7 | 2.47 | 0.3 | Sentence | `water_text` | 100 % | 0.5 mm | `sf4-italic` / `alg-italic` | 14 | 7 / 7 | `66 104 137` / `#F7F3E7CC` | 6 | feature: curved along line |
+| `water_stream` | Source Serif 4 Italic | Alegreya Italic | 6 | 2.12 | 0.2 | Sentence | `water_text` | 100 % | 0.5 mm | `sf4-italic` / `alg-italic` | 12 | 7 / 7 | `66 104 137` / `#F7F3E7CC` | 3 | feature: curved along line |
 | `landform_large` | Source Sans 3 Regular | Alegreya Sans Regular | 8.5 | 3.00 | 2.6 | UPPER | `ink_soft` | 75 % | none | `ss3-regular` / `algs-regular` | 17 | — | `#405064BF` / — | 5 | feature: range, peninsula, region |
 | `landform_small` | Source Sans 3 Regular | Alegreya Sans Regular | 6 | 2.12 | 0.8 | UPPER | `ink_soft` | 80 % | none | `ss3-regular` / `algs-regular` | 12 | — | `#405064CC` / — | 1 | feature: hill, island, small area |
-| `peak` | Source Sans 3 Regular | Alegreya Sans Regular | 6 | 2.12 | 0 | Sentence | `ink` | 100 % | 0.5 mm | `ss3-regular` / `algs-regular` | 12 | 3 | `43 40 36` / `#F7F3E7CC` | 5 | feature: name; elevation 5.5 pt below |
-| `contour_label` | Source Sans 3 Regular | Alegreya Sans Regular | 5.5 | 1.94 | 0 | Sentence | `ink_soft` | 100 % | 0.4 mm | `ss3-regular` / `algs-regular` | 11 | 2 | `64 80 100` / `#F7F3E7CC` | 1 | feature: index contours only |
-| `protected_area` | Source Sans 3 Italic | Alegreya Sans Italic | 7 | 2.47 | 0.5 | Sentence | `green_dark` | 100 % | 0.5 mm | `ss3-italic` / `algs-italic` | 14 | 3 | `33 92 55` / `#F7F3E7CC` | 4 | feature |
+| `peak` | Source Sans 3 Regular | Alegreya Sans Regular | 6 | 2.12 | 0 | Sentence | `ink` | 100 % | 0.5 mm | `ss3-regular` / `algs-regular` | 12 | 7 / 7 | `43 40 36` / `#F7F3E7CC` | 5 | feature: name; elevation 5.5 pt below |
+| `contour_label` | Source Sans 3 Regular | Alegreya Sans Regular | 5.5 | 1.94 | 0 | Sentence | `ink_soft` | 100 % | 0.4 mm | `ss3-regular` / `algs-regular` | 11 | 6 / 6 | `64 80 100` / `#F7F3E7CC` | 1 | feature: index contours only |
+| `protected_area` | Source Sans 3 Italic | Alegreya Sans Italic | 7 | 2.47 | 0.5 | Sentence | `green_dark` | 100 % | 0.5 mm | `ss3-italic` / `algs-italic` | 14 | 7 / 7 | `33 92 55` / `#F7F3E7CC` | 4 | feature |
 | `admin_area` | Source Sans 3 Regular | Alegreya Sans Regular | 7 | 2.47 | 1.5 | UPPER | `ink_soft` | 70 % | none | `ss3-regular` / `algs-regular` | 14 | — | `#405064B2` / — | 3 | feature: district / state names |
-| `road_ref` | Source Sans 3 Semibold | Alegreya Sans Medium | 5.5 | 1.94 | 0 | Sentence | `ink` | 100 % | 0.5 mm | `ss3-semibold` / `algs-medium` | 11 | 3 | `43 40 36` / `#F7F3E7CC` | 2 | feature |
-| `thematic_value` | Source Sans 3 Semibold | Alegreya Sans Medium | 6.5 | 2.29 | 0 | Sentence | `ink` | 100 % | 0.6 mm | `ss3-semibold` / `algs-medium` | 13 | 3 | `43 40 36` / `#F7F3E7CC` | 9 | feature: values beside thematic symbols |
+| `road_ref` | Source Sans 3 Semibold | Alegreya Sans Medium | 5.5 | 1.94 | 0 | Sentence | `ink` | 100 % | 0.5 mm | `ss3-semibold` / `algs-medium` | 11 | 10 / 8 | `43 40 36` / `#F7F3E7CC` | 2 | feature |
+| `thematic_value` | Source Sans 3 Semibold | Alegreya Sans Medium | 6.5 | 2.29 | 0 | Sentence | `ink` | 100 % | 0.6 mm | `ss3-semibold` / `algs-medium` | 13 | 12 / 10 | `43 40 36` / `#F7F3E7CC` | 9 | feature: values beside thematic symbols |
 | `station_number` | Source Sans 3 Semibold | Alegreya Sans Medium | 6.5 | 2.29 | 0 | Sentence | `paper` | 100 % | none | `ss3-semibold` / `algs-medium` | 13 | — | `247 243 231` / — | 10 | feature: digits inside station marker |
 
 **Placement defaults (QGIS ▸ Labels ▸ Placement | MapServer `LABEL`):**
@@ -508,7 +509,7 @@ Mapbender UI fonts are served as WOFF2 from the same OTF files (8.3): `python3 -
 
 ## 6. Symbolization per data type
 
-The tables in this section are generated by `gen_mapfile.py` from the same data as the reference Mapfile (Appendix C), so the QGIS column, the MapServer column and the Mapfile cannot drift apart. Colours are tokens (4.4); the values shown are theme T2; `seq_ember_3` means class 3 of the 5-class ramp `seq_ember`, `effort_2` class 2 of `effort_5`. Sizes: mm in QGIS ("Millimeters"), mu in MapServer (mu = mm × 5.6693, `DEFRESOLUTION 144`).
+The tables in this section are generated by `gen_mapfile.py` from the same data as the reference Mapfile (Appendix C), so the QGIS column, the MapServer column and the Mapfile cannot drift apart. Colours are tokens (4.4); the values shown are theme T2; `seq_ember_3` means class 3 of the 5-class ramp `seq_ember`, `effort_2` class 2 of `effort_5`. Sizes: mm in QGIS ("Millimeters"), mu in MapServer (mu = mm × 7.5591, `DEFRESOLUTION 192`; Appendix F).
 
 ### 6.0 Rules for all layers
 
@@ -590,18 +591,18 @@ Lakes and sea are filled; their outline is a hairline in `water_line`. Water nam
 
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|
-| Sea | `"class" = 'sea'` | `("[class]" = "sea")` | Simple fill `sea`<br>Stroke `water_line` 0.12 mm = 0.68 mu | 0 – ∞ |  |
-| Lake or river surface | `"class" IN ('lake','river','reservoir')` | `("[class]" IN "lake,river,reservoir")` | Simple fill `water_fill`<br>Stroke `water_line` 0.12 mm = 0.68 mu | 0 – ∞ |  |
-| Intermittent or dry | `"class" = 'dry'` | `("[class]" = "dry")` | Simple fill `dry`<br>Stroke `water_line` 0.12 mm = 0.68 mu, dash 1.0/0.6 mm = 5.67/3.4 mu | 0 – ∞ |  |
+| Sea | `"class" = 'sea'` | `("[class]" = "sea")` | Simple fill `sea`<br>Stroke `water_line` 0.12 mm = 0.91 mu | 0 – ∞ |  |
+| Lake or river surface | `"class" IN ('lake','river','reservoir')` | `("[class]" IN "lake,river,reservoir")` | Simple fill `water_fill`<br>Stroke `water_line` 0.12 mm = 0.91 mu | 0 – ∞ |  |
+| Intermittent or dry | `"class" = 'dry'` | `("[class]" = "dry")` | Simple fill `dry`<br>Stroke `water_line` 0.12 mm = 0.91 mu, dash 1.0/0.6 mm = 7.56/4.54 mu | 0 – ∞ |  |
 
 **`water_lines`**
 
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|
-| River | `"class" = 'river'` | `("[class]" = "river")` | Simple line `water_line` 0.45 mm = 2.55 mu, round cap/join | 0 – 1600000 |  |
-| Canal | `"class" = 'canal'` | `("[class]" = "canal")` | Simple line `water_line` 0.35 mm = 1.98 mu, round cap/join | 0 – 1600000 |  |
-| Stream (named) | `"class" = 'stream' AND "name" IS NOT NULL` | `("[class]" = "stream" AND "[name]" != "")` | Simple line `water_line` 0.18 mm = 1.02 mu, round cap/join | 0 – 160000 |  |
-| Stream (unnamed) | `"class" = 'stream' AND "name" IS NULL` | `("[class]" = "stream" AND "[name]" = "")` | Simple line `water_line` 0.12 mm = 0.68 mu, round cap/join | 0 – 35000 |  |
+| River | `"class" = 'river'` | `("[class]" = "river")` | Simple line `water_line` 0.45 mm = 3.4 mu, round cap/join | 0 – 1600000 |  |
+| Canal | `"class" = 'canal'` | `("[class]" = "canal")` | Simple line `water_line` 0.35 mm = 2.65 mu, round cap/join | 0 – 1600000 |  |
+| Stream (named) | `"class" = 'stream' AND "name" IS NOT NULL` | `("[class]" = "stream" AND "[name]" != "")` | Simple line `water_line` 0.18 mm = 1.36 mu, round cap/join | 0 – 160000 |  |
+| Stream (unnamed) | `"class" = 'stream' AND "name" IS NULL` | `("[class]" = "stream" AND "[name]" = "")` | Simple line `water_line` 0.12 mm = 0.91 mu, round cap/join | 0 – 35000 |  |
 
 
 - **Wetland (T3):** wetland fill `#A8C3C1` 60 % plus a line pattern fill `water_line` 0.12 mm (0.68 mu), spacing 1.2 mm (6.8 mu), 0°. Tier P.
@@ -649,7 +650,7 @@ Other land-cover sources are reclassified to the WorldCover codes before styling
 
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|
-| Protected area | `"protect_class" IS NOT NULL` | `("[protect_class]" != "")` | Simple fill `green_mid` 8 %<br>Stroke `green_mid` 0.5 mm = 2.83 mu, dash 3.0/1.5 mm = 17.01/8.5 mu, 80 % | 0 – 1600000 |  |
+| Protected area | `"protect_class" IS NOT NULL` | `("[protect_class]" != "")` | Simple fill `green_mid` 8 %<br>Stroke `green_mid` 0.5 mm = 3.78 mu, dash 3.0/1.5 mm = 22.68/11.34 mu, 80 % | 0 – 1600000 |  |
 
 
 - Use OSM `boundary=protected_area` or the official national / EEA data, not WDPA (its terms restrict commercial use).
@@ -662,10 +663,10 @@ Other land-cover sources are reclassified to the WorldCover codes before styling
 
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|
-| Country | `"admin_level" = 2` | `([admin_level] = 2)` | Simple line `n2` 1.6 mm = 9.07 mu, round cap/join, 60 %<br>Simple line `ink` 0.6 mm = 3.4 mu, dash 4.0/1.0/0.6/1.0 mm = 22.68/5.67/3.4/5.67 mu, flat cap | 0 – ∞ |  |
-| State / region | `"admin_level" = 4` | `([admin_level] = 4)` | Simple line `n5` 0.45 mm = 2.55 mu, dash 4.0/1.2/0.6/1.2 mm = 22.68/6.8/3.4/6.8 mu, flat cap | 0 – 3500000 |  |
-| District | `"admin_level" = 6` | `([admin_level] = 6)` | Simple line `n4` 0.3 mm = 1.7 mu, dash 2.5/1.0 mm = 14.17/5.67 mu, flat cap | 0 – 700000 |  |
-| Municipality | `"admin_level" = 8` | `([admin_level] = 8)` | Simple line `n4` 0.18 mm = 1.02 mu, dash 1.2/0.8 mm = 6.8/4.54 mu, flat cap | 0 – 70000 |  |
+| Country | `"admin_level" = 2` | `([admin_level] = 2)` | Simple line `n2` 1.6 mm = 12.09 mu, round cap/join, 60 %<br>Simple line `ink` 0.6 mm = 4.54 mu, dash 4.0/1.0/0.6/1.0 mm = 30.24/7.56/4.54/7.56 mu, flat cap | 0 – ∞ |  |
+| State / region | `"admin_level" = 4` | `([admin_level] = 4)` | Simple line `n5` 0.45 mm = 3.4 mu, dash 4.0/1.2/0.6/1.2 mm = 30.24/9.07/4.54/9.07 mu, flat cap | 0 – 3500000 |  |
+| District | `"admin_level" = 6` | `([admin_level] = 6)` | Simple line `n4` 0.3 mm = 2.27 mu, dash 2.5/1.0 mm = 18.9/7.56 mu, flat cap | 0 – 700000 |  |
+| Municipality | `"admin_level" = 8` | `([admin_level] = 8)` | Simple line `n4` 0.18 mm = 1.36 mu, dash 1.2/0.8 mm = 9.07/6.05 mu, flat cap | 0 – 70000 |  |
 
 
 The country boundary has a 1.6 mm `n2` underlay at 60 % so it reads above any fill. Boundaries that coincide with a river are drawn anyway (the river is drawn above them, 6.0.3).
@@ -678,35 +679,35 @@ Road casings are drawn under all road fills: QGIS Layer Properties ▸ Symbology
 
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|
-| Motorway (B2–B1) | `"class" = 'motorway'` | `("[class]" = "motorway")` | Simple line `road_motorway_case` 1.62 mm = 9.18 mu, round cap/join<br>Simple line `road_motorway` 1.12 mm = 6.35 mu, round cap/join | 0 – 35000 | casing: layer `roads_casing` |
-| Motorway (B3) | `"class" = 'motorway'` | `("[class]" = "motorway")` | Simple line `road_motorway_case` 1.3 mm = 7.37 mu, round cap/join<br>Simple line `road_motorway` 0.9 mm = 5.1 mu, round cap/join | 35000 – 160000 | casing: layer `roads_casing` |
-| Motorway (B4) | `"class" = 'motorway'` | `("[class]" = "motorway")` | Simple line `road_motorway_case` 0.92 mm = 5.22 mu, round cap/join<br>Simple line `road_motorway` 0.62 mm = 3.51 mu, round cap/join | 160000 – 1600000 | casing: layer `roads_casing` |
-| Trunk (B2–B1) | `"class" = 'trunk'` | `("[class]" = "trunk")` | Simple line `road_trunk_case` 1.38 mm = 7.82 mu, round cap/join<br>Simple line `road_trunk` 0.94 mm = 5.33 mu, round cap/join | 0 – 35000 | casing: layer `roads_casing` |
-| Trunk (B3) | `"class" = 'trunk'` | `("[class]" = "trunk")` | Simple line `road_trunk_case` 1.1 mm = 6.24 mu, round cap/join<br>Simple line `road_trunk` 0.75 mm = 4.25 mu, round cap/join | 35000 – 160000 | casing: layer `roads_casing` |
-| Trunk (B4) | `"class" = 'trunk'` | `("[class]" = "trunk")` | Simple line `road_trunk_case` 0.76 mm = 4.31 mu, round cap/join<br>Simple line `road_trunk` 0.5 mm = 2.83 mu, round cap/join | 160000 – 1600000 | casing: layer `roads_casing` |
-| Primary (B2–B1) | `"class" = 'primary'` | `("[class]" = "primary")` | Simple line `road_primary_case` 1.12 mm = 6.35 mu, round cap/join<br>Simple line `road_primary` 0.75 mm = 4.25 mu, round cap/join | 0 – 35000 | casing: layer `roads_casing` |
-| Primary (B3) | `"class" = 'primary'` | `("[class]" = "primary")` | Simple line `road_primary_case` 0.9 mm = 5.1 mu, round cap/join<br>Simple line `road_primary` 0.6 mm = 3.4 mu, round cap/join | 35000 – 160000 | casing: layer `roads_casing` |
-| Primary (B4) | `"class" = 'primary'` | `("[class]" = "primary")` | Simple line `road_primary_case` 0.56 mm = 3.17 mu, round cap/join<br>Simple line `road_primary` 0.34 mm = 1.93 mu, round cap/join | 160000 – 1600000 | casing: layer `roads_casing` |
-| Secondary (B2–B1) | `"class" = 'secondary'` | `("[class]" = "secondary")` | Simple line `road_secondary` 0.56 mm = 3.17 mu, round cap/join | 0 – 35000 |  |
-| Secondary (B3) | `"class" = 'secondary'` | `("[class]" = "secondary")` | Simple line `road_secondary` 0.45 mm = 2.55 mu, round cap/join | 35000 – 160000 |  |
-| Secondary (B4) | `"class" = 'secondary'` | `("[class]" = "secondary")` | Simple line `road_secondary` 0.2 mm = 1.13 mu, round cap/join | 160000 – 1600000 |  |
-| Tertiary (B2–B1) | `"class" = 'tertiary'` | `("[class]" = "tertiary")` | Simple line `n4` 0.69 mm = 3.91 mu, round cap/join<br>Simple line `paper` 0.44 mm = 2.49 mu, round cap/join | 0 – 35000 | casing: layer `roads_casing` |
-| Tertiary (B3) | `"class" = 'tertiary'` | `("[class]" = "tertiary")` | Simple line `n4` 0.55 mm = 3.12 mu, round cap/join<br>Simple line `paper` 0.35 mm = 1.98 mu, round cap/join | 35000 – 160000 | casing: layer `roads_casing` |
-| Unclassified (B2–B1) | `"class" = 'unclassified'` | `("[class]" = "unclassified")` | Simple line `ink_soft` 0.25 mm = 1.42 mu, round cap/join | 0 – 35000 |  |
-| Unclassified (B3) | `"class" = 'unclassified'` | `("[class]" = "unclassified")` | Simple line `ink_soft` 0.2 mm = 1.13 mu, round cap/join | 35000 – 160000 |  |
+| Motorway (B2–B1) | `"class" = 'motorway'` | `("[class]" = "motorway")` | Simple line `road_motorway_case` 1.62 mm = 12.25 mu, round cap/join<br>Simple line `road_motorway` 1.12 mm = 8.47 mu, round cap/join | 0 – 35000 | casing: layer `roads_casing` |
+| Motorway (B3) | `"class" = 'motorway'` | `("[class]" = "motorway")` | Simple line `road_motorway_case` 1.3 mm = 9.83 mu, round cap/join<br>Simple line `road_motorway` 0.9 mm = 6.8 mu, round cap/join | 35000 – 160000 | casing: layer `roads_casing` |
+| Motorway (B4) | `"class" = 'motorway'` | `("[class]" = "motorway")` | Simple line `road_motorway_case` 0.92 mm = 6.95 mu, round cap/join<br>Simple line `road_motorway` 0.62 mm = 4.69 mu, round cap/join | 160000 – 1600000 | casing: layer `roads_casing` |
+| Trunk (B2–B1) | `"class" = 'trunk'` | `("[class]" = "trunk")` | Simple line `road_trunk_case` 1.38 mm = 10.43 mu, round cap/join<br>Simple line `road_trunk` 0.94 mm = 7.11 mu, round cap/join | 0 – 35000 | casing: layer `roads_casing` |
+| Trunk (B3) | `"class" = 'trunk'` | `("[class]" = "trunk")` | Simple line `road_trunk_case` 1.1 mm = 8.31 mu, round cap/join<br>Simple line `road_trunk` 0.75 mm = 5.67 mu, round cap/join | 35000 – 160000 | casing: layer `roads_casing` |
+| Trunk (B4) | `"class" = 'trunk'` | `("[class]" = "trunk")` | Simple line `road_trunk_case` 0.76 mm = 5.74 mu, round cap/join<br>Simple line `road_trunk` 0.5 mm = 3.78 mu, round cap/join | 160000 – 1600000 | casing: layer `roads_casing` |
+| Primary (B2–B1) | `"class" = 'primary'` | `("[class]" = "primary")` | Simple line `road_primary_case` 1.12 mm = 8.47 mu, round cap/join<br>Simple line `road_primary` 0.75 mm = 5.67 mu, round cap/join | 0 – 35000 | casing: layer `roads_casing` |
+| Primary (B3) | `"class" = 'primary'` | `("[class]" = "primary")` | Simple line `road_primary_case` 0.9 mm = 6.8 mu, round cap/join<br>Simple line `road_primary` 0.6 mm = 4.54 mu, round cap/join | 35000 – 160000 | casing: layer `roads_casing` |
+| Primary (B4) | `"class" = 'primary'` | `("[class]" = "primary")` | Simple line `road_primary_case` 0.56 mm = 4.23 mu, round cap/join<br>Simple line `road_primary` 0.34 mm = 2.57 mu, round cap/join | 160000 – 1600000 | casing: layer `roads_casing` |
+| Secondary (B2–B1) | `"class" = 'secondary'` | `("[class]" = "secondary")` | Simple line `road_secondary` 0.56 mm = 4.23 mu, round cap/join | 0 – 35000 |  |
+| Secondary (B3) | `"class" = 'secondary'` | `("[class]" = "secondary")` | Simple line `road_secondary` 0.45 mm = 3.4 mu, round cap/join | 35000 – 160000 |  |
+| Secondary (B4) | `"class" = 'secondary'` | `("[class]" = "secondary")` | Simple line `road_secondary` 0.2 mm = 1.51 mu, round cap/join | 160000 – 1600000 |  |
+| Tertiary (B2–B1) | `"class" = 'tertiary'` | `("[class]" = "tertiary")` | Simple line `n4` 0.69 mm = 5.22 mu, round cap/join<br>Simple line `paper` 0.44 mm = 3.33 mu, round cap/join | 0 – 35000 | casing: layer `roads_casing` |
+| Tertiary (B3) | `"class" = 'tertiary'` | `("[class]" = "tertiary")` | Simple line `n4` 0.55 mm = 4.16 mu, round cap/join<br>Simple line `paper` 0.35 mm = 2.65 mu, round cap/join | 35000 – 160000 | casing: layer `roads_casing` |
+| Unclassified (B2–B1) | `"class" = 'unclassified'` | `("[class]" = "unclassified")` | Simple line `ink_soft` 0.25 mm = 1.89 mu, round cap/join | 0 – 35000 |  |
+| Unclassified (B3) | `"class" = 'unclassified'` | `("[class]" = "unclassified")` | Simple line `ink_soft` 0.2 mm = 1.51 mu, round cap/join | 35000 – 160000 |  |
 
 **`rail`**
 
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|
-| Railway | `"class" = 'rail'` | `("[class]" = "rail")` | Simple line `ink` 0.45 mm = 2.55 mu, round cap/join<br>Simple line `paper` 0.25 mm = 1.42 mu, dash 1.5/1.5 mm = 8.5/8.5 mu, flat cap | 0 – 1600000 |  |
+| Railway | `"class" = 'rail'` | `("[class]" = "rail")` | Simple line `ink` 0.45 mm = 3.4 mu, round cap/join<br>Simple line `paper` 0.25 mm = 1.89 mu, dash 1.5/1.5 mm = 11.34/11.34 mu, flat cap | 0 – 1600000 |  |
 
 **`paths`**
 
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|
-| Track | `"class" = 'track'` | `("[class]" = "track")` | Simple line `ink_soft` 0.2 mm = 1.13 mu, dash 1.0/0.6 mm = 5.67/3.4 mu, flat cap | 0 – 35000 |  |
-| Path / trail | `"class" IN ('path','footway','bridleway')` | `("[class]" IN "path,footway,bridleway")` | Simple line `ink_soft` 0.15 mm = 0.85 mu, dash 0.6/0.6 mm = 3.4/3.4 mu, flat cap | 0 – 35000 |  |
+| Track | `"class" = 'track'` | `("[class]" = "track")` | Simple line `ink_soft` 0.2 mm = 1.51 mu, dash 1.0/0.6 mm = 7.56/4.54 mu, flat cap | 0 – 35000 |  |
+| Path / trail | `"class" IN ('path','footway','bridleway')` | `("[class]" IN "path,footway,bridleway")` | Simple line `ink_soft` 0.15 mm = 1.13 mu, dash 0.6/0.6 mm = 4.54/4.54 mu, flat cap | 0 – 35000 |  |
 
 
 | Class | T1 width (B4; B3 = × 1.45; B2 = × 1.8) | T3 width (B3; B2 = × 1.25) |
@@ -728,9 +729,9 @@ Place points from the Adelaide rules; built-up areas come from land cover (6.2) 
 
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|
-| City | `"place" = 'city'` | `("[place]" = "city")` | Simple marker circle 2.6 mm = 14.74 mu, fill `paper`, stroke `ink` 0.5 mm = 2.83 mu | 0 – ∞ |  |
-| Town | `"place" = 'town'` | `("[place]" = "town")` | Simple marker circle 1.4 mm = 7.94 mu, fill `ink`, stroke `paper` 0.2 mm = 1.13 mu | 0 – ∞ |  |
-| Village | `"place" = 'village'` | `("[place]" = "village")` | Simple marker circle 0.8 mm = 4.54 mu, fill `ink_soft`, stroke `paper` 0.12 mm = 0.68 mu | 0 – 700000 |  |
+| City | `"place" = 'city'` | `("[place]" = "city")` | Simple marker circle 2.6 mm = 19.65 mu, fill `paper`, stroke `ink` 0.5 mm = 3.78 mu | 0 – ∞ |  |
+| Town | `"place" = 'town'` | `("[place]" = "town")` | Simple marker circle 1.4 mm = 10.58 mu, fill `ink`, stroke `paper` 0.2 mm = 1.51 mu | 0 – ∞ |  |
+| Village | `"place" = 'village'` | `("[place]" = "village")` | Simple marker circle 0.8 mm = 6.05 mu, fill `ink_soft`, stroke `paper` 0.12 mm = 0.91 mu | 0 – 700000 |  |
 | Hamlet | `"place" IN ('hamlet','locality')` | `("[place]" IN "hamlet,locality")` |  | 0 – 70000 |  |
 
 
@@ -753,22 +754,22 @@ Rules from the Kosiv–Verkhovyna map, now binding:
 
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|
-| 1–5 | `"n_obs" >= 5 AND "n_species" >= 1 AND "n_species" <= 5` | `([n_obs] >= 5 AND [n_species] >= 1 AND [n_species] <= 5)` | Simple fill `seq_ember_1`<br>Stroke `ink_soft` 0.1 mm = 0.57 mu, 40 % | 7000 – 1600000 |  |
-| 6–9 | `"n_obs" >= 5 AND "n_species" >= 6 AND "n_species" <= 9` | `([n_obs] >= 5 AND [n_species] >= 6 AND [n_species] <= 9)` | Simple fill `seq_ember_2`<br>Stroke `ink_soft` 0.1 mm = 0.57 mu, 40 % | 7000 – 1600000 |  |
-| 10–15 | `"n_obs" >= 5 AND "n_species" >= 10 AND "n_species" <= 15` | `([n_obs] >= 5 AND [n_species] >= 10 AND [n_species] <= 15)` | Simple fill `seq_ember_3`<br>Stroke `ink_soft` 0.1 mm = 0.57 mu, 40 % | 7000 – 1600000 |  |
-| 16–25 | `"n_obs" >= 5 AND "n_species" >= 16 AND "n_species" <= 25` | `([n_obs] >= 5 AND [n_species] >= 16 AND [n_species] <= 25)` | Simple fill `seq_ember_4`<br>Stroke `ink_soft` 0.1 mm = 0.57 mu, 40 % | 7000 – 1600000 |  |
-| 26 or more | `"n_obs" >= 5 AND "n_species" >= 26 AND "n_species" <= 9999` | `([n_obs] >= 5 AND [n_species] >= 26 AND [n_species] <= 9999)` | Simple fill `seq_ember_5`<br>Stroke `ink_soft` 0.1 mm = 0.57 mu, 40 % | 7000 – 1600000 |  |
-| Fewer than 5 records | `"n_obs" BETWEEN 1 AND 4` | `([n_obs] >= 1 AND [n_obs] <= 4)` | Line pattern fill `nodata_hatch` 0.12 mm = 0.68 mu, spacing 1.0 mm = 5.67 mu, 45°, 69 %, clip lines to shape<br>Stroke `nodata_hatch` 0.12 mm = 0.68 mu, dash 0.8/0.5 mm = 4.54/2.83 mu, 59 % | 7000 – 1600000 |  |
+| 1–5 | `"n_obs" >= 5 AND "n_species" >= 1 AND "n_species" <= 5` | `([n_obs] >= 5 AND [n_species] >= 1 AND [n_species] <= 5)` | Simple fill `seq_ember_1`<br>Stroke `ink_soft` 0.1 mm = 0.76 mu, 40 % | 7000 – 1600000 |  |
+| 6–9 | `"n_obs" >= 5 AND "n_species" >= 6 AND "n_species" <= 9` | `([n_obs] >= 5 AND [n_species] >= 6 AND [n_species] <= 9)` | Simple fill `seq_ember_2`<br>Stroke `ink_soft` 0.1 mm = 0.76 mu, 40 % | 7000 – 1600000 |  |
+| 10–15 | `"n_obs" >= 5 AND "n_species" >= 10 AND "n_species" <= 15` | `([n_obs] >= 5 AND [n_species] >= 10 AND [n_species] <= 15)` | Simple fill `seq_ember_3`<br>Stroke `ink_soft` 0.1 mm = 0.76 mu, 40 % | 7000 – 1600000 |  |
+| 16–25 | `"n_obs" >= 5 AND "n_species" >= 16 AND "n_species" <= 25` | `([n_obs] >= 5 AND [n_species] >= 16 AND [n_species] <= 25)` | Simple fill `seq_ember_4`<br>Stroke `ink_soft` 0.1 mm = 0.76 mu, 40 % | 7000 – 1600000 |  |
+| 26 or more | `"n_obs" >= 5 AND "n_species" >= 26 AND "n_species" <= 9999` | `([n_obs] >= 5 AND [n_species] >= 26 AND [n_species] <= 9999)` | Simple fill `seq_ember_5`<br>Stroke `ink_soft` 0.1 mm = 0.76 mu, 40 % | 7000 – 1600000 |  |
+| Fewer than 5 records | `"n_obs" BETWEEN 1 AND 4` | `([n_obs] >= 1 AND [n_obs] <= 4)` | Line pattern fill `nodata_hatch` 0.12 mm = 0.91 mu, spacing 1.0 mm = 7.56 mu, 45°, 69 %, clip lines to shape<br>Stroke `nodata_hatch` 0.12 mm = 0.91 mu, dash 0.8/0.5 mm = 6.05/3.78 mu, 59 % | 7000 – 1600000 |  |
 
 **`obs_effort`**
 
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|
-| 1–4 | `"n_obs" >= 1 AND "n_obs" <= 4` | `([n_obs] >= 1 AND [n_obs] <= 4)` | Simple fill `effort_1`<br>Stroke `paper` 0.1 mm = 0.57 mu | 7000 – ∞ |  |
-| 5–9 | `"n_obs" >= 5 AND "n_obs" <= 9` | `([n_obs] >= 5 AND [n_obs] <= 9)` | Simple fill `effort_2`<br>Stroke `paper` 0.1 mm = 0.57 mu | 7000 – ∞ |  |
-| 10–24 | `"n_obs" >= 10 AND "n_obs" <= 24` | `([n_obs] >= 10 AND [n_obs] <= 24)` | Simple fill `effort_3`<br>Stroke `paper` 0.1 mm = 0.57 mu | 7000 – ∞ |  |
-| 25–49 | `"n_obs" >= 25 AND "n_obs" <= 49` | `([n_obs] >= 25 AND [n_obs] <= 49)` | Simple fill `effort_4`<br>Stroke `paper` 0.1 mm = 0.57 mu | 7000 – ∞ |  |
-| 50 or more | `"n_obs" >= 50 AND "n_obs" <= 999999` | `([n_obs] >= 50 AND [n_obs] <= 999999)` | Simple fill `effort_5`<br>Stroke `paper` 0.1 mm = 0.57 mu | 7000 – ∞ |  |
+| 1–4 | `"n_obs" >= 1 AND "n_obs" <= 4` | `([n_obs] >= 1 AND [n_obs] <= 4)` | Simple fill `effort_1`<br>Stroke `paper` 0.1 mm = 0.76 mu | 7000 – ∞ |  |
+| 5–9 | `"n_obs" >= 5 AND "n_obs" <= 9` | `([n_obs] >= 5 AND [n_obs] <= 9)` | Simple fill `effort_2`<br>Stroke `paper` 0.1 mm = 0.76 mu | 7000 – ∞ |  |
+| 10–24 | `"n_obs" >= 10 AND "n_obs" <= 24` | `([n_obs] >= 10 AND [n_obs] <= 24)` | Simple fill `effort_3`<br>Stroke `paper` 0.1 mm = 0.76 mu | 7000 – ∞ |  |
+| 25–49 | `"n_obs" >= 25 AND "n_obs" <= 49` | `([n_obs] >= 25 AND [n_obs] <= 49)` | Simple fill `effort_4`<br>Stroke `paper` 0.1 mm = 0.76 mu | 7000 – ∞ |  |
+| 50 or more | `"n_obs" >= 50 AND "n_obs" <= 999999` | `([n_obs] >= 50 AND [n_obs] <= 999999)` | Simple fill `effort_5`<br>Stroke `paper` 0.1 mm = 0.76 mu | 7000 – ∞ |  |
 
 
 `obs_effort` reads the same table as `obs_hex` and is `STATUS OFF` in the Mapfile: it is drawn only in insets (QGIS: its own map theme "effort"; `P-WMS`: a separate WMS layer, never in the default layer list).
@@ -799,12 +800,12 @@ JOIN variable_thresholds t USING (variable);
 
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|
-| Value class 1 | `"stale" = 0 AND "value_class" = 1` | `("[stale]" = "0" AND [value_class] = 1)` | Simple marker data-defined shape from field `symbol` 3.0 mm = 17.01 mu, fill `seq_brand_1`, stroke `ink` 0.3 mm = 1.7 mu | 0 – 1600000 |  |
-| Value class 2 | `"stale" = 0 AND "value_class" = 2` | `("[stale]" = "0" AND [value_class] = 2)` | Simple marker data-defined shape from field `symbol` 3.0 mm = 17.01 mu, fill `seq_brand_2`, stroke `ink` 0.3 mm = 1.7 mu | 0 – 1600000 |  |
-| Value class 3 | `"stale" = 0 AND "value_class" = 3` | `("[stale]" = "0" AND [value_class] = 3)` | Simple marker data-defined shape from field `symbol` 3.0 mm = 17.01 mu, fill `seq_brand_3`, stroke `ink` 0.3 mm = 1.7 mu | 0 – 1600000 |  |
-| Value class 4 | `"stale" = 0 AND "value_class" = 4` | `("[stale]" = "0" AND [value_class] = 4)` | Simple marker data-defined shape from field `symbol` 3.0 mm = 17.01 mu, fill `seq_brand_4`, stroke `ink` 0.3 mm = 1.7 mu | 0 – 1600000 |  |
-| Value class 5 | `"stale" = 0 AND "value_class" = 5` | `("[stale]" = "0" AND [value_class] = 5)` | Simple marker data-defined shape from field `symbol` 3.0 mm = 17.01 mu, fill `seq_brand_5`, stroke `ink` 0.3 mm = 1.7 mu | 0 – 1600000 |  |
-| No current reading | `"stale" = 1` | `("[stale]" = "1")` | Simple marker data-defined shape from field `symbol` 3.0 mm = 17.01 mu, fill `paper`, stroke `n5` 0.3 mm = 1.7 mu | 0 – 1600000 |  |
+| Value class 1 | `"stale" = 0 AND "value_class" = 1` | `("[stale]" = "0" AND [value_class] = 1)` | Simple marker data-defined shape from field `symbol` 3.0 mm = 22.68 mu, fill `seq_brand_1`, stroke `ink` 0.3 mm = 2.27 mu | 0 – 1600000 |  |
+| Value class 2 | `"stale" = 0 AND "value_class" = 2` | `("[stale]" = "0" AND [value_class] = 2)` | Simple marker data-defined shape from field `symbol` 3.0 mm = 22.68 mu, fill `seq_brand_2`, stroke `ink` 0.3 mm = 2.27 mu | 0 – 1600000 |  |
+| Value class 3 | `"stale" = 0 AND "value_class" = 3` | `("[stale]" = "0" AND [value_class] = 3)` | Simple marker data-defined shape from field `symbol` 3.0 mm = 22.68 mu, fill `seq_brand_3`, stroke `ink` 0.3 mm = 2.27 mu | 0 – 1600000 |  |
+| Value class 4 | `"stale" = 0 AND "value_class" = 4` | `("[stale]" = "0" AND [value_class] = 4)` | Simple marker data-defined shape from field `symbol` 3.0 mm = 22.68 mu, fill `seq_brand_4`, stroke `ink` 0.3 mm = 2.27 mu | 0 – 1600000 |  |
+| Value class 5 | `"stale" = 0 AND "value_class" = 5` | `("[stale]" = "0" AND [value_class] = 5)` | Simple marker data-defined shape from field `symbol` 3.0 mm = 22.68 mu, fill `seq_brand_5`, stroke `ink` 0.3 mm = 2.27 mu | 0 – 1600000 |  |
+| No current reading | `"stale" = 1` | `("[stale]" = "1")` | Simple marker data-defined shape from field `symbol` 3.0 mm = 22.68 mu, fill `paper`, stroke `n5` 0.3 mm = 2.27 mu | 0 – 1600000 |  |
 
 
 ### 6.9 Continuous measured surfaces (interpolated rasters)
@@ -832,7 +833,7 @@ JOIN variable_thresholds t USING (variable);
 ### 6.11 Proportional symbols (counts)
 
 - Circle **area** proportional to the value: diameter_mm = 12 × √(value / v_ref), where v_ref is the largest value shown in the legend (fixed for a map series so sizes compare); minimum 1.5 mm.
-- `size_mm` and `size_mu` (= size_mm × 5.6693) are computed in the data. QGIS: Simple marker, Size data-defined by field `size_mm`, unit Millimeters. MapServer: `SIZE [size_mu]`.
+- `size_mm` and `size_mu` (= size_mm × 7.5591) are computed in the data. QGIS: Simple marker, Size data-defined by field `size_mm`, unit Millimeters. MapServer: `SIZE [size_mu]`.
 - Fill: class 4 of the map's ramp at 70 %; stroke `paper` 0.3 mm (1.7 mu).
 - Order: largest drawn first (QGIS: Symbology ▸ Advanced ▸ Control feature rendering order, `"value"` descending; MapServer: the PostGIS `DATA` query ends with `ORDER BY value DESC`).
 - Legend: three nested circles at v_ref, v_ref/4 and v_ref/16 (round numbers).
@@ -843,7 +844,7 @@ JOIN variable_thresholds t USING (variable);
 
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|
-| Route | `"kind" IN ('route','transect')` | `("[kind]" IN "route,transect")` | Simple line `paper` 1.4 mm = 7.94 mu, round cap/join<br>Simple line `accent_terracotta` 0.8 mm = 4.54 mu, round cap/join<br>Marker line every 25 mm = 141.73 mu, chevron 1.6 mm = 9.07 mu `paper`, rotate with line | 0 – 160000 |  |
+| Route | `"kind" IN ('route','transect')` | `("[kind]" IN "route,transect")` | Simple line `paper` 1.4 mm = 10.58 mu, round cap/join<br>Simple line `accent_terracotta` 0.8 mm = 6.05 mu, round cap/join<br>Marker line every 25 mm = 188.98 mu, chevron 1.6 mm = 12.09 mu `paper`, rotate with line | 0 – 160000 |  |
 
 
 The chevrons point in the digitised direction; digitise routes in walking order.
@@ -854,7 +855,7 @@ The chevrons point in the digitised direction; digitise routes in walking order.
 
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|
-| Station | `"num" IS NOT NULL` | `("[num]" != "")` | Simple marker circle 4.0 mm = 22.68 mu, fill `ink`, stroke `paper` 0.3 mm = 1.7 mu | 0 – 160000 |  |
+| Station | `"num" IS NOT NULL` | `("[num]" != "")` | Simple marker circle 4.0 mm = 30.24 mu, fill `ink`, stroke `paper` 0.3 mm = 2.27 mu | 0 – 160000 |  |
 
 
 The number sits centred in the marker (`station_number` role, `paper` on `ink`, 8.3 : 1 or better in every theme). The station list (number, name) goes in the layout or the web feature info, never as a crowded set of labels.
@@ -1186,7 +1187,7 @@ Services are called through the alias only (`/ows/«project»` → `mapserv?map=
 |---|---|---|
 | `PROJECTION` | `"init=epsg:«storage»"` or the PROJ string of a custom CRS (3.1) | |
 | `UNITS` | `METERS` | |
-| `RESOLUTION` / `DEFRESOLUTION` | **96 / 144** | sizes in mu (0.5 pt) so label sizes are exact integers; MapServer scales to any output dpi (Mapbender print sends `map_resolution`) |
+| `RESOLUTION` / `DEFRESOLUTION` | **96 / 192** | widths and symbol sizes in mu (mm × 7.5591); label `SIZE` = pt × 2, an integer for half-point sizes; `OUTLINEWIDTH` per role from `halo_calibration.json` (Appendix F); MapServer scales to any output dpi (Mapbender print sends `map_resolution`) |
 | `SIZE` / `MAXSIZE` | 1600 1131 / 8192 | MAXSIZE allows A3 print at 300 dpi tiles |
 | `IMAGECOLOR` | theme `paper` | |
 | `FONTSET` / `SYMBOLSET` | `"fontset.txt"` (5.3) / `"symbols.sym"` (Appendix D) | aliases fixed by this spec |
@@ -1379,7 +1380,7 @@ Findings from the Kosiv–Verkhovyna map (Stage 4, third round) and the Adelaide
 
 ```json
 {
- "version": "1.0.0",
+ "version": "1.1.0",
  "themes": {
   "t1_brand_duotone": {
    "inputs": {
@@ -1616,13 +1617,13 @@ Generated by `gen_mapfile.py`; zero errors against the mappyfile MapServer 8.0 s
 ```
 MAP
   NAME "cartospec_example"
-  # theme T2 conventional; generated by gen_mapfile.py from CARTOGRAPHIC_SPEC.md v1.0.0
+  # theme T2 conventional; generated by gen_mapfile.py from CARTOGRAPHIC_SPEC.md v1.1.0
   EXTENT 380000 5760000 480000 5840000
   UNITS METERS
   SIZE 1600 1131
   MAXSIZE 8192
   RESOLUTION 96
-  DEFRESOLUTION 144
+  DEFRESOLUTION 192
   IMAGECOLOR 247 243 231
   FONTSET "fontset.txt"
   SYMBOLSET "symbols.sym"
@@ -1786,7 +1787,7 @@ MAP
       END
       STYLE
         OUTLINECOLOR 97 143 177
-        WIDTH 0.68
+        WIDTH 0.91
       END
       LABEL
         FONT "sf4-italic"
@@ -1794,7 +1795,7 @@ MAP
         COLOR 66 104 137
         POSITION CC
         MINFEATURESIZE AUTO
-        BUFFER 6
+        BUFFER 8
         PARTIALS FALSE
         PRIORITY 7
         TEXT "[name]"
@@ -1808,7 +1809,7 @@ MAP
       END
       STYLE
         OUTLINECOLOR 97 143 177
-        WIDTH 0.68
+        WIDTH 0.91
       END
       LABEL
         FONT "sf4-italic"
@@ -1816,7 +1817,7 @@ MAP
         COLOR 66 104 137
         POSITION CC
         MINFEATURESIZE AUTO
-        BUFFER 6
+        BUFFER 8
         PARTIALS FALSE
         PRIORITY 5
         TEXT "[name]"
@@ -1830,8 +1831,8 @@ MAP
       END
       STYLE
         OUTLINECOLOR 97 143 177
-        WIDTH 0.68
-        PATTERN 5.67 3.4 END
+        WIDTH 0.91
+        PATTERN 7.56 4.54 END
         LINECAP BUTT
       END
     END
@@ -1886,8 +1887,8 @@ MAP
       END
       STYLE
         OUTLINECOLOR 78 128 75
-        WIDTH 2.83
-        PATTERN 17.01 8.5 END
+        WIDTH 3.78
+        PATTERN 22.68 11.34 END
         LINECAP BUTT
         OPACITY 80
       END
@@ -1896,10 +1897,10 @@ MAP
         SIZE 14
         COLOR 33 92 55
         OUTLINECOLOR "#F7F3E7CC"
-        OUTLINEWIDTH 3
+        OUTLINEWIDTH 7
         POSITION CC
         MINFEATURESIZE AUTO
-        BUFFER 6
+        BUFFER 8
         PARTIALS FALSE
         PRIORITY 4
         TEXT "[name]"
@@ -1936,7 +1937,7 @@ MAP
       END
       STYLE
         OUTLINECOLOR 64 80 100
-        WIDTH 0.57
+        WIDTH 0.76
         OPACITY 40
       END
     END
@@ -1948,7 +1949,7 @@ MAP
       END
       STYLE
         OUTLINECOLOR 64 80 100
-        WIDTH 0.57
+        WIDTH 0.76
         OPACITY 40
       END
     END
@@ -1960,7 +1961,7 @@ MAP
       END
       STYLE
         OUTLINECOLOR 64 80 100
-        WIDTH 0.57
+        WIDTH 0.76
         OPACITY 40
       END
     END
@@ -1972,7 +1973,7 @@ MAP
       END
       STYLE
         OUTLINECOLOR 64 80 100
-        WIDTH 0.57
+        WIDTH 0.76
         OPACITY 40
       END
     END
@@ -1984,7 +1985,7 @@ MAP
       END
       STYLE
         OUTLINECOLOR 64 80 100
-        WIDTH 0.57
+        WIDTH 0.76
         OPACITY 40
       END
     END
@@ -1994,15 +1995,15 @@ MAP
       STYLE
         SYMBOL "hatch"
         COLOR 103 99 91
-        SIZE 5.67
-        WIDTH 0.68
+        SIZE 7.56
+        WIDTH 0.91
         ANGLE 45
         OPACITY 69
       END
       STYLE
         OUTLINECOLOR 103 99 91
-        WIDTH 0.68
-        PATTERN 4.54 2.83 END
+        WIDTH 0.91
+        PATTERN 6.05 3.78 END
         LINECAP BUTT
         OPACITY 59
       END
@@ -2036,7 +2037,7 @@ MAP
       END
       STYLE
         OUTLINECOLOR 247 243 231
-        WIDTH 0.57
+        WIDTH 0.76
       END
     END
     CLASS
@@ -2047,7 +2048,7 @@ MAP
       END
       STYLE
         OUTLINECOLOR 247 243 231
-        WIDTH 0.57
+        WIDTH 0.76
       END
     END
     CLASS
@@ -2058,7 +2059,7 @@ MAP
       END
       STYLE
         OUTLINECOLOR 247 243 231
-        WIDTH 0.57
+        WIDTH 0.76
       END
     END
     CLASS
@@ -2069,7 +2070,7 @@ MAP
       END
       STYLE
         OUTLINECOLOR 247 243 231
-        WIDTH 0.57
+        WIDTH 0.76
       END
     END
     CLASS
@@ -2080,7 +2081,7 @@ MAP
       END
       STYLE
         OUTLINECOLOR 247 243 231
-        WIDTH 0.57
+        WIDTH 0.76
       END
     END
   END
@@ -2106,15 +2107,15 @@ MAP
       EXPRESSION ([admin_level] = 2)
       STYLE
         COLOR 220 218 211
-        WIDTH 9.07
+        WIDTH 12.09
         LINECAP ROUND
         LINEJOIN ROUND
         OPACITY 60
       END
       STYLE
         COLOR 43 40 36
-        WIDTH 3.4
-        PATTERN 22.68 5.67 3.4 5.67 END
+        WIDTH 4.54
+        PATTERN 30.24 7.56 4.54 7.56 END
         LINECAP BUTT
       END
     END
@@ -2124,8 +2125,8 @@ MAP
       EXPRESSION ([admin_level] = 4)
       STYLE
         COLOR 103 99 91
-        WIDTH 2.55
-        PATTERN 22.68 6.8 3.4 6.8 END
+        WIDTH 3.4
+        PATTERN 30.24 9.07 4.54 9.07 END
         LINECAP BUTT
       END
     END
@@ -2135,8 +2136,8 @@ MAP
       EXPRESSION ([admin_level] = 6)
       STYLE
         COLOR 143 139 130
-        WIDTH 1.7
-        PATTERN 14.17 5.67 END
+        WIDTH 2.27
+        PATTERN 18.9 7.56 END
         LINECAP BUTT
       END
     END
@@ -2146,8 +2147,8 @@ MAP
       EXPRESSION ([admin_level] = 8)
       STYLE
         COLOR 143 139 130
-        WIDTH 1.02
-        PATTERN 6.8 4.54 END
+        WIDTH 1.36
+        PATTERN 9.07 6.05 END
         LINECAP BUTT
       END
     END
@@ -2177,7 +2178,7 @@ MAP
       EXPRESSION ("[class]" = "river")
       STYLE
         COLOR 97 143 177
-        WIDTH 2.55
+        WIDTH 3.4
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2186,11 +2187,11 @@ MAP
         SIZE 14
         COLOR 66 104 137
         OUTLINECOLOR "#F7F3E7CC"
-        OUTLINEWIDTH 3
+        OUTLINEWIDTH 7
         ANGLE FOLLOW
-        REPEATDISTANCE 227
+        REPEATDISTANCE 302
         MAXOVERLAPANGLE 22.5
-        BUFFER 6
+        BUFFER 8
         PARTIALS FALSE
         PRIORITY 6
         TEXT "[name]"
@@ -2201,7 +2202,7 @@ MAP
       EXPRESSION ("[class]" = "canal")
       STYLE
         COLOR 97 143 177
-        WIDTH 1.98
+        WIDTH 2.65
         LINECAP BUTT
         LINEJOIN ROUND
       END
@@ -2210,11 +2211,11 @@ MAP
         SIZE 14
         COLOR 66 104 137
         OUTLINECOLOR "#F7F3E7CC"
-        OUTLINEWIDTH 3
+        OUTLINEWIDTH 7
         ANGLE FOLLOW
-        REPEATDISTANCE 227
+        REPEATDISTANCE 302
         MAXOVERLAPANGLE 22.5
-        BUFFER 6
+        BUFFER 8
         PARTIALS FALSE
         PRIORITY 6
         TEXT "[name]"
@@ -2226,7 +2227,7 @@ MAP
       EXPRESSION ("[class]" = "stream" AND "[name]" != "")
       STYLE
         COLOR 97 143 177
-        WIDTH 1.02
+        WIDTH 1.36
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2235,11 +2236,11 @@ MAP
         SIZE 12
         COLOR 66 104 137
         OUTLINECOLOR "#F7F3E7CC"
-        OUTLINEWIDTH 3
+        OUTLINEWIDTH 7
         ANGLE FOLLOW
-        REPEATDISTANCE 227
+        REPEATDISTANCE 302
         MAXOVERLAPANGLE 22.5
-        BUFFER 6
+        BUFFER 8
         PARTIALS FALSE
         PRIORITY 3
         TEXT "[name]"
@@ -2251,7 +2252,7 @@ MAP
       EXPRESSION ("[class]" = "stream" AND "[name]" = "")
       STYLE
         COLOR 97 143 177
-        WIDTH 0.68
+        WIDTH 0.91
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2280,8 +2281,8 @@ MAP
       EXPRESSION ("[class]" = "track")
       STYLE
         COLOR 64 80 100
-        WIDTH 1.13
-        PATTERN 5.67 3.4 END
+        WIDTH 1.51
+        PATTERN 7.56 4.54 END
         LINECAP BUTT
       END
     END
@@ -2290,8 +2291,8 @@ MAP
       EXPRESSION ("[class]" IN "path,footway,bridleway")
       STYLE
         COLOR 64 80 100
-        WIDTH 0.85
-        PATTERN 3.4 3.4 END
+        WIDTH 1.13
+        PATTERN 4.54 4.54 END
         LINECAP BUTT
       END
     END
@@ -2319,14 +2320,14 @@ MAP
       EXPRESSION ("[class]" = "rail")
       STYLE
         COLOR 43 40 36
-        WIDTH 2.55
+        WIDTH 3.4
         LINECAP BUTT
         LINEJOIN ROUND
       END
       STYLE
         COLOR 247 243 231
-        WIDTH 1.42
-        PATTERN 8.5 8.5 END
+        WIDTH 1.89
+        PATTERN 11.34 11.34 END
         LINECAP BUTT
       END
     END
@@ -2358,7 +2359,7 @@ MAP
       EXPRESSION ("[class]" = "motorway")
       STYLE
         COLOR 132 41 28
-        WIDTH 9.18
+        WIDTH 12.25
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2370,7 +2371,7 @@ MAP
       EXPRESSION ("[class]" = "motorway")
       STYLE
         COLOR 132 41 28
-        WIDTH 7.37
+        WIDTH 9.83
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2382,7 +2383,7 @@ MAP
       EXPRESSION ("[class]" = "motorway")
       STYLE
         COLOR 132 41 28
-        WIDTH 5.22
+        WIDTH 6.95
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2393,7 +2394,7 @@ MAP
       EXPRESSION ("[class]" = "trunk")
       STYLE
         COLOR 150 85 26
-        WIDTH 7.82
+        WIDTH 10.43
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2405,7 +2406,7 @@ MAP
       EXPRESSION ("[class]" = "trunk")
       STYLE
         COLOR 150 85 26
-        WIDTH 6.24
+        WIDTH 8.31
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2417,7 +2418,7 @@ MAP
       EXPRESSION ("[class]" = "trunk")
       STYLE
         COLOR 150 85 26
-        WIDTH 4.31
+        WIDTH 5.74
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2428,7 +2429,7 @@ MAP
       EXPRESSION ("[class]" = "primary")
       STYLE
         COLOR 154 130 38
-        WIDTH 6.35
+        WIDTH 8.47
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2440,7 +2441,7 @@ MAP
       EXPRESSION ("[class]" = "primary")
       STYLE
         COLOR 154 130 38
-        WIDTH 5.1
+        WIDTH 6.8
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2452,7 +2453,7 @@ MAP
       EXPRESSION ("[class]" = "primary")
       STYLE
         COLOR 154 130 38
-        WIDTH 3.17
+        WIDTH 4.23
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2463,7 +2464,7 @@ MAP
       EXPRESSION ("[class]" = "tertiary")
       STYLE
         COLOR 143 139 130
-        WIDTH 3.91
+        WIDTH 5.22
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2475,7 +2476,7 @@ MAP
       EXPRESSION ("[class]" = "tertiary")
       STYLE
         COLOR 143 139 130
-        WIDTH 3.12
+        WIDTH 4.16
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2508,7 +2509,7 @@ MAP
       EXPRESSION ("[class]" = "motorway")
       STYLE
         COLOR 216 86 63
-        WIDTH 6.35
+        WIDTH 8.47
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2520,7 +2521,7 @@ MAP
       EXPRESSION ("[class]" = "motorway")
       STYLE
         COLOR 216 86 63
-        WIDTH 5.1
+        WIDTH 6.8
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2532,7 +2533,7 @@ MAP
       EXPRESSION ("[class]" = "motorway")
       STYLE
         COLOR 216 86 63
-        WIDTH 3.51
+        WIDTH 4.69
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2543,7 +2544,7 @@ MAP
       EXPRESSION ("[class]" = "trunk")
       STYLE
         COLOR 235 148 64
-        WIDTH 5.33
+        WIDTH 7.11
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2555,7 +2556,7 @@ MAP
       EXPRESSION ("[class]" = "trunk")
       STYLE
         COLOR 235 148 64
-        WIDTH 4.25
+        WIDTH 5.67
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2567,7 +2568,7 @@ MAP
       EXPRESSION ("[class]" = "trunk")
       STYLE
         COLOR 235 148 64
-        WIDTH 2.83
+        WIDTH 3.78
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2578,7 +2579,7 @@ MAP
       EXPRESSION ("[class]" = "primary")
       STYLE
         COLOR 244 212 98
-        WIDTH 4.25
+        WIDTH 5.67
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2590,7 +2591,7 @@ MAP
       EXPRESSION ("[class]" = "primary")
       STYLE
         COLOR 244 212 98
-        WIDTH 3.4
+        WIDTH 4.54
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2602,7 +2603,7 @@ MAP
       EXPRESSION ("[class]" = "primary")
       STYLE
         COLOR 244 212 98
-        WIDTH 1.93
+        WIDTH 2.57
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2613,7 +2614,7 @@ MAP
       EXPRESSION ("[class]" = "secondary")
       STYLE
         COLOR 138 128 114
-        WIDTH 3.17
+        WIDTH 4.23
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2625,7 +2626,7 @@ MAP
       EXPRESSION ("[class]" = "secondary")
       STYLE
         COLOR 138 128 114
-        WIDTH 2.55
+        WIDTH 3.4
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2637,7 +2638,7 @@ MAP
       EXPRESSION ("[class]" = "secondary")
       STYLE
         COLOR 138 128 114
-        WIDTH 1.13
+        WIDTH 1.51
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2648,7 +2649,7 @@ MAP
       EXPRESSION ("[class]" = "tertiary")
       STYLE
         COLOR 247 243 231
-        WIDTH 2.49
+        WIDTH 3.33
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2660,7 +2661,7 @@ MAP
       EXPRESSION ("[class]" = "tertiary")
       STYLE
         COLOR 247 243 231
-        WIDTH 1.98
+        WIDTH 2.65
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2671,7 +2672,7 @@ MAP
       EXPRESSION ("[class]" = "unclassified")
       STYLE
         COLOR 64 80 100
-        WIDTH 1.42
+        WIDTH 1.89
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2683,7 +2684,7 @@ MAP
       EXPRESSION ("[class]" = "unclassified")
       STYLE
         COLOR 64 80 100
-        WIDTH 1.13
+        WIDTH 1.51
         LINECAP ROUND
         LINEJOIN ROUND
       END
@@ -2714,22 +2715,22 @@ MAP
       EXPRESSION ("[kind]" IN "route,transect")
       STYLE
         COLOR 247 243 231
-        WIDTH 7.94
+        WIDTH 10.58
         LINECAP ROUND
         LINEJOIN ROUND
       END
       STYLE
         COLOR 181 100 60
-        WIDTH 4.54
+        WIDTH 6.05
         LINECAP ROUND
         LINEJOIN ROUND
       END
       STYLE
         SYMBOL "chevron"
-        SIZE 9.07
+        SIZE 12.09
         COLOR 247 243 231
-        WIDTH 1.7
-        GAP -141.73
+        WIDTH 2.27
+        GAP -188.98
         ANGLE AUTO
       END
     END
@@ -2758,20 +2759,20 @@ MAP
       EXPRESSION ("[place]" = "city")
       STYLE
         SYMBOL "circle"
-        SIZE 14.74
+        SIZE 19.65
         COLOR 247 243 231
         OUTLINECOLOR 43 40 36
-        WIDTH 2.83
+        WIDTH 3.78
       END
       LABEL
         FONT "ss3-semibold"
         SIZE 22
         COLOR 43 40 36
         OUTLINECOLOR "#F7F3E7CC"
-        OUTLINEWIDTH 6
+        OUTLINEWIDTH 19
         POSITION AUTO
-        OFFSET 11 11
-        BUFFER 6
+        OFFSET 14 14
+        BUFFER 8
         PARTIALS FALSE
         PRIORITY 10
         TEXT (upper("[name]"))
@@ -2782,20 +2783,20 @@ MAP
       EXPRESSION ("[place]" = "town")
       STYLE
         SYMBOL "circle"
-        SIZE 7.94
+        SIZE 10.58
         COLOR 43 40 36
         OUTLINECOLOR 247 243 231
-        WIDTH 1.13
+        WIDTH 1.51
       END
       LABEL
         FONT "ss3-regular"
         SIZE 16
         COLOR 43 40 36
         OUTLINECOLOR "#F7F3E7CC"
-        OUTLINEWIDTH 4
+        OUTLINEWIDTH 11
         POSITION AUTO
-        OFFSET 7 7
-        BUFFER 6
+        OFFSET 10 10
+        BUFFER 8
         PARTIALS FALSE
         PRIORITY 8
         TEXT "[name]"
@@ -2807,20 +2808,20 @@ MAP
       EXPRESSION ("[place]" = "village")
       STYLE
         SYMBOL "circle"
-        SIZE 4.54
+        SIZE 6.05
         COLOR 64 80 100
         OUTLINECOLOR 247 243 231
-        WIDTH 0.68
+        WIDTH 0.91
       END
       LABEL
         FONT "ss3-regular"
         SIZE 13
         COLOR 43 40 36
         OUTLINECOLOR "#F7F3E7CC"
-        OUTLINEWIDTH 3
+        OUTLINEWIDTH 8
         POSITION AUTO
-        OFFSET 5 5
-        BUFFER 6
+        OFFSET 6 6
+        BUFFER 8
         PARTIALS FALSE
         PRIORITY 4
         TEXT "[name]"
@@ -2835,9 +2836,9 @@ MAP
         SIZE 12
         COLOR 64 80 100
         OUTLINECOLOR "#F7F3E7CC"
-        OUTLINEWIDTH 3
+        OUTLINEWIDTH 7
         POSITION CC
-        BUFFER 6
+        BUFFER 8
         PARTIALS FALSE
         PRIORITY 2
         TEXT "[name]"
@@ -2870,10 +2871,10 @@ MAP
       EXPRESSION ("[stale]" = "0" AND [value_class] = 1)
       STYLE
         SYMBOL [symbol]
-        SIZE 17.01
+        SIZE 22.68
         COLOR 204 229 245
         OUTLINECOLOR 43 40 36
-        WIDTH 1.7
+        WIDTH 2.27
       END
     END
     CLASS
@@ -2881,10 +2882,10 @@ MAP
       EXPRESSION ("[stale]" = "0" AND [value_class] = 2)
       STYLE
         SYMBOL [symbol]
-        SIZE 17.01
+        SIZE 22.68
         COLOR 128 180 214
         OUTLINECOLOR 43 40 36
-        WIDTH 1.7
+        WIDTH 2.27
       END
     END
     CLASS
@@ -2892,10 +2893,10 @@ MAP
       EXPRESSION ("[stale]" = "0" AND [value_class] = 3)
       STYLE
         SYMBOL [symbol]
-        SIZE 17.01
+        SIZE 22.68
         COLOR 86 129 162
         OUTLINECOLOR 43 40 36
-        WIDTH 1.7
+        WIDTH 2.27
       END
     END
     CLASS
@@ -2903,10 +2904,10 @@ MAP
       EXPRESSION ("[stale]" = "0" AND [value_class] = 4)
       STYLE
         SYMBOL [symbol]
-        SIZE 17.01
+        SIZE 22.68
         COLOR 46 81 114
         OUTLINECOLOR 43 40 36
-        WIDTH 1.7
+        WIDTH 2.27
       END
     END
     CLASS
@@ -2914,10 +2915,10 @@ MAP
       EXPRESSION ("[stale]" = "0" AND [value_class] = 5)
       STYLE
         SYMBOL [symbol]
-        SIZE 17.01
+        SIZE 22.68
         COLOR 11 37 69
         OUTLINECOLOR 43 40 36
-        WIDTH 1.7
+        WIDTH 2.27
       END
     END
     CLASS
@@ -2925,10 +2926,10 @@ MAP
       EXPRESSION ("[stale]" = "1")
       STYLE
         SYMBOL [symbol]
-        SIZE 17.01
+        SIZE 22.68
         COLOR 247 243 231
         OUTLINECOLOR 103 99 91
-        WIDTH 1.7
+        WIDTH 2.27
       END
     END
   END
@@ -2958,10 +2959,10 @@ MAP
       EXPRESSION ("[num]" != "")
       STYLE
         SYMBOL "circle"
-        SIZE 22.68
+        SIZE 30.24
         COLOR 43 40 36
         OUTLINECOLOR 247 243 231
-        WIDTH 1.7
+        WIDTH 2.27
       END
       LABEL
         FONT "ss3-semibold"
@@ -2969,7 +2970,7 @@ MAP
         COLOR 247 243 231
         POSITION CC
         FORCE TRUE
-        BUFFER 6
+        BUFFER 8
         PARTIALS FALSE
         PRIORITY 10
         TEXT "[num]"
@@ -3041,3 +3042,27 @@ END
 6. Licence and owner statements for Erdpuls / UBEC sensor and observation data.
 
 **Next tools to write** (not part of this version): `tools/render_qgis.py` (QGIS reference render for 13.4 step 5), `spec_to_qml.py` (tier-P `.qml` styles from `gen_mapfile.py` data), `spec_to_sld.py` (6.15).
+
+## Appendix F. MapServer sizes measured (`DEFRESOLUTION 192`)
+
+Measured 2026-12-19 with MapServer version 8.6.7 PROJ version 9.9 GDAL version 3.13, AGG/PNG output at `RESOLUTION 96`, `DEFRESOLUTION 192`, by `tools/calibrate_halo.py` (results in `halo_calibration.json`). Re-measure after a change of a role's font, size or halo, or of the MapServer version.
+
+**Widths and symbol sizes.** A line `WIDTH 30` is drawn 15.0 px wide at 96 dpi (3.97 mm): mu = mm × 7.5591, as `DEFRESOLUTION / 25.4` predicts. At 144 the same line is 20.0 px (5.30 mm), mu = mm × 5.666.
+
+**Label size.** Cap height of "H" at `SIZE` = 2 × 36, against the font's OS/2 cap height; `SIZE` per pt (expected 2.0): `alg-bold` 1.988, `alg-italic` 1.97, `algs-italic` 1.982, `algs-medium` 1.988, `algs-regular` 1.985, `sf4-bold` 2.075, `sf4-italic` 1.949, `ss3-italic` 2.044, `ss3-regular` 2.044, `ss3-semibold` 2.044. All within 5 %: `SIZE` = pt × 2 holds at 192. At 144 the same rule gives `SIZE` per pt 1.49 (Alegreya Sans): every label drawn about 35 % too large (1.0.0).
+
+**Halo.** MapServer's `OUTLINEWIDTH` is a stroke centred on the glyph outline; each unit adds about 0.25 px of halo at 192, but part of the stroke lies under the glyph, and that part grows with the text size (about 0.4 px at `SIZE 18`, nearly 2 px at `SIZE 48`; at `SIZE 160` no halo shows below `OUTLINEWIDTH 28`). No formula maps the QGIS buffer in mm to `OUTLINEWIDTH`, so each role is measured in both font sets: text "I      I      I      I" at the role's `SIZE`, black, red outline; on the row through the middle of the stems the red coverage ((R − G) / 255) summed over 8 edges gives the halo radius. The value nearest the role's halo is kept; every role lies within 0.1 mm. On italic stems the horizontal width overstates the radius by about 2 %.
+
+| Role | Size pt | Halo mm | Workhorse: `OUTLINEWIDTH` → halo drawn | Field journal: `OUTLINEWIDTH` → halo drawn |
+|---|---|---|---|---|
+| `place_city` | 11 | 1.0 | `ss3-semibold` 19 → 1.00 mm | `algs-medium` 18 → 0.94 mm |
+| `place_town` | 8 | 0.7 | `ss3-regular` 11 → 0.68 mm | `algs-regular` 11 → 0.71 mm |
+| `place_village` | 6.5 | 0.5 | `ss3-regular` 8 → 0.48 mm | `algs-regular` 8 → 0.50 mm |
+| `place_hamlet` | 6 | 0.5 | `ss3-regular` 7 → 0.48 mm | `algs-regular` 7 → 0.50 mm |
+| `water_river` | 7 | 0.5 | `sf4-italic` 7 → 0.47 mm | `alg-italic` 7 → 0.52 mm |
+| `water_stream` | 6 | 0.5 | `sf4-italic` 7 → 0.50 mm | `alg-italic` 7 → 0.52 mm |
+| `peak` | 6 | 0.5 | `ss3-regular` 7 → 0.48 mm | `algs-regular` 7 → 0.50 mm |
+| `contour_label` | 5.5 | 0.4 | `ss3-regular` 6 → 0.37 mm | `algs-regular` 6 → 0.39 mm |
+| `protected_area` | 7 | 0.5 | `ss3-italic` 7 → 0.49 mm | `algs-italic` 7 → 0.50 mm |
+| `road_ref` | 5.5 | 0.5 | `ss3-semibold` 10 → 0.50 mm | `algs-medium` 8 → 0.48 mm |
+| `thematic_value` | 6.5 | 0.6 | `ss3-semibold` 12 → 0.61 mm | `algs-medium` 10 → 0.59 mm |

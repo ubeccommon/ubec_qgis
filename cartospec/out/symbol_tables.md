@@ -22,50 +22,50 @@
 <!-- water_polygons -->
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|
-| Sea | `"class" = 'sea'` | `("[class]" = "sea")` | Simple fill `sea`<br>Stroke `water_line` 0.12 mm = 0.68 mu | 0 – ∞ |  |
-| Lake or river surface | `"class" IN ('lake','river','reservoir')` | `("[class]" IN "lake,river,reservoir")` | Simple fill `water_fill`<br>Stroke `water_line` 0.12 mm = 0.68 mu | 0 – ∞ |  |
-| Intermittent or dry | `"class" = 'dry'` | `("[class]" = "dry")` | Simple fill `dry`<br>Stroke `water_line` 0.12 mm = 0.68 mu, dash 1.0/0.6 mm = 5.67/3.4 mu | 0 – ∞ |  |
+| Sea | `"class" = 'sea'` | `("[class]" = "sea")` | Simple fill `sea`<br>Stroke `water_line` 0.12 mm = 0.91 mu | 0 – ∞ |  |
+| Lake or river surface | `"class" IN ('lake','river','reservoir')` | `("[class]" IN "lake,river,reservoir")` | Simple fill `water_fill`<br>Stroke `water_line` 0.12 mm = 0.91 mu | 0 – ∞ |  |
+| Intermittent or dry | `"class" = 'dry'` | `("[class]" = "dry")` | Simple fill `dry`<br>Stroke `water_line` 0.12 mm = 0.91 mu, dash 1.0/0.6 mm = 7.56/4.54 mu | 0 – ∞ |  |
 
 <!-- water_lines -->
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|
-| River | `"class" = 'river'` | `("[class]" = "river")` | Simple line `water_line` 0.45 mm = 2.55 mu, round cap/join | 0 – 1600000 |  |
-| Canal | `"class" = 'canal'` | `("[class]" = "canal")` | Simple line `water_line` 0.35 mm = 1.98 mu, round cap/join | 0 – 1600000 |  |
-| Stream (named) | `"class" = 'stream' AND "name" IS NOT NULL` | `("[class]" = "stream" AND "[name]" != "")` | Simple line `water_line` 0.18 mm = 1.02 mu, round cap/join | 0 – 160000 |  |
-| Stream (unnamed) | `"class" = 'stream' AND "name" IS NULL` | `("[class]" = "stream" AND "[name]" = "")` | Simple line `water_line` 0.12 mm = 0.68 mu, round cap/join | 0 – 35000 |  |
+| River | `"class" = 'river'` | `("[class]" = "river")` | Simple line `water_line` 0.45 mm = 3.4 mu, round cap/join | 0 – 1600000 |  |
+| Canal | `"class" = 'canal'` | `("[class]" = "canal")` | Simple line `water_line` 0.35 mm = 2.65 mu, round cap/join | 0 – 1600000 |  |
+| Stream (named) | `"class" = 'stream' AND "name" IS NOT NULL` | `("[class]" = "stream" AND "[name]" != "")` | Simple line `water_line` 0.18 mm = 1.36 mu, round cap/join | 0 – 160000 |  |
+| Stream (unnamed) | `"class" = 'stream' AND "name" IS NULL` | `("[class]" = "stream" AND "[name]" = "")` | Simple line `water_line` 0.12 mm = 0.91 mu, round cap/join | 0 – 35000 |  |
 
 <!-- protected_areas -->
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|
-| Protected area | `"protect_class" IS NOT NULL` | `("[protect_class]" != "")` | Simple fill `green_mid` 8 %<br>Stroke `green_mid` 0.5 mm = 2.83 mu, dash 3.0/1.5 mm = 17.01/8.5 mu, 80 % | 0 – 1600000 |  |
+| Protected area | `"protect_class" IS NOT NULL` | `("[protect_class]" != "")` | Simple fill `green_mid` 8 %<br>Stroke `green_mid` 0.5 mm = 3.78 mu, dash 3.0/1.5 mm = 22.68/11.34 mu, 80 % | 0 – 1600000 |  |
 
 <!-- admin_boundaries -->
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|
-| Country | `"admin_level" = 2` | `([admin_level] = 2)` | Simple line `n2` 1.6 mm = 9.07 mu, round cap/join, 60 %<br>Simple line `ink` 0.6 mm = 3.4 mu, dash 4.0/1.0/0.6/1.0 mm = 22.68/5.67/3.4/5.67 mu, flat cap | 0 – ∞ |  |
-| State / region | `"admin_level" = 4` | `([admin_level] = 4)` | Simple line `n5` 0.45 mm = 2.55 mu, dash 4.0/1.2/0.6/1.2 mm = 22.68/6.8/3.4/6.8 mu, flat cap | 0 – 3500000 |  |
-| District | `"admin_level" = 6` | `([admin_level] = 6)` | Simple line `n4` 0.3 mm = 1.7 mu, dash 2.5/1.0 mm = 14.17/5.67 mu, flat cap | 0 – 700000 |  |
-| Municipality | `"admin_level" = 8` | `([admin_level] = 8)` | Simple line `n4` 0.18 mm = 1.02 mu, dash 1.2/0.8 mm = 6.8/4.54 mu, flat cap | 0 – 70000 |  |
+| Country | `"admin_level" = 2` | `([admin_level] = 2)` | Simple line `n2` 1.6 mm = 12.09 mu, round cap/join, 60 %<br>Simple line `ink` 0.6 mm = 4.54 mu, dash 4.0/1.0/0.6/1.0 mm = 30.24/7.56/4.54/7.56 mu, flat cap | 0 – ∞ |  |
+| State / region | `"admin_level" = 4` | `([admin_level] = 4)` | Simple line `n5` 0.45 mm = 3.4 mu, dash 4.0/1.2/0.6/1.2 mm = 30.24/9.07/4.54/9.07 mu, flat cap | 0 – 3500000 |  |
+| District | `"admin_level" = 6` | `([admin_level] = 6)` | Simple line `n4` 0.3 mm = 2.27 mu, dash 2.5/1.0 mm = 18.9/7.56 mu, flat cap | 0 – 700000 |  |
+| Municipality | `"admin_level" = 8` | `([admin_level] = 8)` | Simple line `n4` 0.18 mm = 1.36 mu, dash 1.2/0.8 mm = 9.07/6.05 mu, flat cap | 0 – 70000 |  |
 
 <!-- roads -->
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|
-| Motorway (B2–B1) | `"class" = 'motorway'` | `("[class]" = "motorway")` | Simple line `road_motorway_case` 1.62 mm = 9.18 mu, round cap/join<br>Simple line `road_motorway` 1.12 mm = 6.35 mu, round cap/join | 0 – 35000 | casing: layer `roads_casing` |
-| Motorway (B3) | `"class" = 'motorway'` | `("[class]" = "motorway")` | Simple line `road_motorway_case` 1.3 mm = 7.37 mu, round cap/join<br>Simple line `road_motorway` 0.9 mm = 5.1 mu, round cap/join | 35000 – 160000 | casing: layer `roads_casing` |
-| Motorway (B4) | `"class" = 'motorway'` | `("[class]" = "motorway")` | Simple line `road_motorway_case` 0.92 mm = 5.22 mu, round cap/join<br>Simple line `road_motorway` 0.62 mm = 3.51 mu, round cap/join | 160000 – 1600000 | casing: layer `roads_casing` |
-| Trunk (B2–B1) | `"class" = 'trunk'` | `("[class]" = "trunk")` | Simple line `road_trunk_case` 1.38 mm = 7.82 mu, round cap/join<br>Simple line `road_trunk` 0.94 mm = 5.33 mu, round cap/join | 0 – 35000 | casing: layer `roads_casing` |
-| Trunk (B3) | `"class" = 'trunk'` | `("[class]" = "trunk")` | Simple line `road_trunk_case` 1.1 mm = 6.24 mu, round cap/join<br>Simple line `road_trunk` 0.75 mm = 4.25 mu, round cap/join | 35000 – 160000 | casing: layer `roads_casing` |
-| Trunk (B4) | `"class" = 'trunk'` | `("[class]" = "trunk")` | Simple line `road_trunk_case` 0.76 mm = 4.31 mu, round cap/join<br>Simple line `road_trunk` 0.5 mm = 2.83 mu, round cap/join | 160000 – 1600000 | casing: layer `roads_casing` |
-| Primary (B2–B1) | `"class" = 'primary'` | `("[class]" = "primary")` | Simple line `road_primary_case` 1.12 mm = 6.35 mu, round cap/join<br>Simple line `road_primary` 0.75 mm = 4.25 mu, round cap/join | 0 – 35000 | casing: layer `roads_casing` |
-| Primary (B3) | `"class" = 'primary'` | `("[class]" = "primary")` | Simple line `road_primary_case` 0.9 mm = 5.1 mu, round cap/join<br>Simple line `road_primary` 0.6 mm = 3.4 mu, round cap/join | 35000 – 160000 | casing: layer `roads_casing` |
-| Primary (B4) | `"class" = 'primary'` | `("[class]" = "primary")` | Simple line `road_primary_case` 0.56 mm = 3.17 mu, round cap/join<br>Simple line `road_primary` 0.34 mm = 1.93 mu, round cap/join | 160000 – 1600000 | casing: layer `roads_casing` |
-| Secondary (B2–B1) | `"class" = 'secondary'` | `("[class]" = "secondary")` | Simple line `road_secondary` 0.56 mm = 3.17 mu, round cap/join | 0 – 35000 |  |
-| Secondary (B3) | `"class" = 'secondary'` | `("[class]" = "secondary")` | Simple line `road_secondary` 0.45 mm = 2.55 mu, round cap/join | 35000 – 160000 |  |
-| Secondary (B4) | `"class" = 'secondary'` | `("[class]" = "secondary")` | Simple line `road_secondary` 0.2 mm = 1.13 mu, round cap/join | 160000 – 1600000 |  |
-| Tertiary (B2–B1) | `"class" = 'tertiary'` | `("[class]" = "tertiary")` | Simple line `n4` 0.69 mm = 3.91 mu, round cap/join<br>Simple line `paper` 0.44 mm = 2.49 mu, round cap/join | 0 – 35000 | casing: layer `roads_casing` |
-| Tertiary (B3) | `"class" = 'tertiary'` | `("[class]" = "tertiary")` | Simple line `n4` 0.55 mm = 3.12 mu, round cap/join<br>Simple line `paper` 0.35 mm = 1.98 mu, round cap/join | 35000 – 160000 | casing: layer `roads_casing` |
-| Unclassified (B2–B1) | `"class" = 'unclassified'` | `("[class]" = "unclassified")` | Simple line `ink_soft` 0.25 mm = 1.42 mu, round cap/join | 0 – 35000 |  |
-| Unclassified (B3) | `"class" = 'unclassified'` | `("[class]" = "unclassified")` | Simple line `ink_soft` 0.2 mm = 1.13 mu, round cap/join | 35000 – 160000 |  |
+| Motorway (B2–B1) | `"class" = 'motorway'` | `("[class]" = "motorway")` | Simple line `road_motorway_case` 1.62 mm = 12.25 mu, round cap/join<br>Simple line `road_motorway` 1.12 mm = 8.47 mu, round cap/join | 0 – 35000 | casing: layer `roads_casing` |
+| Motorway (B3) | `"class" = 'motorway'` | `("[class]" = "motorway")` | Simple line `road_motorway_case` 1.3 mm = 9.83 mu, round cap/join<br>Simple line `road_motorway` 0.9 mm = 6.8 mu, round cap/join | 35000 – 160000 | casing: layer `roads_casing` |
+| Motorway (B4) | `"class" = 'motorway'` | `("[class]" = "motorway")` | Simple line `road_motorway_case` 0.92 mm = 6.95 mu, round cap/join<br>Simple line `road_motorway` 0.62 mm = 4.69 mu, round cap/join | 160000 – 1600000 | casing: layer `roads_casing` |
+| Trunk (B2–B1) | `"class" = 'trunk'` | `("[class]" = "trunk")` | Simple line `road_trunk_case` 1.38 mm = 10.43 mu, round cap/join<br>Simple line `road_trunk` 0.94 mm = 7.11 mu, round cap/join | 0 – 35000 | casing: layer `roads_casing` |
+| Trunk (B3) | `"class" = 'trunk'` | `("[class]" = "trunk")` | Simple line `road_trunk_case` 1.1 mm = 8.31 mu, round cap/join<br>Simple line `road_trunk` 0.75 mm = 5.67 mu, round cap/join | 35000 – 160000 | casing: layer `roads_casing` |
+| Trunk (B4) | `"class" = 'trunk'` | `("[class]" = "trunk")` | Simple line `road_trunk_case` 0.76 mm = 5.74 mu, round cap/join<br>Simple line `road_trunk` 0.5 mm = 3.78 mu, round cap/join | 160000 – 1600000 | casing: layer `roads_casing` |
+| Primary (B2–B1) | `"class" = 'primary'` | `("[class]" = "primary")` | Simple line `road_primary_case` 1.12 mm = 8.47 mu, round cap/join<br>Simple line `road_primary` 0.75 mm = 5.67 mu, round cap/join | 0 – 35000 | casing: layer `roads_casing` |
+| Primary (B3) | `"class" = 'primary'` | `("[class]" = "primary")` | Simple line `road_primary_case` 0.9 mm = 6.8 mu, round cap/join<br>Simple line `road_primary` 0.6 mm = 4.54 mu, round cap/join | 35000 – 160000 | casing: layer `roads_casing` |
+| Primary (B4) | `"class" = 'primary'` | `("[class]" = "primary")` | Simple line `road_primary_case` 0.56 mm = 4.23 mu, round cap/join<br>Simple line `road_primary` 0.34 mm = 2.57 mu, round cap/join | 160000 – 1600000 | casing: layer `roads_casing` |
+| Secondary (B2–B1) | `"class" = 'secondary'` | `("[class]" = "secondary")` | Simple line `road_secondary` 0.56 mm = 4.23 mu, round cap/join | 0 – 35000 |  |
+| Secondary (B3) | `"class" = 'secondary'` | `("[class]" = "secondary")` | Simple line `road_secondary` 0.45 mm = 3.4 mu, round cap/join | 35000 – 160000 |  |
+| Secondary (B4) | `"class" = 'secondary'` | `("[class]" = "secondary")` | Simple line `road_secondary` 0.2 mm = 1.51 mu, round cap/join | 160000 – 1600000 |  |
+| Tertiary (B2–B1) | `"class" = 'tertiary'` | `("[class]" = "tertiary")` | Simple line `n4` 0.69 mm = 5.22 mu, round cap/join<br>Simple line `paper` 0.44 mm = 3.33 mu, round cap/join | 0 – 35000 | casing: layer `roads_casing` |
+| Tertiary (B3) | `"class" = 'tertiary'` | `("[class]" = "tertiary")` | Simple line `n4` 0.55 mm = 4.16 mu, round cap/join<br>Simple line `paper` 0.35 mm = 2.65 mu, round cap/join | 35000 – 160000 | casing: layer `roads_casing` |
+| Unclassified (B2–B1) | `"class" = 'unclassified'` | `("[class]" = "unclassified")` | Simple line `ink_soft` 0.25 mm = 1.89 mu, round cap/join | 0 – 35000 |  |
+| Unclassified (B3) | `"class" = 'unclassified'` | `("[class]" = "unclassified")` | Simple line `ink_soft` 0.2 mm = 1.51 mu, round cap/join | 35000 – 160000 |  |
 
 <!-- roads_casing -->
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
@@ -75,57 +75,57 @@
 <!-- rail -->
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|
-| Railway | `"class" = 'rail'` | `("[class]" = "rail")` | Simple line `ink` 0.45 mm = 2.55 mu, round cap/join<br>Simple line `paper` 0.25 mm = 1.42 mu, dash 1.5/1.5 mm = 8.5/8.5 mu, flat cap | 0 – 1600000 |  |
+| Railway | `"class" = 'rail'` | `("[class]" = "rail")` | Simple line `ink` 0.45 mm = 3.4 mu, round cap/join<br>Simple line `paper` 0.25 mm = 1.89 mu, dash 1.5/1.5 mm = 11.34/11.34 mu, flat cap | 0 – 1600000 |  |
 
 <!-- paths -->
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|
-| Track | `"class" = 'track'` | `("[class]" = "track")` | Simple line `ink_soft` 0.2 mm = 1.13 mu, dash 1.0/0.6 mm = 5.67/3.4 mu, flat cap | 0 – 35000 |  |
-| Path / trail | `"class" IN ('path','footway','bridleway')` | `("[class]" IN "path,footway,bridleway")` | Simple line `ink_soft` 0.15 mm = 0.85 mu, dash 0.6/0.6 mm = 3.4/3.4 mu, flat cap | 0 – 35000 |  |
+| Track | `"class" = 'track'` | `("[class]" = "track")` | Simple line `ink_soft` 0.2 mm = 1.51 mu, dash 1.0/0.6 mm = 7.56/4.54 mu, flat cap | 0 – 35000 |  |
+| Path / trail | `"class" IN ('path','footway','bridleway')` | `("[class]" IN "path,footway,bridleway")` | Simple line `ink_soft` 0.15 mm = 1.13 mu, dash 0.6/0.6 mm = 4.54/4.54 mu, flat cap | 0 – 35000 |  |
 
 <!-- places -->
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|
-| City | `"place" = 'city'` | `("[place]" = "city")` | Simple marker circle 2.6 mm = 14.74 mu, fill `paper`, stroke `ink` 0.5 mm = 2.83 mu | 0 – ∞ |  |
-| Town | `"place" = 'town'` | `("[place]" = "town")` | Simple marker circle 1.4 mm = 7.94 mu, fill `ink`, stroke `paper` 0.2 mm = 1.13 mu | 0 – ∞ |  |
-| Village | `"place" = 'village'` | `("[place]" = "village")` | Simple marker circle 0.8 mm = 4.54 mu, fill `ink_soft`, stroke `paper` 0.12 mm = 0.68 mu | 0 – 700000 |  |
+| City | `"place" = 'city'` | `("[place]" = "city")` | Simple marker circle 2.6 mm = 19.65 mu, fill `paper`, stroke `ink` 0.5 mm = 3.78 mu | 0 – ∞ |  |
+| Town | `"place" = 'town'` | `("[place]" = "town")` | Simple marker circle 1.4 mm = 10.58 mu, fill `ink`, stroke `paper` 0.2 mm = 1.51 mu | 0 – ∞ |  |
+| Village | `"place" = 'village'` | `("[place]" = "village")` | Simple marker circle 0.8 mm = 6.05 mu, fill `ink_soft`, stroke `paper` 0.12 mm = 0.91 mu | 0 – 700000 |  |
 | Hamlet | `"place" IN ('hamlet','locality')` | `("[place]" IN "hamlet,locality")` |  | 0 – 70000 |  |
 
 <!-- obs_hex -->
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|
-| 1–5 | `"n_obs" >= 5 AND "n_species" >= 1 AND "n_species" <= 5` | `([n_obs] >= 5 AND [n_species] >= 1 AND [n_species] <= 5)` | Simple fill `seq_ember_1`<br>Stroke `ink_soft` 0.1 mm = 0.57 mu, 40 % | 7000 – 1600000 |  |
-| 6–9 | `"n_obs" >= 5 AND "n_species" >= 6 AND "n_species" <= 9` | `([n_obs] >= 5 AND [n_species] >= 6 AND [n_species] <= 9)` | Simple fill `seq_ember_2`<br>Stroke `ink_soft` 0.1 mm = 0.57 mu, 40 % | 7000 – 1600000 |  |
-| 10–15 | `"n_obs" >= 5 AND "n_species" >= 10 AND "n_species" <= 15` | `([n_obs] >= 5 AND [n_species] >= 10 AND [n_species] <= 15)` | Simple fill `seq_ember_3`<br>Stroke `ink_soft` 0.1 mm = 0.57 mu, 40 % | 7000 – 1600000 |  |
-| 16–25 | `"n_obs" >= 5 AND "n_species" >= 16 AND "n_species" <= 25` | `([n_obs] >= 5 AND [n_species] >= 16 AND [n_species] <= 25)` | Simple fill `seq_ember_4`<br>Stroke `ink_soft` 0.1 mm = 0.57 mu, 40 % | 7000 – 1600000 |  |
-| 26 or more | `"n_obs" >= 5 AND "n_species" >= 26 AND "n_species" <= 9999` | `([n_obs] >= 5 AND [n_species] >= 26 AND [n_species] <= 9999)` | Simple fill `seq_ember_5`<br>Stroke `ink_soft` 0.1 mm = 0.57 mu, 40 % | 7000 – 1600000 |  |
-| Fewer than 5 records | `"n_obs" BETWEEN 1 AND 4` | `([n_obs] >= 1 AND [n_obs] <= 4)` | Line pattern fill `nodata_hatch` 0.12 mm = 0.68 mu, spacing 1.0 mm = 5.67 mu, 45°, 69 %, clip lines to shape<br>Stroke `nodata_hatch` 0.12 mm = 0.68 mu, dash 0.8/0.5 mm = 4.54/2.83 mu, 59 % | 7000 – 1600000 |  |
+| 1–5 | `"n_obs" >= 5 AND "n_species" >= 1 AND "n_species" <= 5` | `([n_obs] >= 5 AND [n_species] >= 1 AND [n_species] <= 5)` | Simple fill `seq_ember_1`<br>Stroke `ink_soft` 0.1 mm = 0.76 mu, 40 % | 7000 – 1600000 |  |
+| 6–9 | `"n_obs" >= 5 AND "n_species" >= 6 AND "n_species" <= 9` | `([n_obs] >= 5 AND [n_species] >= 6 AND [n_species] <= 9)` | Simple fill `seq_ember_2`<br>Stroke `ink_soft` 0.1 mm = 0.76 mu, 40 % | 7000 – 1600000 |  |
+| 10–15 | `"n_obs" >= 5 AND "n_species" >= 10 AND "n_species" <= 15` | `([n_obs] >= 5 AND [n_species] >= 10 AND [n_species] <= 15)` | Simple fill `seq_ember_3`<br>Stroke `ink_soft` 0.1 mm = 0.76 mu, 40 % | 7000 – 1600000 |  |
+| 16–25 | `"n_obs" >= 5 AND "n_species" >= 16 AND "n_species" <= 25` | `([n_obs] >= 5 AND [n_species] >= 16 AND [n_species] <= 25)` | Simple fill `seq_ember_4`<br>Stroke `ink_soft` 0.1 mm = 0.76 mu, 40 % | 7000 – 1600000 |  |
+| 26 or more | `"n_obs" >= 5 AND "n_species" >= 26 AND "n_species" <= 9999` | `([n_obs] >= 5 AND [n_species] >= 26 AND [n_species] <= 9999)` | Simple fill `seq_ember_5`<br>Stroke `ink_soft` 0.1 mm = 0.76 mu, 40 % | 7000 – 1600000 |  |
+| Fewer than 5 records | `"n_obs" BETWEEN 1 AND 4` | `([n_obs] >= 1 AND [n_obs] <= 4)` | Line pattern fill `nodata_hatch` 0.12 mm = 0.91 mu, spacing 1.0 mm = 7.56 mu, 45°, 69 %, clip lines to shape<br>Stroke `nodata_hatch` 0.12 mm = 0.91 mu, dash 0.8/0.5 mm = 6.05/3.78 mu, 59 % | 7000 – 1600000 |  |
 
 <!-- obs_effort -->
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|
-| 1–4 | `"n_obs" >= 1 AND "n_obs" <= 4` | `([n_obs] >= 1 AND [n_obs] <= 4)` | Simple fill `effort_1`<br>Stroke `paper` 0.1 mm = 0.57 mu | 7000 – ∞ |  |
-| 5–9 | `"n_obs" >= 5 AND "n_obs" <= 9` | `([n_obs] >= 5 AND [n_obs] <= 9)` | Simple fill `effort_2`<br>Stroke `paper` 0.1 mm = 0.57 mu | 7000 – ∞ |  |
-| 10–24 | `"n_obs" >= 10 AND "n_obs" <= 24` | `([n_obs] >= 10 AND [n_obs] <= 24)` | Simple fill `effort_3`<br>Stroke `paper` 0.1 mm = 0.57 mu | 7000 – ∞ |  |
-| 25–49 | `"n_obs" >= 25 AND "n_obs" <= 49` | `([n_obs] >= 25 AND [n_obs] <= 49)` | Simple fill `effort_4`<br>Stroke `paper` 0.1 mm = 0.57 mu | 7000 – ∞ |  |
-| 50 or more | `"n_obs" >= 50 AND "n_obs" <= 999999` | `([n_obs] >= 50 AND [n_obs] <= 999999)` | Simple fill `effort_5`<br>Stroke `paper` 0.1 mm = 0.57 mu | 7000 – ∞ |  |
+| 1–4 | `"n_obs" >= 1 AND "n_obs" <= 4` | `([n_obs] >= 1 AND [n_obs] <= 4)` | Simple fill `effort_1`<br>Stroke `paper` 0.1 mm = 0.76 mu | 7000 – ∞ |  |
+| 5–9 | `"n_obs" >= 5 AND "n_obs" <= 9` | `([n_obs] >= 5 AND [n_obs] <= 9)` | Simple fill `effort_2`<br>Stroke `paper` 0.1 mm = 0.76 mu | 7000 – ∞ |  |
+| 10–24 | `"n_obs" >= 10 AND "n_obs" <= 24` | `([n_obs] >= 10 AND [n_obs] <= 24)` | Simple fill `effort_3`<br>Stroke `paper` 0.1 mm = 0.76 mu | 7000 – ∞ |  |
+| 25–49 | `"n_obs" >= 25 AND "n_obs" <= 49` | `([n_obs] >= 25 AND [n_obs] <= 49)` | Simple fill `effort_4`<br>Stroke `paper` 0.1 mm = 0.76 mu | 7000 – ∞ |  |
+| 50 or more | `"n_obs" >= 50 AND "n_obs" <= 999999` | `([n_obs] >= 50 AND [n_obs] <= 999999)` | Simple fill `effort_5`<br>Stroke `paper` 0.1 mm = 0.76 mu | 7000 – ∞ |  |
 
 <!-- sensors -->
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|
-| Value class 1 | `"stale" = 0 AND "value_class" = 1` | `("[stale]" = "0" AND [value_class] = 1)` | Simple marker data-defined shape from field `symbol` 3.0 mm = 17.01 mu, fill `seq_brand_1`, stroke `ink` 0.3 mm = 1.7 mu | 0 – 1600000 |  |
-| Value class 2 | `"stale" = 0 AND "value_class" = 2` | `("[stale]" = "0" AND [value_class] = 2)` | Simple marker data-defined shape from field `symbol` 3.0 mm = 17.01 mu, fill `seq_brand_2`, stroke `ink` 0.3 mm = 1.7 mu | 0 – 1600000 |  |
-| Value class 3 | `"stale" = 0 AND "value_class" = 3` | `("[stale]" = "0" AND [value_class] = 3)` | Simple marker data-defined shape from field `symbol` 3.0 mm = 17.01 mu, fill `seq_brand_3`, stroke `ink` 0.3 mm = 1.7 mu | 0 – 1600000 |  |
-| Value class 4 | `"stale" = 0 AND "value_class" = 4` | `("[stale]" = "0" AND [value_class] = 4)` | Simple marker data-defined shape from field `symbol` 3.0 mm = 17.01 mu, fill `seq_brand_4`, stroke `ink` 0.3 mm = 1.7 mu | 0 – 1600000 |  |
-| Value class 5 | `"stale" = 0 AND "value_class" = 5` | `("[stale]" = "0" AND [value_class] = 5)` | Simple marker data-defined shape from field `symbol` 3.0 mm = 17.01 mu, fill `seq_brand_5`, stroke `ink` 0.3 mm = 1.7 mu | 0 – 1600000 |  |
-| No current reading | `"stale" = 1` | `("[stale]" = "1")` | Simple marker data-defined shape from field `symbol` 3.0 mm = 17.01 mu, fill `paper`, stroke `n5` 0.3 mm = 1.7 mu | 0 – 1600000 |  |
+| Value class 1 | `"stale" = 0 AND "value_class" = 1` | `("[stale]" = "0" AND [value_class] = 1)` | Simple marker data-defined shape from field `symbol` 3.0 mm = 22.68 mu, fill `seq_brand_1`, stroke `ink` 0.3 mm = 2.27 mu | 0 – 1600000 |  |
+| Value class 2 | `"stale" = 0 AND "value_class" = 2` | `("[stale]" = "0" AND [value_class] = 2)` | Simple marker data-defined shape from field `symbol` 3.0 mm = 22.68 mu, fill `seq_brand_2`, stroke `ink` 0.3 mm = 2.27 mu | 0 – 1600000 |  |
+| Value class 3 | `"stale" = 0 AND "value_class" = 3` | `("[stale]" = "0" AND [value_class] = 3)` | Simple marker data-defined shape from field `symbol` 3.0 mm = 22.68 mu, fill `seq_brand_3`, stroke `ink` 0.3 mm = 2.27 mu | 0 – 1600000 |  |
+| Value class 4 | `"stale" = 0 AND "value_class" = 4` | `("[stale]" = "0" AND [value_class] = 4)` | Simple marker data-defined shape from field `symbol` 3.0 mm = 22.68 mu, fill `seq_brand_4`, stroke `ink` 0.3 mm = 2.27 mu | 0 – 1600000 |  |
+| Value class 5 | `"stale" = 0 AND "value_class" = 5` | `("[stale]" = "0" AND [value_class] = 5)` | Simple marker data-defined shape from field `symbol` 3.0 mm = 22.68 mu, fill `seq_brand_5`, stroke `ink` 0.3 mm = 2.27 mu | 0 – 1600000 |  |
+| No current reading | `"stale" = 1` | `("[stale]" = "1")` | Simple marker data-defined shape from field `symbol` 3.0 mm = 22.68 mu, fill `paper`, stroke `n5` 0.3 mm = 2.27 mu | 0 – 1600000 |  |
 
 <!-- routes -->
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|
-| Route | `"kind" IN ('route','transect')` | `("[kind]" IN "route,transect")` | Simple line `paper` 1.4 mm = 7.94 mu, round cap/join<br>Simple line `accent_terracotta` 0.8 mm = 4.54 mu, round cap/join<br>Marker line every 25 mm = 141.73 mu, chevron 1.6 mm = 9.07 mu `paper`, rotate with line | 0 – 160000 |  |
+| Route | `"kind" IN ('route','transect')` | `("[kind]" IN "route,transect")` | Simple line `paper` 1.4 mm = 10.58 mu, round cap/join<br>Simple line `accent_terracotta` 0.8 mm = 6.05 mu, round cap/join<br>Marker line every 25 mm = 188.98 mu, chevron 1.6 mm = 12.09 mu `paper`, rotate with line | 0 – 160000 |  |
 
 <!-- stations -->
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|
-| Station | `"num" IS NOT NULL` | `("[num]" != "")` | Simple marker circle 4.0 mm = 22.68 mu, fill `ink`, stroke `paper` 0.3 mm = 1.7 mu | 0 – 160000 |  |
+| Station | `"num" IS NOT NULL` | `("[num]" != "")` | Simple marker circle 4.0 mm = 30.24 mu, fill `ink`, stroke `paper` 0.3 mm = 2.27 mu | 0 – 160000 |  |

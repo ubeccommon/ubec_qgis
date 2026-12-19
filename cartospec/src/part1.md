@@ -5,7 +5,7 @@ Map work of Michel Garand and UBEC (Ubuntu Bioregional Economic Commons), own pr
 
 | | |
 |---|---|
-| Version | **1.0.0** |
+| Version | **1.1.0** |
 | Date | 2026-12-09 |
 | Status | Binding for every map project that names this version in its README |
 | Owner | Michel Garand |
@@ -16,6 +16,7 @@ Map work of Michel Garand and UBEC (Ubuntu Bioregional Economic Commons), own pr
 
 | Version | Date | Change |
 |---|---|---|
+| 1.1.0 | 2026-12-19 | MapServer `DEFRESOLUTION` 144 → 192 (decision of 2026-12-19). Measured (Appendix F): at 144, label `SIZE` = pt × 2 drew every label about 35 % too large, and `OUTLINEWIDTH` = halo mm × 5.67 drew halos of about 0.1 mm. Widths and symbol sizes: mu = mm × 7.5591. Label `SIZE` = pt × 2 (now right). `OUTLINEWIDTH` per role and font from `halo_calibration.json` (`tools/calibrate_halo.py`), because no formula holds. Mapfiles of 1.0.0 must be regenerated. |
 | 1.0.0 | 2026-12-09 | First binding version, derived from a review of the Kosiv–Verkhovyna map (Stage 4, 2026-12-09) and the Adelaide brand map (2026-12-09). Corrections to both are listed in Appendix A. |
 
 **Units used in this document**
@@ -24,7 +25,7 @@ Map work of Michel Garand and UBEC (Ubuntu Bioregional Economic Commons), own pr
 |---|---|---|
 | mm | millimetres on the printed sheet (QGIS symbol unit "Millimeters") | — |
 | pt | typographic point (QGIS text unit "Points") | 1 pt = 0.3528 mm |
-| mu | MapServer size unit at `DEFRESOLUTION 144` | 1 mu = 1/144 in = 0.5 pt = 0.1764 mm; mu = mm × 5.6693 = pt × 2 |
+| mu | MapServer size unit at `DEFRESOLUTION 192` | 1 mu = 1/192 in = 0.375 pt = 0.1323 mm; widths and symbol sizes: mu = mm × 7.5591; label `SIZE` = pt × 2 and `OUTLINEWIDTH` per role are measured values, not unit conversions (Appendix F) |
 | px | screen pixel at 96 dpi (CSS, web images) | 1 px = 0.2646 mm; px = pt × 1.3333 |
 
 `[TBD: needs X]` marks a value that depends on information or files not yet supplied. Agents must not fill a `[TBD]` themselves (section 13).

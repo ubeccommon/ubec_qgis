@@ -11,11 +11,15 @@ those, never the generated parts of the spec by hand.
 | `gen_mapfile.py` | typography roles, symbol data; writes `out/` (reference Mapfile, `fontset.txt`, `symbols.sym`, GetFeatureInfo templates, typography and symbol tables) |
 | `src/part1.md` … `part4.md` | the prose of the spec, with `<<…>>` placeholders |
 | `assemble.py` | builds `CARTOGRAPHIC_SPEC.md`; fails on any unresolved placeholder |
+| `halo_calibration.json` | measured `OUTLINEWIDTH` per label role and font, and label `SIZE` per pt (Appendix F); read by `gen_mapfile.py` |
+| `tools/calibrate_halo.py` | measures them with `map2img`; run after any change of a role's font, size or halo, or of the MapServer version |
 | `tools/token_audit.py` | fails when a `.map`, `.qml`, `.qgs`/`.qgz`, `.sld` or `.css` uses a colour that is not a token |
 | `tools/image_diff.py` | CIEDE2000 diff of two renders (MapServer vs QGIS), pass/fail limits from section 13.4 |
 | `test/make_test_data.py` | synthetic GeoPackage and rasters for rendering the reference Mapfile (not real geography) |
 
 ## Regenerate after a change (one command)
+
+After a change of a label role's font, size or halo, or a new MapServer version, measure first (needs `map2img`, `python3-fonttools`, `python3-numpy`, `python3-pil` and the fonts of 5.1): `cd ~/projects/ubec_qgis/cartospec && python3 -I tools/calibrate_halo.py --fonts ~/.local/share/fonts/cartospec`. It ends with `RESULT: all within 0.1 mm and 5 %` or stops.
 
 ```bash
 cd ~/projects/ubec_qgis/cartospec && python3 -m pip install --user --break-system-packages -q colour-science mappyfile && python3 -I gen_tables.py && python3 -I gen_mapfile.py && python3 -I assemble.py && python3 -I tools/token_audit.py tokens.json out/cartospec_example.map && git diff --stat
@@ -39,6 +43,6 @@ The fonts of section 5.1 must be installed first (install command in the spec).
 - Fonts: Workhorse = Source Sans 3 + Source Serif 4 (default), Field journal = Alegreya + Alegreya Sans; static OTF from the foundries' repositories; no Google fonts.
 - One scale ladder (1:1 000 … 1:5 000 000), five bands, visibility thresholds at geometric midpoints; generalisation set in mm on paper.
 - Relief = tint baked into an RGBA COG (shadow ≤ 35 %, light ≤ 25 %), same file in QGIS and MapServer.
-- MapServer `RESOLUTION 96`, `DEFRESOLUTION 144`: sizes in mu (0.5 pt), label sizes exact integers; road casings as a separate layer in a group; GetFeatureInfo only on aggregates, with templates.
+- MapServer `RESOLUTION 96`, `DEFRESOLUTION 192` (since 1.1.0): widths and symbol sizes in mu (mm × 7.5591), label `SIZE` = pt × 2, `OUTLINEWIDTH` per label role measured by `tools/calibrate_halo.py` into `halo_calibration.json` (Appendix F); road casings as a separate layer in a group; GetFeatureInfo only on aggregates, with templates.
 - Tier P (portable) vs tier Q (QGIS-only) styles; every tier-Q layer has a `__web` fallback before publication.
 - Corrections to current projects: Adelaide Open Sans → Source Sans 3, credits 4.4 → 5.5 pt; Kosiv water names `#4F7F8C` → `#40707D` (contrast); Kosiv Multiply relief → baked tint.
