@@ -148,4 +148,38 @@ d.SetGeoTransform(gt)
 d.SetProjection(srs.ExportToWkt())
 d.GetRasterBand(1).WriteArray(lc)
 d = None
+# contours (10 m, index every 50 m) and peaks from the same synthetic DEM
+vds = ogr.Open(os.path.join(out, 'cartospec_example.gpkg'), update=1)
+co = vds.CreateLayer('contours', srs, ogr.wkbLineString)
+co.CreateField(ogr.FieldDefn('elev', ogr.OFTReal))
+co.CreateField(ogr.FieldDefn('is_index', ogr.OFTInteger))
+band = mem.GetRasterBand(1)
+gdal.ContourGenerate(band, 10.0, 0.0, [], 0, 0, co, -1, 0)
+co.ResetReading()
+feat = co.GetNextFeature()
+while feat is not None:
+    feat.SetField('is_index', 1 if round(feat.GetField('elev')) % 50 == 0 else 0)
+    co.SetFeature(feat)
+    feat = co.GetNextFeature()
+n_contours = co.GetFeatureCount()
+pk = vds.CreateLayer('peaks', srs, ogr.wkbPoint)
+for fname, ftype in (('name', ogr.OFTString), ('ele', ogr.OFTInteger)):
+    pk.CreateField(ogr.FieldDefn(fname, ftype))
+for name, (col_, row_) in (('Говерла (test)', (int(70 * math.pi / 2), int(90 * 2 * math.pi))),
+                           ('Test Hill', (int(70 * 5 * math.pi / 2), int(90 * 2 * math.pi))),
+                           ('Ærø Høj (test)', (int(70 * 9 * math.pi / 2), int(90 * 6 * math.pi) % H))):
+    row_, col_ = min(row_, H - 1), min(col_, W - 1)
+    ele = int(round(float(dem[row_, col_])))
+    feat = ogr.Feature(pk.GetLayerDefn())
+    feat.SetField('name', name)
+    feat.SetField('ele', ele)
+    geom = ogr.CreateGeometryFromWkt(f'POINT({X0 + (col_ + 0.5) * px} {Y1 - (row_ + 0.5) * px})')
+    feat.SetGeometry(geom)
+    pk.CreateFeature(feat)
+    feat = None
+band = None
+co = pk = None
+vds = None
+mem = None
+print('contours:', n_contours, '| peaks: 3')
 print('p2/median/p98 of hillshade:', round(p2), round(med), round(p98))

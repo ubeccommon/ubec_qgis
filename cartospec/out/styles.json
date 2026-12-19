@@ -1,0 +1,2452 @@
+{
+ "spec_version": "1.2.0",
+ "theme": "T2",
+ "colors": {
+  "paper": "#F7F3E7",
+  "sea": "#A7D2ED",
+  "shallow": "#D4E9F6",
+  "water_fill": "#86BBDE",
+  "water_line": "#618FB1",
+  "water_text": "#426889",
+  "dry": "#E8E9E0",
+  "ink": "#2B2824",
+  "ink_soft": "#405064",
+  "contour": "#86684D",
+  "lc_10_tree": "#A3C293",
+  "lc_20_shrub": "#C7D2A2",
+  "lc_30_grass": "#E2E7BF",
+  "lc_40_crop": "#F2E9C8",
+  "lc_50_built": "#DCCDC6",
+  "lc_60_bare": "#ECE3D0",
+  "lc_70_snow": "#FFFFFF",
+  "lc_90_wetland": "#A8D2C8",
+  "lc_95_mangrove": "#85B89E",
+  "lc_100_moss": "#DFE5C6",
+  "road_motorway": "#D8563F",
+  "road_motorway_case": "#84291C",
+  "road_trunk": "#EB9440",
+  "road_trunk_case": "#96551A",
+  "road_primary": "#F4D462",
+  "road_primary_case": "#9A8226",
+  "road_secondary": "#8A8072",
+  "n0": "#FFFFFF",
+  "n1": "#F2F1EC",
+  "n2": "#DCDAD3",
+  "n3": "#B9B6AD",
+  "n4": "#8F8B82",
+  "n5": "#67635B",
+  "n6": "#45423C",
+  "n7": "#26241F",
+  "accent_terracotta": "#B5643C",
+  "alert": "#C23B22",
+  "highlight": "#E69F00",
+  "nodata_hatch": "#67635B",
+  "green_dark": "#215C37",
+  "green_mid": "#4E804B",
+  "seq_ember_1": "#EBC783",
+  "seq_ember_2": "#DDA05F",
+  "seq_ember_3": "#C77543",
+  "seq_ember_4": "#A44B30",
+  "seq_ember_5": "#6F2A21",
+  "effort_1": "#DCDAD3",
+  "effort_2": "#B9B6AD",
+  "effort_3": "#8F8B82",
+  "effort_4": "#67635B",
+  "effort_5": "#45423C",
+  "seq_brand_1": "#CCE5F5",
+  "seq_brand_2": "#80B4D6",
+  "seq_brand_3": "#5681A2",
+  "seq_brand_4": "#2E5172",
+  "seq_brand_5": "#0B2545"
+ },
+ "fonts": {
+  "ss3-regular": [
+   "Source Sans 3",
+   "Regular",
+   "SourceSans3-Regular.otf"
+  ],
+  "ss3-italic": [
+   "Source Sans 3",
+   "Italic",
+   "SourceSans3-It.otf"
+  ],
+  "ss3-semibold": [
+   "Source Sans 3",
+   "Semibold",
+   "SourceSans3-Semibold.otf"
+  ],
+  "ss3-bold": [
+   "Source Sans 3",
+   "Bold",
+   "SourceSans3-Bold.otf"
+  ],
+  "sf4-regular": [
+   "Source Serif 4",
+   "Regular",
+   "SourceSerif4-Regular.otf"
+  ],
+  "sf4-italic": [
+   "Source Serif 4",
+   "Italic",
+   "SourceSerif4-It.otf"
+  ],
+  "sf4-semibold": [
+   "Source Serif 4",
+   "Semibold",
+   "SourceSerif4-Semibold.otf"
+  ],
+  "sf4-bold": [
+   "Source Serif 4",
+   "Bold",
+   "SourceSerif4-Bold.otf"
+  ],
+  "alg-regular": [
+   "Alegreya",
+   "Regular",
+   "Alegreya-Regular.otf"
+  ],
+  "alg-italic": [
+   "Alegreya",
+   "Italic",
+   "Alegreya-Italic.otf"
+  ],
+  "alg-bold": [
+   "Alegreya",
+   "Bold",
+   "Alegreya-Bold.otf"
+  ],
+  "algs-regular": [
+   "Alegreya Sans",
+   "Regular",
+   "AlegreyaSans-Regular.otf"
+  ],
+  "algs-italic": [
+   "Alegreya Sans",
+   "Italic",
+   "AlegreyaSans-Italic.otf"
+  ],
+  "algs-medium": [
+   "Alegreya Sans",
+   "Medium",
+   "AlegreyaSans-Medium.otf"
+  ],
+  "algs-bold": [
+   "Alegreya Sans",
+   "Bold",
+   "AlegreyaSans-Bold.otf"
+  ]
+ },
+ "field_fonts": {
+  "ss3-regular": "algs-regular",
+  "ss3-italic": "algs-italic",
+  "ss3-semibold": "algs-medium",
+  "ss3-bold": "algs-bold",
+  "sf4-regular": "alg-regular",
+  "sf4-italic": "alg-italic",
+  "sf4-semibold": "alg-bold",
+  "sf4-bold": "alg-bold"
+ },
+ "roles": {
+  "title": {
+   "alias": "sf4-bold",
+   "pt": 24,
+   "tracking": 0,
+   "case": "Sentence",
+   "color": "ink",
+   "opacity": 100,
+   "halo_mm": 0,
+   "priority": null,
+   "note": "layout"
+  },
+  "subtitle": {
+   "alias": "ss3-regular",
+   "pt": 11,
+   "tracking": 0,
+   "case": "Sentence",
+   "color": "ink_soft",
+   "opacity": 100,
+   "halo_mm": 0,
+   "priority": null,
+   "note": "layout"
+  },
+  "panel_title": {
+   "alias": "sf4-italic",
+   "pt": 11,
+   "tracking": 0,
+   "case": "Sentence",
+   "color": "ink",
+   "opacity": 100,
+   "halo_mm": 0,
+   "priority": null,
+   "note": "layout"
+  },
+  "legend_title": {
+   "alias": "ss3-semibold",
+   "pt": 8,
+   "tracking": 0,
+   "case": "Sentence",
+   "color": "ink",
+   "opacity": 100,
+   "halo_mm": 0,
+   "priority": null,
+   "note": "layout"
+  },
+  "legend_label": {
+   "alias": "ss3-regular",
+   "pt": 7,
+   "tracking": 0,
+   "case": "Sentence",
+   "color": "ink",
+   "opacity": 100,
+   "halo_mm": 0,
+   "priority": null,
+   "note": "layout"
+  },
+  "note": {
+   "alias": "ss3-regular",
+   "pt": 7,
+   "tracking": 0,
+   "case": "Sentence",
+   "color": "ink_soft",
+   "opacity": 100,
+   "halo_mm": 0,
+   "priority": null,
+   "note": "layout: how-to-read, annotations"
+  },
+  "credits": {
+   "alias": "ss3-regular",
+   "pt": 5.5,
+   "tracking": 0,
+   "case": "Sentence",
+   "color": "ink_soft",
+   "opacity": 100,
+   "halo_mm": 0,
+   "priority": null,
+   "note": "layout: minimum size on the sheet"
+  },
+  "scale_text": {
+   "alias": "ss3-regular",
+   "pt": 7,
+   "tracking": 0,
+   "case": "Sentence",
+   "color": "ink",
+   "opacity": 100,
+   "halo_mm": 0,
+   "priority": null,
+   "note": "layout: \"Scale 1:50 000 at A3\""
+  },
+  "scalebar_numbers": {
+   "alias": "ss3-regular",
+   "pt": 6.5,
+   "tracking": 0,
+   "case": "Sentence",
+   "color": "ink",
+   "opacity": 100,
+   "halo_mm": 0,
+   "priority": null,
+   "note": "layout"
+  },
+  "north_letter": {
+   "alias": "ss3-semibold",
+   "pt": 7,
+   "tracking": 0,
+   "case": "UPPER",
+   "color": "ink",
+   "opacity": 100,
+   "halo_mm": 0,
+   "priority": null,
+   "note": "layout"
+  },
+  "grid_label": {
+   "alias": "ss3-regular",
+   "pt": 5.5,
+   "tracking": 0,
+   "case": "Sentence",
+   "color": "ink_soft",
+   "opacity": 100,
+   "halo_mm": 0,
+   "priority": null,
+   "note": "layout: outer edges only"
+  },
+  "place_city": {
+   "alias": "ss3-semibold",
+   "pt": 11,
+   "tracking": 1.5,
+   "case": "UPPER",
+   "color": "ink",
+   "opacity": 100,
+   "halo_mm": 1.0,
+   "priority": 10,
+   "note": "feature"
+  },
+  "place_town": {
+   "alias": "ss3-regular",
+   "pt": 8,
+   "tracking": 0,
+   "case": "Sentence",
+   "color": "ink",
+   "opacity": 100,
+   "halo_mm": 0.7,
+   "priority": 8,
+   "note": "feature"
+  },
+  "place_village": {
+   "alias": "ss3-regular",
+   "pt": 6.5,
+   "tracking": 0,
+   "case": "Sentence",
+   "color": "ink",
+   "opacity": 100,
+   "halo_mm": 0.5,
+   "priority": 4,
+   "note": "feature"
+  },
+  "place_hamlet": {
+   "alias": "ss3-regular",
+   "pt": 6,
+   "tracking": 0,
+   "case": "Sentence",
+   "color": "ink_soft",
+   "opacity": 100,
+   "halo_mm": 0.5,
+   "priority": 2,
+   "note": "feature"
+  },
+  "water_large": {
+   "alias": "sf4-italic",
+   "pt": 10,
+   "tracking": 2.4,
+   "case": "Sentence",
+   "color": "water_text",
+   "opacity": 100,
+   "halo_mm": 0,
+   "priority": 7,
+   "note": "feature: sea, gulf, lake > 50 mm²"
+  },
+  "water_lake": {
+   "alias": "sf4-italic",
+   "pt": 7,
+   "tracking": 0,
+   "case": "Sentence",
+   "color": "water_text",
+   "opacity": 100,
+   "halo_mm": 0,
+   "priority": 5,
+   "note": "feature: inside the lake"
+  },
+  "water_river": {
+   "alias": "sf4-italic",
+   "pt": 7,
+   "tracking": 0.3,
+   "case": "Sentence",
+   "color": "water_text",
+   "opacity": 100,
+   "halo_mm": 0.5,
+   "priority": 6,
+   "note": "feature: curved along line"
+  },
+  "water_stream": {
+   "alias": "sf4-italic",
+   "pt": 6,
+   "tracking": 0.2,
+   "case": "Sentence",
+   "color": "water_text",
+   "opacity": 100,
+   "halo_mm": 0.5,
+   "priority": 3,
+   "note": "feature: curved along line"
+  },
+  "landform_large": {
+   "alias": "ss3-regular",
+   "pt": 8.5,
+   "tracking": 2.6,
+   "case": "UPPER",
+   "color": "ink_soft",
+   "opacity": 75,
+   "halo_mm": 0,
+   "priority": 5,
+   "note": "feature: range, peninsula, region"
+  },
+  "landform_small": {
+   "alias": "ss3-regular",
+   "pt": 6,
+   "tracking": 0.8,
+   "case": "UPPER",
+   "color": "ink_soft",
+   "opacity": 80,
+   "halo_mm": 0,
+   "priority": 1,
+   "note": "feature: hill, island, small area"
+  },
+  "peak": {
+   "alias": "ss3-regular",
+   "pt": 6,
+   "tracking": 0,
+   "case": "Sentence",
+   "color": "ink",
+   "opacity": 100,
+   "halo_mm": 0.5,
+   "priority": 5,
+   "note": "feature: name; elevation 5.5 pt below"
+  },
+  "contour_label": {
+   "alias": "ss3-regular",
+   "pt": 5.5,
+   "tracking": 0,
+   "case": "Sentence",
+   "color": "ink_soft",
+   "opacity": 100,
+   "halo_mm": 0.4,
+   "priority": 1,
+   "note": "feature: index contours only"
+  },
+  "protected_area": {
+   "alias": "ss3-italic",
+   "pt": 7,
+   "tracking": 0.5,
+   "case": "Sentence",
+   "color": "green_dark",
+   "opacity": 100,
+   "halo_mm": 0.5,
+   "priority": 4,
+   "note": "feature"
+  },
+  "admin_area": {
+   "alias": "ss3-regular",
+   "pt": 7,
+   "tracking": 1.5,
+   "case": "UPPER",
+   "color": "ink_soft",
+   "opacity": 70,
+   "halo_mm": 0,
+   "priority": 3,
+   "note": "feature: district / state names"
+  },
+  "road_ref": {
+   "alias": "ss3-semibold",
+   "pt": 5.5,
+   "tracking": 0,
+   "case": "Sentence",
+   "color": "ink",
+   "opacity": 100,
+   "halo_mm": 0.5,
+   "priority": 2,
+   "note": "feature"
+  },
+  "thematic_value": {
+   "alias": "ss3-semibold",
+   "pt": 6.5,
+   "tracking": 0,
+   "case": "Sentence",
+   "color": "ink",
+   "opacity": 100,
+   "halo_mm": 0.6,
+   "priority": 9,
+   "note": "feature: values beside thematic symbols"
+  },
+  "station_number": {
+   "alias": "ss3-semibold",
+   "pt": 6.5,
+   "tracking": 0,
+   "case": "Sentence",
+   "color": "paper",
+   "opacity": 100,
+   "halo_mm": 0,
+   "priority": 10,
+   "note": "feature: digits inside station marker"
+  }
+ },
+ "order": [
+  "landcover",
+  "water_polygons",
+  "relief",
+  "contours",
+  "protected_areas",
+  "obs_hex",
+  "obs_effort",
+  "admin_boundaries",
+  "water_lines",
+  "paths",
+  "rail",
+  "roads_casing",
+  "roads",
+  "routes",
+  "peaks",
+  "places",
+  "sensors",
+  "stations"
+ ],
+ "layers": {
+  "landcover": {
+   "type": "RASTER",
+   "title": "Land cover",
+   "data": "raster/landcover.tif",
+   "minsd": null,
+   "maxsd": null,
+   "status": "ON",
+   "group": null,
+   "include_items": null,
+   "attribution": "WC",
+   "classes": [
+    {
+     "name": "Tree cover",
+     "qexp": "pixel value = 10",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "fill",
+       "color": "lc_10_tree",
+       "op": 100
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Shrubland",
+     "qexp": "pixel value = 20",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "fill",
+       "color": "lc_20_shrub",
+       "op": 100
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Grassland",
+     "qexp": "pixel value = 30",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "fill",
+       "color": "lc_30_grass",
+       "op": 100
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Cropland",
+     "qexp": "pixel value = 40",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "fill",
+       "color": "lc_40_crop",
+       "op": 100
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Built-up",
+     "qexp": "pixel value = 50",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "fill",
+       "color": "lc_50_built",
+       "op": 100
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Bare or sparse vegetation",
+     "qexp": "pixel value = 60",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "fill",
+       "color": "lc_60_bare",
+       "op": 100
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Snow and ice",
+     "qexp": "pixel value = 70",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "fill",
+       "color": "lc_70_snow",
+       "op": 100
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Water",
+     "qexp": "pixel value = 80",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "fill",
+       "color": "water_fill",
+       "op": 100
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Herbaceous wetland",
+     "qexp": "pixel value = 90",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "fill",
+       "color": "lc_90_wetland",
+       "op": 100
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Mangroves",
+     "qexp": "pixel value = 95",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "fill",
+       "color": "lc_95_mangrove",
+       "op": 100
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Moss and lichen",
+     "qexp": "pixel value = 100",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "fill",
+       "color": "lc_100_moss",
+       "op": 100
+      }
+     ],
+     "label": null
+    }
+   ],
+   "raster": "paletted",
+   "palette": [
+    [
+     10,
+     "Tree cover",
+     "lc_10_tree"
+    ],
+    [
+     20,
+     "Shrubland",
+     "lc_20_shrub"
+    ],
+    [
+     30,
+     "Grassland",
+     "lc_30_grass"
+    ],
+    [
+     40,
+     "Cropland",
+     "lc_40_crop"
+    ],
+    [
+     50,
+     "Built-up",
+     "lc_50_built"
+    ],
+    [
+     60,
+     "Bare or sparse vegetation",
+     "lc_60_bare"
+    ],
+    [
+     70,
+     "Snow and ice",
+     "lc_70_snow"
+    ],
+    [
+     80,
+     "Water",
+     "water_fill"
+    ],
+    [
+     90,
+     "Herbaceous wetland",
+     "lc_90_wetland"
+    ],
+    [
+     95,
+     "Mangroves",
+     "lc_95_mangrove"
+    ],
+    [
+     100,
+     "Moss and lichen",
+     "lc_100_moss"
+    ]
+   ]
+  },
+  "water_polygons": {
+   "type": "POLYGON",
+   "title": "Sea, lakes and river surfaces",
+   "data": "water_polygons",
+   "minsd": null,
+   "maxsd": null,
+   "status": "ON",
+   "group": null,
+   "include_items": "name,class",
+   "attribution": "OSM",
+   "classes": [
+    {
+     "name": "Sea",
+     "qexp": "\"class\" = 'sea'",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "fill",
+       "color": "sea",
+       "op": 100
+      },
+      {
+       "type": "outline",
+       "color": "water_line",
+       "mm": 0.12,
+       "op": 100,
+       "dash": null
+      }
+     ],
+     "label": {
+      "role": "water_large",
+      "field": "name",
+      "kind": "polygon",
+      "offset_mm": 0.6,
+      "repeat_mm": 40,
+      "force": false
+     }
+    },
+    {
+     "name": "Lake or river surface",
+     "qexp": "\"class\" IN ('lake','river','reservoir')",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "fill",
+       "color": "water_fill",
+       "op": 100
+      },
+      {
+       "type": "outline",
+       "color": "water_line",
+       "mm": 0.12,
+       "op": 100,
+       "dash": null
+      }
+     ],
+     "label": {
+      "role": "water_lake",
+      "field": "name",
+      "kind": "polygon",
+      "offset_mm": 0.6,
+      "repeat_mm": 40,
+      "force": false
+     }
+    },
+    {
+     "name": "Intermittent or dry",
+     "qexp": "\"class\" = 'dry'",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "fill",
+       "color": "dry",
+       "op": 100
+      },
+      {
+       "type": "outline",
+       "color": "water_line",
+       "mm": 0.12,
+       "op": 100,
+       "dash": [
+        1.0,
+        0.6
+       ]
+      }
+     ],
+     "label": null
+    }
+   ]
+  },
+  "relief": {
+   "type": "RASTER",
+   "title": "Relief shading",
+   "data": "raster/relief_tint.tif",
+   "minsd": null,
+   "maxsd": null,
+   "status": "ON",
+   "group": null,
+   "include_items": null,
+   "attribution": "DEM",
+   "classes": [
+    {
+     "name": "Relief",
+     "qexp": null,
+     "minsd": null,
+     "maxsd": null,
+     "styles": [],
+     "label": null
+    }
+   ],
+   "raster": "rgba"
+  },
+  "contours": {
+   "type": "LINE",
+   "title": "Contours",
+   "data": "contours",
+   "minsd": null,
+   "maxsd": 160000,
+   "status": "ON",
+   "group": null,
+   "include_items": "elev",
+   "attribution": "DEM",
+   "classes": [
+    {
+     "name": "Index contour",
+     "qexp": "\"is_index\" = 1",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "line",
+       "color": "contour",
+       "mm": 0.2,
+       "op": 75,
+       "dash": null,
+       "cap": "ROUND"
+      }
+     ],
+     "label": {
+      "role": "contour_label",
+      "field": "elev",
+      "kind": "line",
+      "offset_mm": 0.6,
+      "repeat_mm": 60,
+      "force": false
+     }
+    },
+    {
+     "name": "Contour",
+     "qexp": "\"is_index\" = 0",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "line",
+       "color": "contour",
+       "mm": 0.1,
+       "op": 47,
+       "dash": null,
+       "cap": "ROUND"
+      }
+     ],
+     "label": null
+    }
+   ]
+  },
+  "protected_areas": {
+   "type": "POLYGON",
+   "title": "Protected areas",
+   "data": "protected_areas",
+   "minsd": null,
+   "maxsd": 1600000,
+   "status": "ON",
+   "group": null,
+   "include_items": "name,protect_class,designation",
+   "attribution": "N2K",
+   "classes": [
+    {
+     "name": "Protected area",
+     "qexp": "\"protect_class\" IS NOT NULL",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "fill",
+       "color": "green_mid",
+       "op": 8
+      },
+      {
+       "type": "outline",
+       "color": "green_mid",
+       "mm": 0.5,
+       "op": 80,
+       "dash": [
+        3.0,
+        1.5
+       ]
+      }
+     ],
+     "label": {
+      "role": "protected_area",
+      "field": "name",
+      "kind": "polygon",
+      "offset_mm": 0.6,
+      "repeat_mm": 40,
+      "force": false
+     }
+    }
+   ]
+  },
+  "obs_hex": {
+   "type": "POLYGON",
+   "title": "Species recorded per hexagon",
+   "data": "obs_hex",
+   "minsd": 7000,
+   "maxsd": 1600000,
+   "status": "ON",
+   "group": null,
+   "include_items": "n_obs,n_species",
+   "attribution": "GBIF",
+   "classes": [
+    {
+     "name": "1–5",
+     "qexp": "\"n_obs\" >= 5 AND \"n_species\" >= 1 AND \"n_species\" <= 5",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "fill",
+       "color": "seq_ember_1",
+       "op": 100
+      },
+      {
+       "type": "outline",
+       "color": "ink_soft",
+       "mm": 0.1,
+       "op": 40,
+       "dash": null
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "6–9",
+     "qexp": "\"n_obs\" >= 5 AND \"n_species\" >= 6 AND \"n_species\" <= 9",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "fill",
+       "color": "seq_ember_2",
+       "op": 100
+      },
+      {
+       "type": "outline",
+       "color": "ink_soft",
+       "mm": 0.1,
+       "op": 40,
+       "dash": null
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "10–15",
+     "qexp": "\"n_obs\" >= 5 AND \"n_species\" >= 10 AND \"n_species\" <= 15",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "fill",
+       "color": "seq_ember_3",
+       "op": 100
+      },
+      {
+       "type": "outline",
+       "color": "ink_soft",
+       "mm": 0.1,
+       "op": 40,
+       "dash": null
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "16–25",
+     "qexp": "\"n_obs\" >= 5 AND \"n_species\" >= 16 AND \"n_species\" <= 25",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "fill",
+       "color": "seq_ember_4",
+       "op": 100
+      },
+      {
+       "type": "outline",
+       "color": "ink_soft",
+       "mm": 0.1,
+       "op": 40,
+       "dash": null
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "26 or more",
+     "qexp": "\"n_obs\" >= 5 AND \"n_species\" >= 26 AND \"n_species\" <= 9999",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "fill",
+       "color": "seq_ember_5",
+       "op": 100
+      },
+      {
+       "type": "outline",
+       "color": "ink_soft",
+       "mm": 0.1,
+       "op": 40,
+       "dash": null
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Fewer than 5 records",
+     "qexp": "\"n_obs\" BETWEEN 1 AND 4",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "hatch",
+       "color": "nodata_hatch",
+       "spacing": 1.0,
+       "mm": 0.12,
+       "angle": 45,
+       "op": 69
+      },
+      {
+       "type": "outline",
+       "color": "nodata_hatch",
+       "mm": 0.12,
+       "op": 59,
+       "dash": [
+        0.8,
+        0.5
+       ]
+      }
+     ],
+     "label": null
+    }
+   ]
+  },
+  "obs_effort": {
+   "type": "POLYGON",
+   "title": "Observation effort (records per hexagon)",
+   "data": "obs_hex",
+   "minsd": 7000,
+   "maxsd": null,
+   "status": "OFF",
+   "group": null,
+   "include_items": "n_obs",
+   "attribution": "GBIF",
+   "classes": [
+    {
+     "name": "1–4",
+     "qexp": "\"n_obs\" >= 1 AND \"n_obs\" <= 4",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "fill",
+       "color": "effort_1",
+       "op": 100
+      },
+      {
+       "type": "outline",
+       "color": "paper",
+       "mm": 0.1,
+       "op": 100,
+       "dash": null
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "5–9",
+     "qexp": "\"n_obs\" >= 5 AND \"n_obs\" <= 9",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "fill",
+       "color": "effort_2",
+       "op": 100
+      },
+      {
+       "type": "outline",
+       "color": "paper",
+       "mm": 0.1,
+       "op": 100,
+       "dash": null
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "10–24",
+     "qexp": "\"n_obs\" >= 10 AND \"n_obs\" <= 24",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "fill",
+       "color": "effort_3",
+       "op": 100
+      },
+      {
+       "type": "outline",
+       "color": "paper",
+       "mm": 0.1,
+       "op": 100,
+       "dash": null
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "25–49",
+     "qexp": "\"n_obs\" >= 25 AND \"n_obs\" <= 49",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "fill",
+       "color": "effort_4",
+       "op": 100
+      },
+      {
+       "type": "outline",
+       "color": "paper",
+       "mm": 0.1,
+       "op": 100,
+       "dash": null
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "50 or more",
+     "qexp": "\"n_obs\" >= 50 AND \"n_obs\" <= 999999",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "fill",
+       "color": "effort_5",
+       "op": 100
+      },
+      {
+       "type": "outline",
+       "color": "paper",
+       "mm": 0.1,
+       "op": 100,
+       "dash": null
+      }
+     ],
+     "label": null
+    }
+   ]
+  },
+  "admin_boundaries": {
+   "type": "LINE",
+   "title": "Administrative boundaries",
+   "data": "admin_boundaries",
+   "minsd": null,
+   "maxsd": null,
+   "status": "ON",
+   "group": null,
+   "include_items": null,
+   "attribution": "OSM",
+   "classes": [
+    {
+     "name": "Country",
+     "qexp": "\"admin_level\" = 2",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "line",
+       "color": "n2",
+       "mm": 1.6,
+       "op": 60,
+       "dash": null,
+       "cap": "ROUND"
+      },
+      {
+       "type": "line",
+       "color": "ink",
+       "mm": 0.6,
+       "op": 100,
+       "dash": [
+        4.0,
+        1.0,
+        0.6,
+        1.0
+       ],
+       "cap": "BUTT"
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "State / region",
+     "qexp": "\"admin_level\" = 4",
+     "minsd": null,
+     "maxsd": 3500000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "n5",
+       "mm": 0.45,
+       "op": 100,
+       "dash": [
+        4.0,
+        1.2,
+        0.6,
+        1.2
+       ],
+       "cap": "BUTT"
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "District",
+     "qexp": "\"admin_level\" = 6",
+     "minsd": null,
+     "maxsd": 700000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "n4",
+       "mm": 0.3,
+       "op": 100,
+       "dash": [
+        2.5,
+        1.0
+       ],
+       "cap": "BUTT"
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Municipality",
+     "qexp": "\"admin_level\" = 8",
+     "minsd": null,
+     "maxsd": 70000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "n4",
+       "mm": 0.18,
+       "op": 100,
+       "dash": [
+        1.2,
+        0.8
+       ],
+       "cap": "BUTT"
+      }
+     ],
+     "label": null
+    }
+   ]
+  },
+  "water_lines": {
+   "type": "LINE",
+   "title": "Rivers, canals and streams",
+   "data": "water_lines",
+   "minsd": null,
+   "maxsd": 1600000,
+   "status": "ON",
+   "group": null,
+   "include_items": "name,class",
+   "attribution": "OSM",
+   "classes": [
+    {
+     "name": "River",
+     "qexp": "\"class\" = 'river'",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "line",
+       "color": "water_line",
+       "mm": 0.45,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND"
+      }
+     ],
+     "label": {
+      "role": "water_river",
+      "field": "name",
+      "kind": "line",
+      "offset_mm": 0.6,
+      "repeat_mm": 40,
+      "force": false
+     }
+    },
+    {
+     "name": "Canal",
+     "qexp": "\"class\" = 'canal'",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "line",
+       "color": "water_line",
+       "mm": 0.35,
+       "op": 100,
+       "dash": null,
+       "cap": "BUTT"
+      }
+     ],
+     "label": {
+      "role": "water_river",
+      "field": "name",
+      "kind": "line",
+      "offset_mm": 0.6,
+      "repeat_mm": 40,
+      "force": false
+     }
+    },
+    {
+     "name": "Stream (named)",
+     "qexp": "\"class\" = 'stream' AND \"name\" IS NOT NULL",
+     "minsd": null,
+     "maxsd": 160000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "water_line",
+       "mm": 0.18,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND"
+      }
+     ],
+     "label": {
+      "role": "water_stream",
+      "field": "name",
+      "kind": "line",
+      "offset_mm": 0.6,
+      "repeat_mm": 40,
+      "force": false
+     }
+    },
+    {
+     "name": "Stream (unnamed)",
+     "qexp": "\"class\" = 'stream' AND \"name\" IS NULL",
+     "minsd": null,
+     "maxsd": 35000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "water_line",
+       "mm": 0.12,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND"
+      }
+     ],
+     "label": null
+    }
+   ]
+  },
+  "paths": {
+   "type": "LINE",
+   "title": "Paths and tracks",
+   "data": "paths",
+   "minsd": null,
+   "maxsd": 35000,
+   "status": "ON",
+   "group": null,
+   "include_items": null,
+   "attribution": "OSM",
+   "classes": [
+    {
+     "name": "Track",
+     "qexp": "\"class\" = 'track'",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "line",
+       "color": "ink_soft",
+       "mm": 0.2,
+       "op": 100,
+       "dash": [
+        1.0,
+        0.6
+       ],
+       "cap": "BUTT"
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Path / trail",
+     "qexp": "\"class\" IN ('path','footway','bridleway')",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "line",
+       "color": "ink_soft",
+       "mm": 0.15,
+       "op": 100,
+       "dash": [
+        0.6,
+        0.6
+       ],
+       "cap": "BUTT"
+      }
+     ],
+     "label": null
+    }
+   ]
+  },
+  "rail": {
+   "type": "LINE",
+   "title": "Railways",
+   "data": "rail",
+   "minsd": null,
+   "maxsd": 1600000,
+   "status": "ON",
+   "group": null,
+   "include_items": null,
+   "attribution": "OSM",
+   "classes": [
+    {
+     "name": "Railway",
+     "qexp": "\"class\" = 'rail'",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "line",
+       "color": "ink",
+       "mm": 0.45,
+       "op": 100,
+       "dash": null,
+       "cap": "BUTT"
+      },
+      {
+       "type": "line",
+       "color": "paper",
+       "mm": 0.25,
+       "op": 100,
+       "dash": [
+        1.5,
+        1.5
+       ],
+       "cap": "BUTT"
+      }
+     ],
+     "label": null
+    }
+   ]
+  },
+  "roads_casing": {
+   "type": "LINE",
+   "title": "Road casings (drawn under all road fills)",
+   "data": "roads",
+   "minsd": null,
+   "maxsd": 1600000,
+   "status": "ON",
+   "group": "roads",
+   "include_items": "",
+   "attribution": "OSM",
+   "classes": [
+    {
+     "name": "Motorway (B2–B1) casing",
+     "qexp": "\"class\" = 'motorway'",
+     "minsd": null,
+     "maxsd": 35000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "road_motorway_case",
+       "mm": 1.62,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND"
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Motorway (B3) casing",
+     "qexp": "\"class\" = 'motorway'",
+     "minsd": 35000,
+     "maxsd": 160000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "road_motorway_case",
+       "mm": 1.3,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND"
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Motorway (B4) casing",
+     "qexp": "\"class\" = 'motorway'",
+     "minsd": 160000,
+     "maxsd": 1600000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "road_motorway_case",
+       "mm": 0.92,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND"
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Trunk (B2–B1) casing",
+     "qexp": "\"class\" = 'trunk'",
+     "minsd": null,
+     "maxsd": 35000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "road_trunk_case",
+       "mm": 1.38,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND"
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Trunk (B3) casing",
+     "qexp": "\"class\" = 'trunk'",
+     "minsd": 35000,
+     "maxsd": 160000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "road_trunk_case",
+       "mm": 1.1,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND"
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Trunk (B4) casing",
+     "qexp": "\"class\" = 'trunk'",
+     "minsd": 160000,
+     "maxsd": 1600000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "road_trunk_case",
+       "mm": 0.76,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND"
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Primary (B2–B1) casing",
+     "qexp": "\"class\" = 'primary'",
+     "minsd": null,
+     "maxsd": 35000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "road_primary_case",
+       "mm": 1.12,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND"
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Primary (B3) casing",
+     "qexp": "\"class\" = 'primary'",
+     "minsd": 35000,
+     "maxsd": 160000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "road_primary_case",
+       "mm": 0.9,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND"
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Primary (B4) casing",
+     "qexp": "\"class\" = 'primary'",
+     "minsd": 160000,
+     "maxsd": 1600000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "road_primary_case",
+       "mm": 0.56,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND"
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Tertiary (B2–B1) casing",
+     "qexp": "\"class\" = 'tertiary'",
+     "minsd": null,
+     "maxsd": 35000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "n4",
+       "mm": 0.69,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND"
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Tertiary (B3) casing",
+     "qexp": "\"class\" = 'tertiary'",
+     "minsd": 35000,
+     "maxsd": 160000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "n4",
+       "mm": 0.55,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND"
+      }
+     ],
+     "label": null
+    }
+   ],
+   "qgis_skip": true
+  },
+  "roads": {
+   "type": "LINE",
+   "title": "Roads",
+   "data": "roads",
+   "minsd": null,
+   "maxsd": 1600000,
+   "status": "ON",
+   "group": "roads",
+   "include_items": "name,ref,class",
+   "attribution": "OSM",
+   "classes": [
+    {
+     "name": "Motorway (B2–B1)",
+     "qexp": "\"class\" = 'motorway'",
+     "minsd": null,
+     "maxsd": 35000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "road_motorway_case",
+       "mm": 1.62,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND",
+       "level": 0
+      },
+      {
+       "type": "line",
+       "color": "road_motorway",
+       "mm": 1.12,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND",
+       "level": 1
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Motorway (B3)",
+     "qexp": "\"class\" = 'motorway'",
+     "minsd": 35000,
+     "maxsd": 160000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "road_motorway_case",
+       "mm": 1.3,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND",
+       "level": 0
+      },
+      {
+       "type": "line",
+       "color": "road_motorway",
+       "mm": 0.9,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND",
+       "level": 1
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Motorway (B4)",
+     "qexp": "\"class\" = 'motorway'",
+     "minsd": 160000,
+     "maxsd": 1600000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "road_motorway_case",
+       "mm": 0.92,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND",
+       "level": 0
+      },
+      {
+       "type": "line",
+       "color": "road_motorway",
+       "mm": 0.62,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND",
+       "level": 1
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Trunk (B2–B1)",
+     "qexp": "\"class\" = 'trunk'",
+     "minsd": null,
+     "maxsd": 35000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "road_trunk_case",
+       "mm": 1.38,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND",
+       "level": 0
+      },
+      {
+       "type": "line",
+       "color": "road_trunk",
+       "mm": 0.94,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND",
+       "level": 1
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Trunk (B3)",
+     "qexp": "\"class\" = 'trunk'",
+     "minsd": 35000,
+     "maxsd": 160000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "road_trunk_case",
+       "mm": 1.1,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND",
+       "level": 0
+      },
+      {
+       "type": "line",
+       "color": "road_trunk",
+       "mm": 0.75,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND",
+       "level": 1
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Trunk (B4)",
+     "qexp": "\"class\" = 'trunk'",
+     "minsd": 160000,
+     "maxsd": 1600000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "road_trunk_case",
+       "mm": 0.76,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND",
+       "level": 0
+      },
+      {
+       "type": "line",
+       "color": "road_trunk",
+       "mm": 0.5,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND",
+       "level": 1
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Primary (B2–B1)",
+     "qexp": "\"class\" = 'primary'",
+     "minsd": null,
+     "maxsd": 35000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "road_primary_case",
+       "mm": 1.12,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND",
+       "level": 0
+      },
+      {
+       "type": "line",
+       "color": "road_primary",
+       "mm": 0.75,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND",
+       "level": 1
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Primary (B3)",
+     "qexp": "\"class\" = 'primary'",
+     "minsd": 35000,
+     "maxsd": 160000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "road_primary_case",
+       "mm": 0.9,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND",
+       "level": 0
+      },
+      {
+       "type": "line",
+       "color": "road_primary",
+       "mm": 0.6,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND",
+       "level": 1
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Primary (B4)",
+     "qexp": "\"class\" = 'primary'",
+     "minsd": 160000,
+     "maxsd": 1600000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "road_primary_case",
+       "mm": 0.56,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND",
+       "level": 0
+      },
+      {
+       "type": "line",
+       "color": "road_primary",
+       "mm": 0.34,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND",
+       "level": 1
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Secondary (B2–B1)",
+     "qexp": "\"class\" = 'secondary'",
+     "minsd": null,
+     "maxsd": 35000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "road_secondary",
+       "mm": 0.56,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND",
+       "level": 1
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Secondary (B3)",
+     "qexp": "\"class\" = 'secondary'",
+     "minsd": 35000,
+     "maxsd": 160000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "road_secondary",
+       "mm": 0.45,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND",
+       "level": 1
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Secondary (B4)",
+     "qexp": "\"class\" = 'secondary'",
+     "minsd": 160000,
+     "maxsd": 1600000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "road_secondary",
+       "mm": 0.2,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND",
+       "level": 1
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Tertiary (B2–B1)",
+     "qexp": "\"class\" = 'tertiary'",
+     "minsd": null,
+     "maxsd": 35000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "n4",
+       "mm": 0.69,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND",
+       "level": 0
+      },
+      {
+       "type": "line",
+       "color": "paper",
+       "mm": 0.44,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND",
+       "level": 1
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Tertiary (B3)",
+     "qexp": "\"class\" = 'tertiary'",
+     "minsd": 35000,
+     "maxsd": 160000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "n4",
+       "mm": 0.55,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND",
+       "level": 0
+      },
+      {
+       "type": "line",
+       "color": "paper",
+       "mm": 0.35,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND",
+       "level": 1
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Unclassified (B2–B1)",
+     "qexp": "\"class\" = 'unclassified'",
+     "minsd": null,
+     "maxsd": 35000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "ink_soft",
+       "mm": 0.25,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND",
+       "level": 1
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Unclassified (B3)",
+     "qexp": "\"class\" = 'unclassified'",
+     "minsd": 35000,
+     "maxsd": 160000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "ink_soft",
+       "mm": 0.2,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND",
+       "level": 1
+      }
+     ],
+     "label": null
+    }
+   ]
+  },
+  "routes": {
+   "type": "LINE",
+   "title": "Routes and transects",
+   "data": "routes",
+   "minsd": null,
+   "maxsd": 160000,
+   "status": "ON",
+   "group": null,
+   "include_items": "name,kind",
+   "attribution": "OWN",
+   "classes": [
+    {
+     "name": "Route",
+     "qexp": "\"kind\" IN ('route','transect')",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "line",
+       "color": "paper",
+       "mm": 1.4,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND"
+      },
+      {
+       "type": "line",
+       "color": "accent_terracotta",
+       "mm": 0.8,
+       "op": 100,
+       "dash": null,
+       "cap": "ROUND"
+      },
+      {
+       "type": "marker_line",
+       "symbol": "chevron",
+       "size": 1.6,
+       "color": "paper",
+       "gap": 25,
+       "width": 0.3
+      }
+     ],
+     "label": null
+    }
+   ]
+  },
+  "peaks": {
+   "type": "POINT",
+   "title": "Peaks",
+   "data": "peaks",
+   "minsd": null,
+   "maxsd": 160000,
+   "status": "ON",
+   "group": null,
+   "include_items": "name,ele",
+   "attribution": "OSM",
+   "classes": [
+    {
+     "name": "Peak",
+     "qexp": "\"ele\" IS NOT NULL",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "marker",
+       "symbol": "triangle",
+       "size": 1.4,
+       "fill": "ink",
+       "outline": "paper",
+       "omm": 0.15,
+       "op": 100,
+       "size_attr": null,
+       "sym_attr": false
+      }
+     ],
+     "label": {
+      "role": "peak",
+      "field": "name",
+      "kind": "point",
+      "offset_mm": 1.2999999999999998,
+      "repeat_mm": 40,
+      "force": false
+     }
+    }
+   ]
+  },
+  "places": {
+   "type": "POINT",
+   "title": "Places",
+   "data": "places",
+   "minsd": null,
+   "maxsd": null,
+   "status": "ON",
+   "group": null,
+   "include_items": "name,place",
+   "attribution": "OSM",
+   "classes": [
+    {
+     "name": "City",
+     "qexp": "\"place\" = 'city'",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "marker",
+       "symbol": "circle",
+       "size": 2.6,
+       "fill": "paper",
+       "outline": "ink",
+       "omm": 0.5,
+       "op": 100,
+       "size_attr": null,
+       "sym_attr": false
+      }
+     ],
+     "label": {
+      "role": "place_city",
+      "field": "name",
+      "kind": "point",
+      "offset_mm": 1.9,
+      "repeat_mm": 40,
+      "force": false
+     }
+    },
+    {
+     "name": "Town",
+     "qexp": "\"place\" = 'town'",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "marker",
+       "symbol": "circle",
+       "size": 1.4,
+       "fill": "ink",
+       "outline": "paper",
+       "omm": 0.2,
+       "op": 100,
+       "size_attr": null,
+       "sym_attr": false
+      }
+     ],
+     "label": {
+      "role": "place_town",
+      "field": "name",
+      "kind": "point",
+      "offset_mm": 1.2999999999999998,
+      "repeat_mm": 40,
+      "force": false
+     }
+    },
+    {
+     "name": "Village",
+     "qexp": "\"place\" = 'village'",
+     "minsd": null,
+     "maxsd": 700000,
+     "styles": [
+      {
+       "type": "marker",
+       "symbol": "circle",
+       "size": 0.8,
+       "fill": "ink_soft",
+       "outline": "paper",
+       "omm": 0.12,
+       "op": 100,
+       "size_attr": null,
+       "sym_attr": false
+      }
+     ],
+     "label": {
+      "role": "place_village",
+      "field": "name",
+      "kind": "point",
+      "offset_mm": 0.8,
+      "repeat_mm": 40,
+      "force": false
+     }
+    },
+    {
+     "name": "Hamlet",
+     "qexp": "\"place\" IN ('hamlet','locality')",
+     "minsd": null,
+     "maxsd": 70000,
+     "styles": [],
+     "label": {
+      "role": "place_hamlet",
+      "field": "name",
+      "kind": "polygon",
+      "offset_mm": 0.6,
+      "repeat_mm": 40,
+      "force": false
+     }
+    }
+   ]
+  },
+  "sensors": {
+   "type": "POINT",
+   "title": "Sensor stations (latest value)",
+   "data": "sensors_latest",
+   "minsd": null,
+   "maxsd": 1600000,
+   "status": "ON",
+   "group": null,
+   "include_items": "station_id,station_type,variable,value,unit,observed_at",
+   "attribution": "OWN",
+   "classes": [
+    {
+     "name": "Value class 1",
+     "qexp": "\"stale\" = 0 AND \"value_class\" = 1",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "marker",
+       "symbol": "circle",
+       "size": 3.0,
+       "fill": "seq_brand_1",
+       "outline": "ink",
+       "omm": 0.3,
+       "op": 100,
+       "size_attr": null,
+       "sym_attr": true
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Value class 2",
+     "qexp": "\"stale\" = 0 AND \"value_class\" = 2",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "marker",
+       "symbol": "circle",
+       "size": 3.0,
+       "fill": "seq_brand_2",
+       "outline": "ink",
+       "omm": 0.3,
+       "op": 100,
+       "size_attr": null,
+       "sym_attr": true
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Value class 3",
+     "qexp": "\"stale\" = 0 AND \"value_class\" = 3",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "marker",
+       "symbol": "circle",
+       "size": 3.0,
+       "fill": "seq_brand_3",
+       "outline": "ink",
+       "omm": 0.3,
+       "op": 100,
+       "size_attr": null,
+       "sym_attr": true
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Value class 4",
+     "qexp": "\"stale\" = 0 AND \"value_class\" = 4",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "marker",
+       "symbol": "circle",
+       "size": 3.0,
+       "fill": "seq_brand_4",
+       "outline": "ink",
+       "omm": 0.3,
+       "op": 100,
+       "size_attr": null,
+       "sym_attr": true
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "Value class 5",
+     "qexp": "\"stale\" = 0 AND \"value_class\" = 5",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "marker",
+       "symbol": "circle",
+       "size": 3.0,
+       "fill": "seq_brand_5",
+       "outline": "ink",
+       "omm": 0.3,
+       "op": 100,
+       "size_attr": null,
+       "sym_attr": true
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "No current reading",
+     "qexp": "\"stale\" = 1",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "marker",
+       "symbol": "circle",
+       "size": 3.0,
+       "fill": "paper",
+       "outline": "n5",
+       "omm": 0.3,
+       "op": 100,
+       "size_attr": null,
+       "sym_attr": true
+      }
+     ],
+     "label": null
+    }
+   ]
+  },
+  "stations": {
+   "type": "POINT",
+   "title": "Learning stations",
+   "data": "stations",
+   "minsd": null,
+   "maxsd": 160000,
+   "status": "ON",
+   "group": null,
+   "include_items": "num,name",
+   "attribution": "OWN",
+   "classes": [
+    {
+     "name": "Station",
+     "qexp": "\"num\" IS NOT NULL",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "marker",
+       "symbol": "circle",
+       "size": 4.0,
+       "fill": "ink",
+       "outline": "paper",
+       "omm": 0.3,
+       "op": 100,
+       "size_attr": null,
+       "sym_attr": false
+      }
+     ],
+     "label": {
+      "role": "station_number",
+      "field": "num",
+      "kind": "polygon",
+      "offset_mm": 0.6,
+      "repeat_mm": 40,
+      "force": true
+     }
+    }
+   ]
+  }
+ }
+}

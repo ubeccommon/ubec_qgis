@@ -131,9 +131,9 @@ Sizes are for type scale 1.0 (A4–A3 sheets and figures). Text sizes are multip
 | Geometry | QGIS | MapServer |
 |---|---|---|
 | Point | Cartographic, "Around point", distance 0.6 mm **from symbol bounds**, position priority TR, TL, BR, BL, R, L, T, B | `POSITION AUTO`, `OFFSET` = (marker radius + 0.6 mm) in mu (city 11, town 7, village 5) |
-| Line | Curved, "On line" for rivers (italic), "Above line" for roads; repeat 40 mm; max angle between curved characters 20° inside / 20° outside | `ANGLE FOLLOW`, `REPEATDISTANCE 227` (40 mm), `MAXOVERLAPANGLE 22.5` |
+| Line | Curved, "On line" for rivers (italic), "Above line" for roads; repeat 40 mm; max angle between curved characters 20° inside / 20° outside | `ANGLE FOLLOW`, `REPEATDISTANCE 302` (40 mm), `MAXOVERLAPANGLE 22.5` |
 | Polygon | "Horizontal" inside; "Curved" for long water bodies; only if the label fits (Rendering ▸ "Only draw labels which fit completely within feature") | `POSITION CC`, `MINFEATURESIZE AUTO` |
-| All | Rendering ▸ Show all labels off; "Discourage labels from covering features" on for point layers; Obstacles: hero layer is an obstacle with high weight | `BUFFER 6` (1 mm), `PARTIALS FALSE`, `FORCE FALSE`, `PRIORITY` as in the table |
+| All | Rendering ▸ Show all labels off; "Discourage labels from covering features" on for point layers; Obstacles: hero layer is an obstacle with high weight | `BUFFER 8` (1 mm), `PARTIALS FALSE`, `FORCE FALSE`, `PRIORITY` as in the table |
 
 **Accepted difference D1:** MapServer has no letter-spacing (tracking) option. Tracked roles (`place_city`, `water_large`, `landform_large`, `landform_small`, `admin_area`, `protected_area`, `water_river`, `water_stream`) render untracked in `P-WMS`. This is the only accepted typographic difference between QGIS and MapServer.
 

@@ -5,7 +5,7 @@ Map work of Michel Garand and UBEC (Ubuntu Bioregional Economic Commons), own pr
 
 | | |
 |---|---|
-| Version | **1.1.0** |
+| Version | **1.2.0** |
 | Date | 2026-12-09 |
 | Status | Binding for every map project that names this version in its README |
 | Owner | Michel Garand |
@@ -16,6 +16,7 @@ Map work of Michel Garand and UBEC (Ubuntu Bioregional Economic Commons), own pr
 
 | Version | Date | Change |
 |---|---|---|
+| 1.2.0 | 2026-12-19 | QGIS styles from the same data as the Mapfile: `gen_mapfile.py` builds the layers as data and writes `out/styles.json` beside the Mapfile; `tools/spec_to_qgis.py` builds the QGIS styles (`.qml`), a project and a render from it (recovered from the Kosiv projects; QGIS 3.44 and 4.4). Reference Mapfile: layers `contours` and `peaks` (values of section 7 and 5.2), and `COMPOSITE OPACITY 100` on the relief (without it MapServer blended the RGBA tint 26 of 255 levels too dark over land cover; measured). 13.4 step 5 passes on the test data (mean ΔE₀₀ 1.38, p95 8.71, QGIS 3.44 and 4.4). Sizes in mu written in the prose converted to 192 (missed in 1.1.0). |
 | 1.1.0 | 2026-12-19 | MapServer `DEFRESOLUTION` 144 → 192 (decision of 2026-12-19). Measured (Appendix F): at 144, label `SIZE` = pt × 2 drew every label about 35 % too large, and `OUTLINEWIDTH` = halo mm × 5.67 drew halos of about 0.1 mm. Widths and symbol sizes: mu = mm × 7.5591. Label `SIZE` = pt × 2 (now right). `OUTLINEWIDTH` per role and font from `halo_calibration.json` (`tools/calibrate_halo.py`), because no formula holds. Mapfiles of 1.0.0 must be regenerated. |
 | 1.0.0 | 2026-12-09 | First binding version, derived from a review of the Kosiv–Verkhovyna map (Stage 4, 2026-12-09) and the Adelaide brand map (2026-12-09). Corrections to both are listed in Appendix A. |
 
@@ -475,9 +476,9 @@ Sizes are for type scale 1.0 (A4–A3 sheets and figures). Text sizes are multip
 | Geometry | QGIS | MapServer |
 |---|---|---|
 | Point | Cartographic, "Around point", distance 0.6 mm **from symbol bounds**, position priority TR, TL, BR, BL, R, L, T, B | `POSITION AUTO`, `OFFSET` = (marker radius + 0.6 mm) in mu (city 11, town 7, village 5) |
-| Line | Curved, "On line" for rivers (italic), "Above line" for roads; repeat 40 mm; max angle between curved characters 20° inside / 20° outside | `ANGLE FOLLOW`, `REPEATDISTANCE 227` (40 mm), `MAXOVERLAPANGLE 22.5` |
+| Line | Curved, "On line" for rivers (italic), "Above line" for roads; repeat 40 mm; max angle between curved characters 20° inside / 20° outside | `ANGLE FOLLOW`, `REPEATDISTANCE 302` (40 mm), `MAXOVERLAPANGLE 22.5` |
 | Polygon | "Horizontal" inside; "Curved" for long water bodies; only if the label fits (Rendering ▸ "Only draw labels which fit completely within feature") | `POSITION CC`, `MINFEATURESIZE AUTO` |
-| All | Rendering ▸ Show all labels off; "Discourage labels from covering features" on for point layers; Obstacles: hero layer is an obstacle with high weight | `BUFFER 6` (1 mm), `PARTIALS FALSE`, `FORCE FALSE`, `PRIORITY` as in the table |
+| All | Rendering ▸ Show all labels off; "Discourage labels from covering features" on for point layers; Obstacles: hero layer is an obstacle with high weight | `BUFFER 8` (1 mm), `PARTIALS FALSE`, `FORCE FALSE`, `PRIORITY` as in the table |
 
 **Accepted difference D1:** MapServer has no letter-spacing (tracking) option. Tracked roles (`place_city`, `water_large`, `landform_large`, `landform_small`, `admin_area`, `protected_area`, `water_river`, `water_stream`) render untracked in `P-WMS`. This is the only accepted typographic difference between QGIS and MapServer.
 
@@ -605,7 +606,7 @@ Lakes and sea are filled; their outline is a hairline in `water_line`. Water nam
 | Stream (unnamed) | `"class" = 'stream' AND "name" IS NULL` | `("[class]" = "stream" AND "[name]" = "")` | Simple line `water_line` 0.12 mm = 0.91 mu, round cap/join | 0 – 35000 |  |
 
 
-- **Wetland (T3):** wetland fill `#A8C3C1` 60 % plus a line pattern fill `water_line` 0.12 mm (0.68 mu), spacing 1.2 mm (6.8 mu), 0°. Tier P.
+- **Wetland (T3):** wetland fill `#A8C3C1` 60 % plus a line pattern fill `water_line` 0.12 mm (0.91 mu), spacing 1.2 mm (9.07 mu), 0°. Tier P.
 - **Coastal band (tier Q):** Adelaide draws a pale band along the coast with an outer-glow effect on the land layer (spread 1.6 mm, blur 2.4 mm, colour `shallow`, 90 %). Tier-P fallback: a polygon layer `shallow_band` = buffer(land, 1.6 mm × S / 1000 m) minus land, filled with `shallow`, drawn under the land.
 
 ### 6.2 Land cover
@@ -735,6 +736,15 @@ Place points from the Adelaide rules; built-up areas come from land cover (6.2) 
 | Hamlet | `"place" IN ('hamlet','locality')` | `("[place]" IN "hamlet,locality")` |  | 0 – 70000 |  |
 
 
+Peaks (data schema 3.3: `name`, `ele`), drawn from B3 to B1 with the `peak` role:
+
+**`peaks`**
+
+| Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
+|---|---|---|---|---|---|
+| Peak | `"ele" IS NOT NULL` | `("[ele]" != "")` | Simple marker triangle 1.4 mm = 10.58 mu, fill `ink`, stroke `paper` 0.15 mm = 1.13 mu | 0 – 160000 |  |
+
+
 Label size steps with the place class only (`place` field). Population may decide `town` vs `village` where the source mixes them: city ≥ 100 000, town ≥ 5 000, village ≥ 200, hamlet < 200 `[TBD: country-specific thresholds where the source has no place class]`.
 
 ### 6.7 Biodiversity records (citizen science)
@@ -815,14 +825,14 @@ JOIN variable_thresholds t USING (variable);
 | Renderer | Singleband pseudocolour, **Interpolation: Discrete**, classes = the ramp from 4.5, breaks rounded as in 6.7 rule 4 or fixed thresholds | `CLASS` per break: `EXPRESSION ([pixel] >= a AND [pixel] < b)`, `STYLE COLOR` = ramp class |
 | Resampling | Bilinear (zoomed in), Average (zoomed out) | `PROCESSING "RESAMPLE=BILINEAR"` |
 | Uncertainty | separate mask raster (1 = standard error above `[TBD: threshold per variable]`) drawn above: paletted, 1 → `paper` at 60 % | `CLASS EXPRESSION ([pixel] = 1) STYLE COLOR <paper> OPACITY 60 END` |
-| Isolines (optional) | `gdal_contour` at the class breaks, `ink_soft` 0.15 mm (0.85 mu), labels `contour_label` | `STYLE COLOR <ink_soft> WIDTH 0.85` |
-| Sample points | shown as `ink` dots 0.8 mm (4.54 mu) so readers see where the surface is supported | `SYMBOL "circle" SIZE 4.54` |
+| Isolines (optional) | `gdal_contour` at the class breaks, `ink_soft` 0.15 mm (1.13 mu), labels `contour_label` | `STYLE COLOR <ink_soft> WIDTH 1.13` |
+| Sample points | shown as `ink` dots 0.8 mm (6.05 mu) so readers see where the surface is supported | `SYMBOL "circle" SIZE 6.05` |
 
 ### 6.10 Choropleth maps (statistics per administrative unit)
 
 - Only rates, proportions or densities (`value = numerator / denominator`); counts go to proportional symbols (6.11).
 - Classes ≤ 5 (7 at most), from the sequential or diverging ramp; method (quantile, natural breaks, equal interval, manual) and breaks stated in the legend. `value_class` is computed in the data.
-- Unit outlines `paper` 0.2 mm (1.13 mu), so neighbouring classes stay separate; the administrative boundary layer (6.4) above.
+- Unit outlines `paper` 0.2 mm (1.51 mu), so neighbouring classes stay separate; the administrative boundary layer (6.4) above.
 - No data (`value_class = 0`): `nodata_hatch` hatching exactly as in 6.7.
 
 | Class | QGIS rule | MapServer `EXPRESSION` | Symbol |
@@ -834,7 +844,7 @@ JOIN variable_thresholds t USING (variable);
 
 - Circle **area** proportional to the value: diameter_mm = 12 × √(value / v_ref), where v_ref is the largest value shown in the legend (fixed for a map series so sizes compare); minimum 1.5 mm.
 - `size_mm` and `size_mu` (= size_mm × 7.5591) are computed in the data. QGIS: Simple marker, Size data-defined by field `size_mm`, unit Millimeters. MapServer: `SIZE [size_mu]`.
-- Fill: class 4 of the map's ramp at 70 %; stroke `paper` 0.3 mm (1.7 mu).
+- Fill: class 4 of the map's ramp at 70 %; stroke `paper` 0.3 mm (2.27 mu).
 - Order: largest drawn first (QGIS: Symbology ▸ Advanced ▸ Control feature rendering order, `"value"` descending; MapServer: the PostGIS `DATA` query ends with `ORDER BY value DESC`).
 - Legend: three nested circles at v_ref, v_ref/4 and v_ref/16 (round numbers).
 
@@ -951,9 +961,9 @@ Contours come from the **unsmoothed** DEM (`gdal_contour -a elev -i <interval> d
 
 | Line | QGIS | MapServer |
 |---|---|---|
-| Index contour | `contour` token 0.20 mm, 75 % | `COLOR <contour> WIDTH 1.13 OPACITY 75` |
-| Contour | `contour` token 0.10 mm, 47 % | `COLOR <contour> WIDTH 0.57 OPACITY 47` |
-| Label | index contours only, `contour_label` role, curved on line, every 60 mm, uphill-reading | `ANGLE FOLLOW`, `REPEATDISTANCE 340`, `TEXT "[elev]"` |
+| Index contour | `contour` token 0.20 mm, 75 % | `COLOR <contour> WIDTH 1.51 OPACITY 75` |
+| Contour | `contour` token 0.10 mm, 47 % | `COLOR <contour> WIDTH 0.76 OPACITY 47` |
+| Label | index contours only, `contour_label` role, curved on line, every 60 mm, uphill-reading | `ANGLE FOLLOW`, `REPEATDISTANCE 454`, `TEXT "[elev]"` |
 
 Contours never look like roads: thinner than the thinnest road of the band and transparent (Kosiv Stage 4).
 
@@ -1210,7 +1220,7 @@ Required in each `LAYER METADATA`: `wms_title`, `wms_abstract`, `wms_attribution
 - Layers that allow feature info have `GetFeatureInfo` in `wms_enable_request`, an explicit `gml_include_items` / `wms_include_items` list and a `TEMPLATE "templates/<layer>.html"` (MapServer answers GetFeatureInfo only for layers with a template; the template's first line is `<!-- MapServer Template -->` and it shows only the listed fields). Allowed: `obs_hex` → `n_obs,n_species`; `sensors` → station fields; `stations` → `num,name`; nothing else. Raw `obs` is never a layer.
 - Road casings: separate layer in the same `GROUP` (6.5).
 - Scale ranges: `MINSCALEDENOM` / `MAXSCALEDENOM` from 3.2, on the layer (band) and on classes (thresholds inside a band).
-- Labels: `PARTIALS FALSE`, `BUFFER 6`, `PRIORITY` from 5.2, sizes from 5.2.
+- Labels: `PARTIALS FALSE`, `BUFFER 8`, `PRIORITY` from 5.2, sizes from 5.2.
 
 ### 10.5 Caching (tiles)
 
@@ -1336,8 +1346,9 @@ python3 -I -c "import mappyfile,sys;e=mappyfile.validate(mappyfile.open(sys.argv
 # 4 render with MapServer (extent = frame_web bbox, size of the QGIS reference)
 map2img -m server/«p».map -o /tmp/ms.png -s 1600 1131 -e «xmin» «ymin» «xmax» «ymax» -all_debug 1 2>&1 | grep -iE 'error|warn' ; test -s /tmp/ms.png
 # 5 same extent and size from QGIS (labels off in both), then the image diff
-#   QGIS reference: [TBD: tools/render_qgis.py — renders the project's map theme at an extent/size with labels off]
-#   MapServer without labels: map2img … -l «layers» (labels are compared visually, item 5 of section 12)
+#   QGIS reference (QGIS's Python), same styles as the Mapfile:
+python3 cartospec/tools/spec_to_qgis.py cartospec/out/styles.json --gpkg «p».gpkg --rasters data/raster --render /tmp/qgis.png --extent «xmin» «ymin» «xmax» «ymax» --size 1600 1131 --no-labels
+#   MapServer without labels: a copy of the Mapfile without its LABEL blocks (labels are compared visually, item 5 of section 12)
 python3 -I cartospec/tools/image_diff.py /tmp/qgis.png /tmp/ms.png --paper "«theme paper hex»" --heatmap /tmp/diff.png
 # 6 GetCapabilities: every layer has title, abstract, attribution
 curl -s "https://«host»/ows/«p»?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0" > /tmp/caps.xml && xmllint --noout /tmp/caps.xml && \
@@ -1380,7 +1391,7 @@ Findings from the Kosiv–Verkhovyna map (Stage 4, third round) and the Adelaide
 
 ```json
 {
- "version": "1.1.0",
+ "version": "1.2.0",
  "themes": {
   "t1_brand_duotone": {
    "inputs": {
@@ -1617,7 +1628,7 @@ Generated by `gen_mapfile.py`; zero errors against the mappyfile MapServer 8.0 s
 ```
 MAP
   NAME "cartospec_example"
-  # theme T2 conventional; generated by gen_mapfile.py from CARTOGRAPHIC_SPEC.md v1.1.0
+  # theme T2 conventional; generated by gen_mapfile.py from CARTOGRAPHIC_SPEC.md v1.2.0
   EXTENT 380000 5760000 480000 5840000
   UNITS METERS
   SIZE 1600 1131
@@ -1847,6 +1858,9 @@ MAP
     END
     PROCESSING "RESAMPLE=BILINEAR"
     PROCESSING "BANDS=1,2,3,4"
+    COMPOSITE
+      OPACITY 100
+    END
     METADATA
       "wms_title" "Relief shading"
       "wms_abstract" "[TBD: one-sentence abstract per layer]"
@@ -1856,6 +1870,63 @@ MAP
     END
     CLASS
       NAME "Relief"
+    END
+  END
+  LAYER
+    NAME "contours"
+    TYPE LINE
+    STATUS ON
+    CONNECTIONTYPE OGR
+    CONNECTION "cartospec_example.gpkg"
+    DATA "contours"
+    PROJECTION
+      "init=epsg:25833"
+    END
+    MAXSCALEDENOM 160000
+    METADATA
+      "wms_title" "Contours"
+      "wms_abstract" "[TBD: one-sentence abstract per layer]"
+      "wms_attribution_title" "Copernicus DEM, © DLR e.V. / Airbus, provided under COPERNICUS by the EU and ESA"
+      "wms_attribution_onlineresource" "https://spacedata.copernicus.eu"
+      "wms_enable_request" "GetMap GetLegendGraphic"
+      "gml_include_items" "elev"
+      "wms_include_items" "elev"
+    END
+    CLASS
+      NAME "Index contour"
+      EXPRESSION ([is_index] = 1)
+      STYLE
+        COLOR 134 104 77
+        WIDTH 1.51
+        LINECAP ROUND
+        LINEJOIN ROUND
+        OPACITY 75
+      END
+      LABEL
+        FONT "ss3-regular"
+        SIZE 11
+        COLOR 64 80 100
+        OUTLINECOLOR "#F7F3E7CC"
+        OUTLINEWIDTH 6
+        ANGLE FOLLOW
+        REPEATDISTANCE 454
+        MAXOVERLAPANGLE 22.5
+        BUFFER 8
+        PARTIALS FALSE
+        PRIORITY 1
+        TEXT "[elev]"
+      END
+    END
+    CLASS
+      NAME "Contour"
+      EXPRESSION ([is_index] = 0)
+      STYLE
+        COLOR 134 104 77
+        WIDTH 0.76
+        LINECAP ROUND
+        LINEJOIN ROUND
+        OPACITY 47
+      END
     END
   END
   LAYER
@@ -2736,6 +2807,51 @@ MAP
     END
   END
   LAYER
+    NAME "peaks"
+    TYPE POINT
+    STATUS ON
+    CONNECTIONTYPE OGR
+    CONNECTION "cartospec_example.gpkg"
+    DATA "peaks"
+    PROJECTION
+      "init=epsg:25833"
+    END
+    MAXSCALEDENOM 160000
+    METADATA
+      "wms_title" "Peaks"
+      "wms_abstract" "[TBD: one-sentence abstract per layer]"
+      "wms_attribution_title" "© OpenStreetMap contributors, ODbL"
+      "wms_attribution_onlineresource" "https://www.openstreetmap.org/copyright"
+      "wms_enable_request" "GetMap GetLegendGraphic"
+      "gml_include_items" "name,ele"
+      "wms_include_items" "name,ele"
+    END
+    CLASS
+      NAME "Peak"
+      EXPRESSION ("[ele]" != "")
+      STYLE
+        SYMBOL "triangle"
+        SIZE 10.58
+        COLOR 43 40 36
+        OUTLINECOLOR 247 243 231
+        WIDTH 1.13
+      END
+      LABEL
+        FONT "ss3-regular"
+        SIZE 12
+        COLOR 43 40 36
+        OUTLINECOLOR "#F7F3E7CC"
+        OUTLINEWIDTH 7
+        POSITION AUTO
+        OFFSET 10 10
+        BUFFER 8
+        PARTIALS FALSE
+        PRIORITY 5
+        TEXT "[name]"
+      END
+    END
+  END
+  LAYER
     NAME "places"
     TYPE POINT
     STATUS ON
@@ -3041,7 +3157,7 @@ END
 5. Exports of the latest Kosiv and Adelaide layouts (PDF), to re-check Appendix A after the corrections.
 6. Licence and owner statements for Erdpuls / UBEC sensor and observation data.
 
-**Next tools to write** (not part of this version): `tools/render_qgis.py` (QGIS reference render for 13.4 step 5), `spec_to_qml.py` (tier-P `.qml` styles from `gen_mapfile.py` data), `spec_to_sld.py` (6.15).
+**Next tools to write** (not part of this version): `spec_to_sld.py` (6.15). Since 1.2.0 `tools/spec_to_qgis.py` writes the tier-P `.qml` styles and the QGIS reference render for 13.4 step 5. Still open from 1.2.0: the peak elevation as a second line 5.5 pt below the name (role `peak`) is not in the reference Mapfile; QGIS repeats curved line labels more often than MapServer at the same `repeat` distance (seen on the test data).
 
 ## Appendix F. MapServer sizes measured (`DEFRESOLUTION 192`)
 

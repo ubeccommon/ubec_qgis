@@ -84,7 +84,7 @@ Lakes and sea are filled; their outline is a hairline in `water_line`. Water nam
 <<SYM:water_polygons>>
 <<SYM:water_lines>>
 
-- **Wetland (T3):** wetland fill `#A8C3C1` 60 % plus a line pattern fill `water_line` 0.12 mm (0.68 mu), spacing 1.2 mm (6.8 mu), 0°. Tier P.
+- **Wetland (T3):** wetland fill `#A8C3C1` 60 % plus a line pattern fill `water_line` 0.12 mm (0.91 mu), spacing 1.2 mm (9.07 mu), 0°. Tier P.
 - **Coastal band (tier Q):** Adelaide draws a pale band along the coast with an outer-glow effect on the land layer (spread 1.6 mm, blur 2.4 mm, colour `shallow`, 90 %). Tier-P fallback: a polygon layer `shallow_band` = buffer(land, 1.6 mm × S / 1000 m) minus land, filled with `shallow`, drawn under the land.
 
 ### 6.2 Land cover
@@ -147,6 +147,10 @@ Place points from the Adelaide rules; built-up areas come from land cover (6.2) 
 
 <<SYM:places>>
 
+Peaks (data schema 3.3: `name`, `ele`), drawn from B3 to B1 with the `peak` role:
+
+<<SYM:peaks>>
+
 Label size steps with the place class only (`place` field). Population may decide `town` vs `village` where the source mixes them: city ≥ 100 000, town ≥ 5 000, village ≥ 200, hamlet < 200 `[TBD: country-specific thresholds where the source has no place class]`.
 
 ### 6.7 Biodiversity records (citizen science)
@@ -198,14 +202,14 @@ JOIN variable_thresholds t USING (variable);
 | Renderer | Singleband pseudocolour, **Interpolation: Discrete**, classes = the ramp from 4.5, breaks rounded as in 6.7 rule 4 or fixed thresholds | `CLASS` per break: `EXPRESSION ([pixel] >= a AND [pixel] < b)`, `STYLE COLOR` = ramp class |
 | Resampling | Bilinear (zoomed in), Average (zoomed out) | `PROCESSING "RESAMPLE=BILINEAR"` |
 | Uncertainty | separate mask raster (1 = standard error above `[TBD: threshold per variable]`) drawn above: paletted, 1 → `paper` at 60 % | `CLASS EXPRESSION ([pixel] = 1) STYLE COLOR <paper> OPACITY 60 END` |
-| Isolines (optional) | `gdal_contour` at the class breaks, `ink_soft` 0.15 mm (0.85 mu), labels `contour_label` | `STYLE COLOR <ink_soft> WIDTH 0.85` |
-| Sample points | shown as `ink` dots 0.8 mm (4.54 mu) so readers see where the surface is supported | `SYMBOL "circle" SIZE 4.54` |
+| Isolines (optional) | `gdal_contour` at the class breaks, `ink_soft` 0.15 mm (1.13 mu), labels `contour_label` | `STYLE COLOR <ink_soft> WIDTH 1.13` |
+| Sample points | shown as `ink` dots 0.8 mm (6.05 mu) so readers see where the surface is supported | `SYMBOL "circle" SIZE 6.05` |
 
 ### 6.10 Choropleth maps (statistics per administrative unit)
 
 - Only rates, proportions or densities (`value = numerator / denominator`); counts go to proportional symbols (6.11).
 - Classes ≤ 5 (7 at most), from the sequential or diverging ramp; method (quantile, natural breaks, equal interval, manual) and breaks stated in the legend. `value_class` is computed in the data.
-- Unit outlines `paper` 0.2 mm (1.13 mu), so neighbouring classes stay separate; the administrative boundary layer (6.4) above.
+- Unit outlines `paper` 0.2 mm (1.51 mu), so neighbouring classes stay separate; the administrative boundary layer (6.4) above.
 - No data (`value_class = 0`): `nodata_hatch` hatching exactly as in 6.7.
 
 | Class | QGIS rule | MapServer `EXPRESSION` | Symbol |
@@ -217,7 +221,7 @@ JOIN variable_thresholds t USING (variable);
 
 - Circle **area** proportional to the value: diameter_mm = 12 × √(value / v_ref), where v_ref is the largest value shown in the legend (fixed for a map series so sizes compare); minimum 1.5 mm.
 - `size_mm` and `size_mu` (= size_mm × 7.5591) are computed in the data. QGIS: Simple marker, Size data-defined by field `size_mm`, unit Millimeters. MapServer: `SIZE [size_mu]`.
-- Fill: class 4 of the map's ramp at 70 %; stroke `paper` 0.3 mm (1.7 mu).
+- Fill: class 4 of the map's ramp at 70 %; stroke `paper` 0.3 mm (2.27 mu).
 - Order: largest drawn first (QGIS: Symbology ▸ Advanced ▸ Control feature rendering order, `"value"` descending; MapServer: the PostGIS `DATA` query ends with `ORDER BY value DESC`).
 - Legend: three nested circles at v_ref, v_ref/4 and v_ref/16 (round numbers).
 
@@ -324,9 +328,9 @@ Contours come from the **unsmoothed** DEM (`gdal_contour -a elev -i <interval> d
 
 | Line | QGIS | MapServer |
 |---|---|---|
-| Index contour | `contour` token 0.20 mm, 75 % | `COLOR <contour> WIDTH 1.13 OPACITY 75` |
-| Contour | `contour` token 0.10 mm, 47 % | `COLOR <contour> WIDTH 0.57 OPACITY 47` |
-| Label | index contours only, `contour_label` role, curved on line, every 60 mm, uphill-reading | `ANGLE FOLLOW`, `REPEATDISTANCE 340`, `TEXT "[elev]"` |
+| Index contour | `contour` token 0.20 mm, 75 % | `COLOR <contour> WIDTH 1.51 OPACITY 75` |
+| Contour | `contour` token 0.10 mm, 47 % | `COLOR <contour> WIDTH 0.76 OPACITY 47` |
+| Label | index contours only, `contour_label` role, curved on line, every 60 mm, uphill-reading | `ANGLE FOLLOW`, `REPEATDISTANCE 454`, `TEXT "[elev]"` |
 
 Contours never look like roads: thinner than the thinnest road of the band and transparent (Kosiv Stage 4).
 

@@ -189,7 +189,7 @@ def band_range(a, b):
 def fill(c, op=100):
     q = f'Simple fill `{c}`{"" if op == 100 else f" {op} %"}'
     m = f'STYLE\n  COLOR {col(c)}\n' + (f'  OPACITY {op}\n' if op != 100 else '') + 'END'
-    return q, m
+    return q, m, dict(type='fill', color=c, op=op)
 
 
 def line(c, mm, op=100, dash=None, cap='ROUND', offset=None):
@@ -205,7 +205,8 @@ def line(c, mm, op=100, dash=None, cap='ROUND', offset=None):
     if op != 100:
         q += f', {op} %'
         m += f'  OPACITY {op}\n'
-    return q, m + 'END'
+    return q, m + 'END', dict(type='line', color=c, mm=mm, op=op, dash=list(dash) if dash else None,
+                              cap='BUTT' if dash else cap)
 
 
 def outline(c, mm, op=100, dash=None):
@@ -215,14 +216,14 @@ def outline(c, mm, op=100, dash=None):
         m += '  PATTERN ' + ' '.join(str(px(x)) for x in dash) + ' END\n  LINECAP BUTT\n'
     if op != 100:
         m += f'  OPACITY {op}\n'
-    return q, m + 'END'
+    return q, m + 'END', dict(type='outline', color=c, mm=mm, op=op, dash=list(dash) if dash else None)
 
 
 def hatch(c, spacing, mm, angle=45, op=100):
     q = f'Line pattern fill `{c}` {mm} mm = {px(mm)} mu, spacing {spacing} mm = {px(spacing)} mu, {angle}°, {op} %, clip lines to shape'
     m = (f'STYLE\n  SYMBOL "hatch"\n  COLOR {col(c)}\n  SIZE {px(spacing)}\n  WIDTH {px(mm)}\n  ANGLE {angle}\n'
          + (f'  OPACITY {op}\n' if op != 100 else '') + 'END')
-    return q, m
+    return q, m, dict(type='hatch', color=c, spacing=spacing, mm=mm, angle=angle, op=op)
 
 
 def marker(sym, size, fc, oc, omm, op=100, size_attr=None, sym_attr=False):
@@ -232,16 +233,25 @@ def marker(sym, size, fc, oc, omm, op=100, size_attr=None, sym_attr=False):
          + (f', {op} %' if op != 100 else ''))
     m = (f'STYLE\n  SYMBOL {"[symbol]" if sym_attr else chr(34) + sym + chr(34)}\n  SIZE {s}\n  COLOR {col(fc)}\n'
          f'  OUTLINECOLOR {col(oc)}\n  WIDTH {px(omm)}\n' + (f'  OPACITY {op}\n' if op != 100 else '') + 'END')
-    return q, m
+    return q, m, dict(type='marker', symbol=sym, size=size, fill=fc, outline=oc, omm=omm, op=op, size_attr=size_attr,
+                      sym_attr=sym_attr)
 
 
 def marker_line(sym, size, c, gap_mm):
     q = f'Marker line every {gap_mm} mm = {px(gap_mm)} mu, {sym} {size} mm = {px(size)} mu `{c}`, rotate with line'
     m = f'STYLE\n  SYMBOL "{sym}"\n  SIZE {px(size)}\n  COLOR {col(c)}\n  WIDTH {px(0.3)}\n  GAP -{px(gap_mm)}\n  ANGLE AUTO\nEND'
-    return q, m
+    return q, m, dict(type='marker_line', symbol=sym, size=size, color=c, gap=gap_mm, width=0.3)
 
 
-def label(role, text='[name]', kind='point', extra='', offset_mm=0.6):
+class Text(str):
+    """Mapfile text that also carries its data for out/styles.json (spec_to_qgis.py)."""
+    def __new__(cls, text, data):
+        o = str.__new__(cls, text)
+        o.data = data
+        return o
+
+
+def label(role, text='[name]', kind='point', extra='', offset_mm=0.6, repeat_mm=40, minfeature=True, force=False):
     al, pt, tr, case, c, op, halo, pr, _ = ROLES[role]
     t = f'(upper("{text}"))' if case == 'UPPER' else f'"{text}"'
     m = f'LABEL\n  FONT "{al}"\n  SIZE {ptpx(pt)}\n'
@@ -249,16 +259,17 @@ def label(role, text='[name]', kind='point', extra='', offset_mm=0.6):
     if halo:
         m += f'  OUTLINECOLOR {cola("paper", 80)}\n  OUTLINEWIDTH {olw(role, al)}\n'
     if kind == 'line':
-        m += f'  ANGLE FOLLOW\n  REPEATDISTANCE {round(40 * PX)}\n  MAXOVERLAPANGLE 22.5\n'
+        m += f'  ANGLE FOLLOW\n  REPEATDISTANCE {round(repeat_mm * PX)}\n  MAXOVERLAPANGLE 22.5\n'
     elif kind == 'point':
         o_ = round(offset_mm * PX)
         m += f'  POSITION AUTO\n  OFFSET {o_} {o_}\n'
     else:   # polygon / over point
-        m += '  POSITION CC\n  MINFEATURESIZE AUTO\n'
+        m += '  POSITION CC\n' + ('  MINFEATURESIZE AUTO\n' if minfeature else '') + ('  FORCE TRUE\n' if force else '')
     m += f'  BUFFER {round(1.0 * PX)}\n  PARTIALS FALSE\n  PRIORITY {max(1, pr or 1)}\n'
     m += extra
     m += f'  TEXT {t}\nEND'
-    return m
+    return Text(m, dict(role=role, field=text.strip('[]'), kind=kind, offset_mm=offset_mm, repeat_mm=repeat_mm,
+                        force=force))
 
 
 def indent(s, n):
@@ -273,14 +284,16 @@ def cls(name, mexp, styles, lab=None, qexp=None, minsd=None, maxsd=None):
         o += f'  MAXSCALEDENOM {maxsd}\n'
     if mexp:
         o += f'  EXPRESSION {mexp}\n'
-    for _q, m in styles:
+    for _q, m, _d in styles:
         o += indent(m, 2) + '\n'
     if lab:
         o += indent(lab, 2) + '\n'
-    return o + 'END'
+    return Text(o + 'END', dict(name=name, qexp=qexp, minsd=minsd, maxsd=maxsd, styles=[d for _q, _m, d in styles],
+                                label=getattr(lab, 'data', None)))
 
 
 LAYERS = []
+LAYER_DATA = {}   # name -> layer data for out/styles.json, the same values as the Mapfile
 TEMPLATES = {}
 ROWS = {}      # layer -> list of table rows
 
@@ -329,6 +342,10 @@ def layer(name, ltype, title, data, classes, bands=('B1', 'B5'), extra_meta=None
         o += indent(c, 2) + '\n'
     o += 'END'
     LAYERS.append(o)
+    LAYER_DATA[name] = dict(type=ltype, title=title, data=data, minsd=lo, maxsd=hi, status=status, group=group,
+                            include_items=include_items, attribution=attribution[0],
+                            classes=[c.data for c in classes])
+    return LAYER_DATA[name]
 
 
 def row(lname, cname, qexp, mexp, styles, bands, theme_note=''):
@@ -338,7 +355,7 @@ def row(lname, cname, qexp, mexp, styles, bands, theme_note=''):
         lo, hi = bands
         rng = f'{lo or 0} – {hi or "∞"}'
     ROWS.setdefault(lname, []).append(
-        f'| {cname} | `{qexp}` | `{mexp}` | ' + '<br>'.join(q for q, _ in styles)
+        f'| {cname} | `{qexp}` | `{mexp}` | ' + '<br>'.join(q for q, _m, _d in styles)
         + f' | {rng} | {theme_note} |')
 
 
@@ -346,12 +363,13 @@ def row(lname, cname, qexp, mexp, styles, bands, theme_note=''):
 def add(lname, cname, qexp, mexp, styles, bands=('B1', 'B5'), lab=None, cls_minmax=None, note=''):
     row(lname, cname, qexp, mexp, styles, cls_minmax or bands, note)
     mn, mx = (cls_minmax if cls_minmax else (None, None))
-    return cls(cname, mexp, styles, lab, minsd=mn, maxsd=mx)
+    return cls(cname, mexp, styles, lab, qexp=qexp, minsd=mn, maxsd=mx)
 
 
 # relief (baked RGBA tint, section 7)
 layer('relief', 'RASTER', 'Relief shading', 'raster/relief_tint.tif',
-      [cls('Relief', None, [])], processing=('RESAMPLE=BILINEAR', 'BANDS=1,2,3,4'), attribution=('DEM',))
+      [cls('Relief', None, [])], processing=('RESAMPLE=BILINEAR', 'BANDS=1,2,3,4'), attribution=('DEM',),
+      composite=100)['raster'] = 'rgba'   # spec 10: without it MapServer blends the RGBA tint wrongly (measured 1.2.0)
 ROWS['relief'] = ['| Relief (baked RGBA tint) | — | — | Multiband colour, no blend mode, 100 % | 0 – ∞ | section 7 |']
 
 # land cover raster (WorldCover)
@@ -362,6 +380,7 @@ lc = [(10, 'Tree cover', 'lc_10_tree'), (20, 'Shrubland', 'lc_20_shrub'), (30, '
 layer('landcover', 'RASTER', 'Land cover', 'raster/landcover.tif',
       [add('landcover', n, f'pixel value = {v}', f'([pixel] = {v})', [fill(t)]) for v, n, t in lc],
       processing=('RESAMPLE=NEAREST',), attribution=('WC',))
+LAYER_DATA['landcover'].update(raster='paletted', palette=[[v, n, t] for v, n, t in lc])
 
 # water polygons
 wp_lab = label('water_lake', kind='polygon')
@@ -431,11 +450,14 @@ for cname, f, k, b4, b3 in ROADS:
         styles = ([line(k, kw)] if k else []) + [line(f, fw)]
         row('roads', nm, f'"class" = \'{cname}\'', f'("[class]" = "{cname}")', styles, (lo, hi),
             'casing: layer `roads_casing`' if k else '')
-        rc.append(cls(nm, f'("[class]" = "{cname}")', [line(f, fw)], minsd=lo, maxsd=hi))
+        rcl = cls(nm, f'("[class]" = "{cname}")', [line(f, fw)], qexp=f'"class" = \'{cname}\'', minsd=lo, maxsd=hi)
+        rcl.data['styles'] = ([dict(line(k, kw)[2], level=0)] if k else []) + [dict(line(f, fw)[2], level=1)]
+        rc.append(rcl)
         if k:
-            rk.append(cls(nm + ' casing', f'("[class]" = "{cname}")', [line(k, kw)], minsd=lo, maxsd=hi))
+            rk.append(cls(nm + ' casing', f'("[class]" = "{cname}")', [line(k, kw)], qexp=f'"class" = \'{cname}\'',
+                          minsd=lo, maxsd=hi))
 layer('roads_casing', 'LINE', 'Road casings (drawn under all road fills)', 'roads', rk, bands=('B1', 'B4'),
-      enable='GetMap', include_items='', group='roads')
+      enable='GetMap', include_items='', group='roads')['qgis_skip'] = True
 layer('roads', 'LINE', 'Roads', 'roads', rc, bands=('B1', 'B4'), include_items='name,ref,class', group='roads')
 
 # rail
@@ -451,6 +473,19 @@ layer('paths', 'LINE', 'Paths and tracks', 'paths', [
         [line('ink_soft', 0.15, dash=(0.6, 0.6))]),
 ], bands=('B1', 'B2'))
 
+# contours (from the DEM, section 7; index contours labelled with the elevation)
+layer('contours', 'LINE', 'Contours', 'contours', [
+    add('contours', 'Index contour', '"is_index" = 1', '([is_index] = 1)', [line('contour', 0.2, op=75)],
+        lab=label('contour_label', text='[elev]', kind='line', repeat_mm=60)),
+    add('contours', 'Contour', '"is_index" = 0', '([is_index] = 0)', [line('contour', 0.1, op=47)]),
+], bands=('B1', 'B3'), attribution=('DEM',), include_items='elev')
+
+# peaks (data schema 3.3: name, ele; the elevation line below the name is not in the reference Mapfile yet)
+layer('peaks', 'POINT', 'Peaks', 'peaks', [
+    add('peaks', 'Peak', '"ele" IS NOT NULL', '("[ele]" != "")', [marker('triangle', 1.4, 'ink', 'paper', 0.15)],
+        lab=label('peak', offset_mm=0.7 + 0.6)),
+], bands=('B1', 'B3'), include_items='name,ele')
+
 # places
 layer('places', 'POINT', 'Places', 'places', [
     add('places', 'City', '"place" = \'city\'', '("[place]" = "city")', [marker('circle', 2.6, 'paper', 'ink', 0.5)],
@@ -460,7 +495,7 @@ layer('places', 'POINT', 'Places', 'places', [
     add('places', 'Village', '"place" = \'village\'', '("[place]" = "village")', [marker('circle', 0.8, 'ink_soft', 'paper', 0.12)],
         lab=label('place_village', offset_mm=0.4 + 0.4), cls_minmax=(None, 700000)),
     add('places', 'Hamlet', '"place" IN (\'hamlet\',\'locality\')', '("[place]" IN "hamlet,locality")', [],
-        lab=label('place_hamlet', kind='polygon').replace('  MINFEATURESIZE AUTO\n', ''), cls_minmax=(None, 70000)),
+        lab=label('place_hamlet', kind='polygon', minfeature=False), cls_minmax=(None, 70000)),
 ], include_items='name,place')
 
 # biodiversity hexagons (Kosiv rule, P-tier web style)
@@ -506,16 +541,16 @@ layer('routes', 'LINE', 'Routes and transects', 'routes', [
 # education / POI stations
 layer('stations', 'POINT', 'Learning stations', 'stations', [
     add('stations', 'Station', '"num" IS NOT NULL', '("[num]" != "")', [marker('circle', 4.0, 'ink', 'paper', 0.3)],
-        lab=label('station_number', text='[num]', kind='polygon').replace('  MINFEATURESIZE AUTO\n', '  FORCE TRUE\n')),
+        lab=label('station_number', text='[num]', kind='polygon', minfeature=False, force=True)),
 ], bands=('B1', 'B3'), attribution=('OWN',), include_items='num,name', enable='GetMap GetLegendGraphic GetFeatureInfo')
 
-ORDER = ['landcover', 'water_polygons', 'relief', 'protected_areas', 'obs_hex', 'obs_effort', 'admin_boundaries',
-         'water_lines', 'paths', 'rail', 'roads_casing', 'roads', 'routes', 'places', 'sensors', 'stations']
+ORDER = ['landcover', 'water_polygons', 'relief', 'contours', 'protected_areas', 'obs_hex', 'obs_effort', 'admin_boundaries',
+         'water_lines', 'paths', 'rail', 'roads_casing', 'roads', 'routes', 'peaks', 'places', 'sensors', 'stations']
 LAYERS.sort(key=lambda l: ORDER.index(l.split('NAME "', 1)[1].split('"')[0]))
 
 MAP = f'''MAP
   NAME "cartospec_example"
-  # theme T2 conventional; generated by gen_mapfile.py from CARTOGRAPHIC_SPEC.md v1.1.0
+  # theme T2 conventional; generated by gen_mapfile.py from CARTOGRAPHIC_SPEC.md v1.2.0
   EXTENT 380000 5760000 480000 5840000
   UNITS METERS
   SIZE 1600 1131
@@ -579,6 +614,16 @@ if __name__ == '__main__':
         cells = ' · '.join(f'{i}: [{i}]' for i in items.split(','))
         open(f'out/templates/{n}.html', 'w').write(f'<!-- MapServer Template -->\n<p class="cs-info">{cells}</p>\n')
     open('out/typo_table.md', 'w').write(typo_table() + '\n')
+    # the same data for QGIS: tools/spec_to_qgis.py builds the QGIS styles from it (section 2.8)
+    styles = dict(spec_version=json.load(open('tokens.json', encoding='utf-8'))['version'], theme='T2',
+                  colors={k: v for k, v in THEME.items()}, fonts={a: list(v) for a, v in FONTS.items()},
+                  field_fonts=FIELD,
+                  roles={r: dict(alias=al, pt=pt, tracking=tr, case=case, color=c, opacity=op, halo_mm=halo, priority=pr,
+                                 note=note) for r, (al, pt, tr, case, c, op, halo, pr, note) in ROLES.items()},
+                  order=ORDER, layers={n: LAYER_DATA[n] for n in ORDER})
+    with open('out/styles.json', 'w', encoding='utf-8') as f:
+        json.dump(styles, f, indent=1, ensure_ascii=False)
+        f.write('\n')
     with open('out/symbol_tables.md', 'w') as f:
         for k, rows in ROWS.items():
             f.write(f'\n<!-- {k} -->\n| Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |\n|---|---|---|---|---|---|\n')
