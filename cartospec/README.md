@@ -8,11 +8,12 @@ those, never the generated parts of the spec by hand.
 |---|---|
 | `tokens.py` | every colour token, the T1 derivation rule, ramps; colour maths (contrast, CVD simulation, OKLab resampling) |
 | `gen_tables.py` | writes `tables.md` (palette, ramps, CVD and contrast checks) and `tokens.json` (Appendix B) |
-| `gen_mapfile.py` | typography roles, symbol data; writes `out/` (reference Mapfile, `fontset.txt`, `symbols.sym`, GetFeatureInfo templates, typography and symbol tables) |
+| `gen_mapfile.py` | typography roles, symbol data; builds the layers as data and writes `out/` from it: reference Mapfile, `styles.json` (the same values for QGIS), `fontset.txt`, `symbols.sym`, GetFeatureInfo templates, typography and symbol tables |
 | `src/part1.md` … `part4.md` | the prose of the spec, with `<<…>>` placeholders |
 | `assemble.py` | builds `CARTOGRAPHIC_SPEC.md`; fails on any unresolved placeholder |
 | `halo_calibration.json` | measured `OUTLINEWIDTH` per label role and font, and label `SIZE` per pt (Appendix F); read by `gen_mapfile.py` |
 | `tools/calibrate_halo.py` | measures them with `map2img`; run after any change of a role's font, size or halo, or of the MapServer version |
+| `tools/spec_to_qgis.py` | QGIS's Python (3.44 and 4.4): QGIS styles (`.qml`), a project and a render from `out/styles.json`, so QGIS and MapServer draw the same map (2.8, 13.4 step 5) |
 | `tools/token_audit.py` | fails when a `.map`, `.qml`, `.qgs`/`.qgz`, `.sld` or `.css` uses a colour that is not a token |
 | `tools/image_diff.py` | CIEDE2000 diff of two renders (MapServer vs QGIS), pass/fail limits from section 13.4 |
 | `test/make_test_data.py` | synthetic GeoPackage and rasters for rendering the reference Mapfile (not real geography) |
@@ -35,6 +36,14 @@ cd test && python3 make_test_data.py data && cp ../out/cartospec_example.map ../
 ```
 
 The fonts of section 5.1 must be installed first (install command in the spec).
+
+Then the same extent from QGIS and the comparison of 13.4 step 5 (labels off; run `spec_to_qgis.py` with QGIS's Python):
+
+```bash
+python3 ../tools/spec_to_qgis.py ../out/styles.json --gpkg data/cartospec_example.gpkg --rasters data/raster --qml-dir qml --project test.qgs --render test_qgis.png --extent 400000 5780000 442333 5809921 --size 1600 1131 --no-labels && python3 -I ../tools/image_diff.py test_ms_nolabels.png test_qgis.png --heatmap diff.png
+```
+
+`test_ms_nolabels.png` is the MapServer render of a copy of the Mapfile without its `LABEL` blocks. Result on the test data (1.2.0): mean ΔE₀₀ 1.38, p95 8.71, PASS, in QGIS 3.44 and 4.4.
 
 ## Key decisions of v1.0.0 (details in the spec)
 

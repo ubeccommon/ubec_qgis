@@ -83,6 +83,17 @@
 | Track | `"class" = 'track'` | `("[class]" = "track")` | Simple line `ink_soft` 0.2 mm = 1.51 mu, dash 1.0/0.6 mm = 7.56/4.54 mu, flat cap | 0 – 35000 |  |
 | Path / trail | `"class" IN ('path','footway','bridleway')` | `("[class]" IN "path,footway,bridleway")` | Simple line `ink_soft` 0.15 mm = 1.13 mu, dash 0.6/0.6 mm = 4.54/4.54 mu, flat cap | 0 – 35000 |  |
 
+<!-- contours -->
+| Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
+|---|---|---|---|---|---|
+| Index contour | `"is_index" = 1` | `([is_index] = 1)` | Simple line `contour` 0.2 mm = 1.51 mu, round cap/join, 75 % | 0 – 160000 |  |
+| Contour | `"is_index" = 0` | `([is_index] = 0)` | Simple line `contour` 0.1 mm = 0.76 mu, round cap/join, 47 % | 0 – 160000 |  |
+
+<!-- peaks -->
+| Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
+|---|---|---|---|---|---|
+| Peak | `"ele" IS NOT NULL` | `("[ele]" != "")` | Simple marker triangle 1.4 mm = 10.58 mu, fill `ink`, stroke `paper` 0.15 mm = 1.13 mu | 0 – 160000 |  |
+
 <!-- places -->
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|

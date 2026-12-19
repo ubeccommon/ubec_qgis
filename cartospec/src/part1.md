@@ -5,7 +5,7 @@ Map work of Michel Garand and UBEC (Ubuntu Bioregional Economic Commons), own pr
 
 | | |
 |---|---|
-| Version | **1.1.0** |
+| Version | **1.2.0** |
 | Date | 2026-12-09 |
 | Status | Binding for every map project that names this version in its README |
 | Owner | Michel Garand |
@@ -16,6 +16,7 @@ Map work of Michel Garand and UBEC (Ubuntu Bioregional Economic Commons), own pr
 
 | Version | Date | Change |
 |---|---|---|
+| 1.2.0 | 2026-12-19 | QGIS styles from the same data as the Mapfile: `gen_mapfile.py` builds the layers as data and writes `out/styles.json` beside the Mapfile; `tools/spec_to_qgis.py` builds the QGIS styles (`.qml`), a project and a render from it (recovered from the Kosiv projects; QGIS 3.44 and 4.4). Reference Mapfile: layers `contours` and `peaks` (values of section 7 and 5.2), and `COMPOSITE OPACITY 100` on the relief (without it MapServer blended the RGBA tint 26 of 255 levels too dark over land cover; measured). 13.4 step 5 passes on the test data (mean ΔE₀₀ 1.38, p95 8.71, QGIS 3.44 and 4.4). Sizes in mu written in the prose converted to 192 (missed in 1.1.0). |
 | 1.1.0 | 2026-12-19 | MapServer `DEFRESOLUTION` 144 → 192 (decision of 2026-12-19). Measured (Appendix F): at 144, label `SIZE` = pt × 2 drew every label about 35 % too large, and `OUTLINEWIDTH` = halo mm × 5.67 drew halos of about 0.1 mm. Widths and symbol sizes: mu = mm × 7.5591. Label `SIZE` = pt × 2 (now right). `OUTLINEWIDTH` per role and font from `halo_calibration.json` (`tools/calibrate_halo.py`), because no formula holds. Mapfiles of 1.0.0 must be regenerated. |
 | 1.0.0 | 2026-12-09 | First binding version, derived from a review of the Kosiv–Verkhovyna map (Stage 4, 2026-12-09) and the Adelaide brand map (2026-12-09). Corrections to both are listed in Appendix A. |
 
