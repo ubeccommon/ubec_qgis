@@ -1,0 +1,15 @@
+ss3-regular    /usr/local/share/fonts/cartospec/SourceSans3-Regular.otf
+ss3-italic     /usr/local/share/fonts/cartospec/SourceSans3-It.otf
+ss3-semibold   /usr/local/share/fonts/cartospec/SourceSans3-Semibold.otf
+ss3-bold       /usr/local/share/fonts/cartospec/SourceSans3-Bold.otf
+sf4-regular    /usr/local/share/fonts/cartospec/SourceSerif4-Regular.otf
+sf4-italic     /usr/local/share/fonts/cartospec/SourceSerif4-It.otf
+sf4-semibold   /usr/local/share/fonts/cartospec/SourceSerif4-Semibold.otf
+sf4-bold       /usr/local/share/fonts/cartospec/SourceSerif4-Bold.otf
+alg-regular    /usr/local/share/fonts/cartospec/Alegreya-Regular.otf
+alg-italic     /usr/local/share/fonts/cartospec/Alegreya-Italic.otf
+alg-bold       /usr/local/share/fonts/cartospec/Alegreya-Bold.otf
+algs-regular   /usr/local/share/fonts/cartospec/AlegreyaSans-Regular.otf
+algs-italic    /usr/local/share/fonts/cartospec/AlegreyaSans-Italic.otf
+algs-medium    /usr/local/share/fonts/cartospec/AlegreyaSans-Medium.otf
+algs-bold      /usr/local/share/fonts/cartospec/AlegreyaSans-Bold.otf

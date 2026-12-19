@@ -1,0 +1,36 @@
+SYMBOLSET
+  SYMBOL
+    NAME "hatch"
+    TYPE HATCH
+  END
+  SYMBOL
+    NAME "circle"
+    TYPE ELLIPSE
+    POINTS 1 1 END
+    FILLED TRUE
+  END
+  SYMBOL
+    NAME "square"
+    TYPE VECTOR
+    POINTS 0 0 0 1 1 1 1 0 0 0 END
+    FILLED TRUE
+  END
+  SYMBOL
+    NAME "triangle"
+    TYPE VECTOR
+    POINTS 0 1 0.5 0 1 1 0 1 END
+    FILLED TRUE
+  END
+  SYMBOL
+    NAME "diamond"
+    TYPE VECTOR
+    POINTS 0.5 0 1 0.5 0.5 1 0 0.5 0.5 0 END
+    FILLED TRUE
+  END
+  SYMBOL
+    NAME "chevron"
+    TYPE VECTOR
+    POINTS 0 0 1 0.5 0 1 END
+    FILLED FALSE
+  END
+END

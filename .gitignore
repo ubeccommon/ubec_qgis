@@ -1,2 +1,8 @@
 __pycache__/
 *.pyc
+cartospec/test/data/
+cartospec/test/*.png
+cartospec/test/*.map
+cartospec/test/fontset.txt
+cartospec/test/symbols.sym
+cartospec/test/templates/
