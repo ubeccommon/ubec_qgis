@@ -122,7 +122,7 @@ fc-cache -f; fc-list : family style | grep -E 'Source Sans 3|Source Serif 4|Aleg
 
 ### 5.2 Role table (QGIS · MapServer · CSS side by side)
 
-Sizes are for type scale 1.0 (A4–A3 sheets and figures). Text sizes are multiples of 0.5 pt so that MapServer `SIZE` (an integer) is exact at `DEFRESOLUTION 144` (mu = pt × 2). QGIS: Label / text item ▸ Text: size unit **Points**; Buffer: size unit **Millimeters**, colour `paper`, opacity 80 %, "Fill buffer interior" on. Letter spacing: Text ▸ Spacing ▸ Letter (points). Case: Text ▸ Type case. Web (CSS) size in px = pt × 1.3333; minimum on screen 11 px. The MapServer colour values shown are theme T2; for T1 and T3 use the same token from 4.4.
+Sizes are for type scale 1.0 (A4–A3 sheets and figures). Text sizes are multiples of 0.5 pt so that MapServer `SIZE` (an integer) is exact at `DEFRESOLUTION 192` (`SIZE` = pt × 2, measured per font in Appendix F). The MapServer halo (`OUTLINEWIDTH`) of each role is the measured value of `halo_calibration.json`, shown for both font sets; it is never computed from the halo in mm. QGIS: Label / text item ▸ Text: size unit **Points**; Buffer: size unit **Millimeters**, colour `paper`, opacity 80 %, "Fill buffer interior" on. Letter spacing: Text ▸ Spacing ▸ Letter (points). Case: Text ▸ Type case. Web (CSS) size in px = pt × 1.3333; minimum on screen 11 px. The MapServer colour values shown are theme T2; for T1 and T3 use the same token from 4.4.
 
 <<TYPO_TABLE>>
 
