@@ -131,7 +131,7 @@ Sizes are for type scale 1.0 (A4–A3 sheets and figures). Text sizes are multip
 | Geometry | QGIS | MapServer |
 |---|---|---|
 | Point | Cartographic, "Around point", distance 0.6 mm **from symbol bounds**, position priority TR, TL, BR, BL, R, L, T, B | `POSITION AUTO`, `OFFSET` = (marker radius + 0.6 mm) in mu (city 11, town 7, village 5) |
-| Line | Curved, "On line" for rivers (italic), "Above line" for roads; repeat 40 mm; max angle between curved characters 20° inside / 20° outside | `ANGLE FOLLOW`, `REPEATDISTANCE 302` (40 mm), `MAXOVERLAPANGLE 22.5` |
+| Line | Curved, "On line" for rivers (italic), "Above line" for roads; repeat 40 mm, names along watercourses on printed products (`P-SHEET`, `P-FIG`) 120 mm (since 1.3.0; `tools/spec_to_qgis.py --product print`); max angle between curved characters 20° inside / 20° outside | `ANGLE FOLLOW`, `REPEATDISTANCE 302` (40 mm), `MAXOVERLAPANGLE 22.5` |
 | Polygon | "Horizontal" inside; "Curved" for long water bodies; only if the label fits (Rendering ▸ "Only draw labels which fit completely within feature") | `POSITION CC`, `MINFEATURESIZE AUTO` |
 | All | Rendering ▸ Show all labels off; "Discourage labels from covering features" on for point layers; Obstacles: hero layer is an obstacle with high weight | `BUFFER 8` (1 mm), `PARTIALS FALSE`, `FORCE FALSE`, `PRIORITY` as in the table |
 

@@ -850,7 +850,8 @@
       "kind": "line",
       "offset_mm": 0.6,
       "repeat_mm": 60,
-      "force": false
+      "force": false,
+      "repeat_print_mm": 60
      }
     },
     {
@@ -1316,7 +1317,8 @@
       "kind": "line",
       "offset_mm": 0.6,
       "repeat_mm": 40,
-      "force": false
+      "force": false,
+      "repeat_print_mm": 120
      }
     },
     {
@@ -1340,7 +1342,8 @@
       "kind": "line",
       "offset_mm": 0.6,
       "repeat_mm": 40,
-      "force": false
+      "force": false,
+      "repeat_print_mm": 120
      }
     },
     {
@@ -1364,7 +1367,8 @@
       "kind": "line",
       "offset_mm": 0.6,
       "repeat_mm": 40,
-      "force": false
+      "force": false,
+      "repeat_print_mm": 120
      }
     },
     {
@@ -1405,7 +1409,8 @@
       "kind": "line",
       "offset_mm": 0.6,
       "repeat_mm": 40,
-      "force": false
+      "force": false,
+      "repeat_print_mm": 120
      }
     },
     {
@@ -1429,7 +1434,8 @@
       "kind": "line",
       "offset_mm": 0.6,
       "repeat_mm": 40,
-      "force": false
+      "force": false,
+      "repeat_print_mm": 120
      }
     }
    ]

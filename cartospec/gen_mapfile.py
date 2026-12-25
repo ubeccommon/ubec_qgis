@@ -251,7 +251,14 @@ class Text(str):
         return o
 
 
-def label(role, text='[name]', kind='point', extra='', offset_mm=0.6, repeat_mm=40, minfeature=True, force=False):
+WATER_REPEAT_PRINT_MM = 120   # names along watercourses on printed products (Michel, 2026-12-25)
+
+
+def label(role, text='[name]', kind='point', extra='', offset_mm=0.6, repeat_mm=40, minfeature=True, force=False,
+          repeat_print_mm=None):
+    # repeat_mm: screen products and the Mapfile; repeat_print_mm: P-SHEET and P-FIG (5.2, since 1.3.0)
+    if repeat_print_mm is None:
+        repeat_print_mm = WATER_REPEAT_PRINT_MM if role in ('water_river', 'water_stream') and kind == 'line' else repeat_mm
     al, pt, tr, case, c, op, halo, pr, _ = ROLES[role]
     t = f'(upper("{text}"))' if case == 'UPPER' else f'"{text}"'
     m = f'LABEL\n  FONT "{al}"\n  SIZE {ptpx(pt)}\n'
@@ -268,8 +275,10 @@ def label(role, text='[name]', kind='point', extra='', offset_mm=0.6, repeat_mm=
     m += f'  BUFFER {round(1.0 * PX)}\n  PARTIALS FALSE\n  PRIORITY {max(1, pr or 1)}\n'
     m += extra
     m += f'  TEXT {t}\nEND'
-    return Text(m, dict(role=role, field=text.strip('[]'), kind=kind, offset_mm=offset_mm, repeat_mm=repeat_mm,
-                        force=force))
+    d = dict(role=role, field=text.strip('[]'), kind=kind, offset_mm=offset_mm, repeat_mm=repeat_mm, force=force)
+    if kind == 'line':
+        d['repeat_print_mm'] = repeat_print_mm
+    return Text(m, d)
 
 
 def indent(s, n):

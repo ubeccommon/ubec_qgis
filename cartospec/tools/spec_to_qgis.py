@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""spec_to_qgis.py 1.2.0 - QGIS layer styles (and optionally a project and a render) from cartospec's out/styles.json.
+"""spec_to_qgis.py 1.3.0 - QGIS layer styles (and optionally a project and a render) from cartospec's out/styles.json.
 
 The same data that writes the reference Mapfile writes the QGIS styles, so QGIS and MapServer render the same map
 (CARTOGRAPHIC_SPEC 2.8). Runs in QGIS 3.44 (Qt5) and 4.4 (Qt6).
@@ -26,7 +26,7 @@ from qgis.core import (Qgis, QgsApplication, QgsBilinearRasterResampler, QgsCoor
 from qgis.PyQt.QtCore import QSize, Qt
 from qgis.PyQt.QtGui import QColor, QFont
 
-VERSION = '1.2.0'
+VERSION = '1.3.0'
 MM = Qgis.RenderUnit.Millimeters
 PT = Qgis.RenderUnit.Points
 SHAPES = {'circle': Qgis.MarkerShape.Circle, 'square': Qgis.MarkerShape.Square,
@@ -156,7 +156,7 @@ def text_format(spec, role_name, font_set):
     return fmt, r
 
 
-def pal_for(spec, lab, font_set):
+def pal_for(spec, lab, font_set, product='screen'):
     fmt, r = text_format(spec, lab['role'], font_set)
     p = QgsPalLayerSettings()
     p.fieldName = lab['field']
@@ -164,7 +164,9 @@ def pal_for(spec, lab, font_set):
     p.priority = r['priority'] if r['priority'] is not None else 5
     if lab['kind'] == 'line':
         p.placement = Qgis.LabelPlacement.Curved
-        p.repeatDistance = lab.get('repeat_mm', 40)
+        # 5.2: on printed products (P-SHEET, P-FIG) names along lines repeat at repeat_print_mm (since 1.3.0)
+        p.repeatDistance = (lab.get('repeat_print_mm', lab.get('repeat_mm', 40)) if product == 'print'
+                            else lab.get('repeat_mm', 40))
         p.repeatDistanceUnit = MM
         p.maxCurvedCharAngleIn = 20
         p.maxCurvedCharAngleOut = -20
@@ -181,7 +183,7 @@ def pal_for(spec, lab, font_set):
     return p
 
 
-def make_vector(spec, name, L, gpkg, font_set, labels):
+def make_vector(spec, name, L, gpkg, font_set, labels, product='screen'):
     vl = QgsVectorLayer(f'{gpkg}|layername={L["data"]}', name, 'ogr')
     if not vl.isValid():
         print(f'skip {name}: table {L["data"]} not in {gpkg}')
@@ -196,7 +198,7 @@ def make_vector(spec, name, L, gpkg, font_set, labels):
         root.appendChild(rule)
         levels = levels or any('level' in s for s in c['styles'])
         if labels and c.get('label'):
-            lroot.appendChild(QgsRuleBasedLabeling.Rule(pal_for(spec, c['label'], font_set),
+            lroot.appendChild(QgsRuleBasedLabeling.Rule(pal_for(spec, c['label'], font_set, product),
                                                         c['minsd'] or 0, c['maxsd'] or 0, c['qexp'] or '',
                                                         c['name']))
     ren = QgsRuleBasedRenderer(root)
@@ -250,6 +252,8 @@ def main():
     ap.add_argument('--layers')
     ap.add_argument('--crs', default='EPSG:25833')
     ap.add_argument('--font-set', default='workhorse', choices=['workhorse', 'field'])
+    ap.add_argument('--product', default='screen', choices=['screen', 'print'],
+                    help='print: label repeat distances of P-SHEET and P-FIG (5.2); screen: as the Mapfile')
     a = ap.parse_args()
     print(f'spec_to_qgis.py {VERSION}')
     spec = json.load(open(a.styles, encoding='utf-8'))
@@ -266,7 +270,7 @@ def main():
         if L.get('qgis_skip') or (want and name not in want):
             continue
         lyr = make_raster(spec, name, L, a.rasters) if L['type'] == 'RASTER' else \
-            make_vector(spec, name, L, a.gpkg, a.font_set, not a.no_labels)
+            make_vector(spec, name, L, a.gpkg, a.font_set, not a.no_labels, a.product)
         if lyr is None:
             continue
         lyr.setScaleBasedVisibility(bool(L['minsd'] or L['maxsd']))
