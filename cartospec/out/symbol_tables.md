@@ -33,6 +33,13 @@
 | Canal | `"class" = 'canal'` | `("[class]" = "canal")` | Simple line `water_line` 0.35 mm = 2.65 mu, round cap/join | 0 – 1600000 |  |
 | Stream (named) | `"class" = 'stream' AND "name" IS NOT NULL` | `("[class]" = "stream" AND "[name]" != "")` | Simple line `water_line` 0.18 mm = 1.36 mu, round cap/join | 0 – 160000 |  |
 | Stream (unnamed) | `"class" = 'stream' AND "name" IS NULL` | `("[class]" = "stream" AND "[name]" = "")` | Simple line `water_line` 0.12 mm = 0.91 mu, round cap/join | 0 – 35000 |  |
+| River or canal inside a water area (name only) | `"class" IN ('river_area','canal_area')` | `("[class]" IN "river_area,canal_area")` | Simple line `water_line` 0.45 mm = 3.4 mu, round cap/join, 0 % | 0 – 1600000 |  |
+| Stream inside a water area (name only) | `"class" = 'stream_area' AND "name" IS NOT NULL` | `("[class]" = "stream_area" AND "[name]" != "")` | Simple line `water_line` 0.18 mm = 1.36 mu, round cap/join, 0 % | 0 – 160000 |  |
+
+<!-- buildings -->
+| Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
+|---|---|---|---|---|---|
+| Building | `"class" = 'building'` | `("[class]" = "building")` | Simple fill `n5` | 0 – 35000 |  |
 
 <!-- protected_areas -->
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |

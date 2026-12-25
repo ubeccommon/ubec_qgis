@@ -44,11 +44,12 @@ Field names: lower-case `snake_case` ASCII; fields used in rules are `INTEGER` o
 6. **hero polygons** (6.7, 6.9, 6.10)
 7. boundaries (6.4)
 8. water lines (6.1)
-9. paths, rail, road casings, road fills (6.5)
-10. routes (6.12)
-11. **hero points and lines** (6.8, 6.11)
-12. places, stations (6.6, 6.13)
-13. labels (drawn last by both QGIS and MapServer)
+9. buildings (6.6)
+10. paths, rail, road casings, road fills (6.5)
+11. routes (6.12)
+12. **hero points and lines** (6.8, 6.11)
+13. places, stations (6.6, 6.13)
+14. labels (drawn last by both QGIS and MapServer)
 
 #### 6.0.4 Required schema
 
@@ -57,7 +58,8 @@ Validated with `ogrinfo -so <file>.gpkg <layer>` (13.4). Optional per-language n
 | Layer | Geometry | Required fields |
 |---|---|---|
 | `water_polygons` | Polygon | `name` TEXT, `class` TEXT ∈ {sea, lake, river, reservoir, dry} |
-| `water_lines` | LineString | `name` TEXT, `class` TEXT ∈ {river, canal, stream} |
+| `water_lines` | LineString | `name` TEXT, `class` TEXT ∈ {river, canal, stream, river_area, canal_area, stream_area} (the `_area` values: the part inside a mapped water area, 6.1) |
+| `buildings` | Polygon | `class` TEXT = building |
 | `landcover` | raster Byte | ESA WorldCover class codes (other sources reclassified, 6.2) |
 | `protected_areas` | Polygon | `name` TEXT, `protect_class` TEXT, `designation` TEXT |
 | `admin_boundaries` | LineString | `name` TEXT, `admin_level` INTEGER ∈ {2, 4, 6, 8} |
@@ -84,6 +86,8 @@ Lakes and sea are filled; their outline is a hairline in `water_line`. Water nam
 <<SYM:water_polygons>>
 <<SYM:water_lines>>
 
+- **A watercourse inside a mapped water area** (since 1.3.0). Where `water_polygons` holds the surface of a river, canal or lake, the centre line of the watercourse is not drawn on top of it. Data preparation cuts every `water_lines` feature at the edge of the union of `water_polygons` (QGIS: Vector overlay ▸ Intersection and Difference, `native:intersection`, `native:difference`); the part inside keeps its `name` and gets the class `river_area`, `canal_area` or `stream_area`, the part outside keeps its class. The `_area` classes have a line of 0 % opacity and the label of their class, so the name still follows the river. Parts shorter than 1 m are dropped. Data without `_area` values renders as before.
+
 - **Wetland (T3):** wetland fill `#A8C3C1` 60 % plus a line pattern fill `water_line` 0.12 mm (0.91 mu), spacing 1.2 mm (9.07 mu), 0°. Tier P.
 - **Coastal band (tier Q):** Adelaide draws a pale band along the coast with an outer-glow effect on the land layer (spread 1.6 mm, blur 2.4 mm, colour `shallow`, 90 %). Tier-P fallback: a polygon layer `shallow_band` = buffer(land, 1.6 mm × S / 1000 m) minus land, filled with `shallow`, drawn under the land.
 
@@ -92,6 +96,8 @@ Lakes and sea are filled; their outline is a hairline in `water_line`. Water nam
 Land cover is a **context** wash at 100 % opacity. Categorical rasters are resampled with nearest neighbour only (QGIS: Layer Properties ▸ Symbology ▸ Resampling ▸ Nearest neighbour; MapServer `PROCESSING "RESAMPLE=NEAREST"`). Vector land cover is sieved to the minimum patch of 3.4 before polygonising.
 
 <<SYM:landcover>>
+
+**Water comes from one source** (since 1.3.0). On a map that draws `water_polygons`, the water cells of the land-cover raster (code 80) are given the class of their neighbouring cells in data preparation, before the sieve of 3.4, so that no blocky water patch lies beside a river drawn from vector data. The README says so; a pond that is missing in the vector source then does not show. A map without vector water keeps code 80 and its `water_fill`.
 
 Other land-cover sources are reclassified to the WorldCover codes before styling (Processing ▸ Raster analysis ▸ Reclassify by table, `native:reclassifybytable`):
 
@@ -150,6 +156,10 @@ Place points from the Adelaide rules; built-up areas come from land cover (6.2) 
 Peaks (data schema 3.3: `name`, `ele`), drawn from B3 to B1 with the `peak` role:
 
 <<SYM:peaks>>
+
+**Buildings** (since 1.3.0) are footprints in one flat fill, neutral `n5`, without an outline, drawn above the water lines and below paths and roads, in bands B1 and B2 only and, in B2, only when the story needs them (3.4). The smallest building drawn is 0.35 mm² on paper (3.4: 35 m² at 1:10 000). They carry no label. The sheet or the README names the source, its date, the smallest area drawn and, for OpenStreetMap, that buildings may be missing (11).
+
+<<SYM:buildings>>
 
 Label size steps with the place class only (`place` field). Population may decide `town` vs `village` where the source mixes them: city ≥ 100 000, town ≥ 5 000, village ≥ 200, hamlet < 200 `[TBD: country-specific thresholds where the source has no place class]`.
 

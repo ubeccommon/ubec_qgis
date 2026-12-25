@@ -5,7 +5,7 @@ Map work of Michel Garand and UBEC (Ubuntu Bioregional Economic Commons), own pr
 
 | | |
 |---|---|
-| Version | **1.2.0** |
+| Version | **1.3.0** |
 | Date | 2026-12-09 |
 | Status | Binding for every map project that names this version in its README |
 | Owner | Michel Garand |
@@ -16,6 +16,7 @@ Map work of Michel Garand and UBEC (Ubuntu Bioregional Economic Commons), own pr
 
 | Version | Date | Change |
 |---|---|---|
+| 1.3.0 | 2026-12-25 | Additions from the ecovillage site sheets (Verkhovyna, three runs on real data on 2026-12-24). New layer `buildings` (6.6, 6.0.3, 6.0.4; fill `n5`, bands B1–B2) and a minimum building area in 3.4. `water_lines`: classes `river_area`, `canal_area`, `stream_area` for the part of a watercourse inside a mapped water area, drawn as a name only (6.1). Land cover: on a map with vector water the raster's water cells take the class of their neighbours (6.2). Appendix E: spacing of repeated line labels on print sheets. No value of 1.2.0 changes; data without the new classes renders as before. |
 | 1.2.0 | 2026-12-19 | QGIS styles from the same data as the Mapfile: `gen_mapfile.py` builds the layers as data and writes `out/styles.json` beside the Mapfile; `tools/spec_to_qgis.py` builds the QGIS styles (`.qml`), a project and a render from it (recovered from the Kosiv projects; QGIS 3.44 and 4.4). Reference Mapfile: layers `contours` and `peaks` (values of section 7 and 5.2), and `COMPOSITE OPACITY 100` on the relief (without it MapServer blended the RGBA tint 26 of 255 levels too dark over land cover; measured). 13.4 step 5 passes on the test data (mean ΔE₀₀ 1.38, p95 8.71, QGIS 3.44 and 4.4). Sizes in mu written in the prose converted to 192 (missed in 1.1.0). |
 | 1.1.0 | 2026-12-19 | MapServer `DEFRESOLUTION` 144 → 192 (decision of 2026-12-19). Measured (Appendix F): at 144, label `SIZE` = pt × 2 drew every label about 35 % too large, and `OUTLINEWIDTH` = halo mm × 5.67 drew halos of about 0.1 mm. Widths and symbol sizes: mu = mm × 7.5591. Label `SIZE` = pt × 2 (now right). `OUTLINEWIDTH` per role and font from `halo_calibration.json` (`tools/calibrate_halo.py`), because no formula holds. Mapfiles of 1.0.0 must be regenerated. |
 | 1.0.0 | 2026-12-09 | First binding version, derived from a review of the Kosiv–Verkhovyna map (Stage 4, 2026-12-09) and the Adelaide brand map (2026-12-09). Corrections to both are listed in Appendix A. |
@@ -148,6 +149,7 @@ Thresholds are set **on paper** and converted to ground units for each map: grou
 | Rule | Paper threshold | At 1:25 000 | At 1:50 000 | At 1:100 000 | At 1:600 000 | Source of the value |
 |---|---|---|---|---|---|---|
 | Minimum lake / river-surface area | 0.35 mm² | 219 m² | 875 m² | 0.35 ha | 0.126 km² | Adelaide used 0.12 km² at 1:600 000 |
+| Minimum building area (6.6) | 0.35 mm² | 219 m² | — | — | — | Ecovillage site sheets 2026-12-24: 35 m² at 1:10 000 |
 | Minimum island area | 2 mm² | 1 250 m² | 0.5 ha | 2 ha | 0.72 km² | new; brand/overview products may raise it (Adelaide: 15 km²) |
 | Minimum land-cover patch (sieve) | 16 mm² | 1 ha | 4 ha | 16 ha | 5.76 km² | Kosiv decision 2026-12-09: 4 ha at 1:50 000 |
 | Line simplification tolerance | 0.2 mm | 5 m | 10 m | 20 m | 120 m | Kosiv habitat: 10 m at 1:50 000 |

@@ -700,6 +700,85 @@ MAP
         LINEJOIN ROUND
       END
     END
+    CLASS
+      NAME "River or canal inside a water area (name only)"
+      EXPRESSION ("[class]" IN "river_area,canal_area")
+      STYLE
+        COLOR 97 143 177
+        WIDTH 3.4
+        LINECAP ROUND
+        LINEJOIN ROUND
+        OPACITY 0
+      END
+      LABEL
+        FONT "sf4-italic"
+        SIZE 14
+        COLOR 66 104 137
+        OUTLINECOLOR "#F7F3E7CC"
+        OUTLINEWIDTH 7
+        ANGLE FOLLOW
+        REPEATDISTANCE 302
+        MAXOVERLAPANGLE 22.5
+        BUFFER 8
+        PARTIALS FALSE
+        PRIORITY 6
+        TEXT "[name]"
+      END
+    END
+    CLASS
+      NAME "Stream inside a water area (name only)"
+      MAXSCALEDENOM 160000
+      EXPRESSION ("[class]" = "stream_area" AND "[name]" != "")
+      STYLE
+        COLOR 97 143 177
+        WIDTH 1.36
+        LINECAP ROUND
+        LINEJOIN ROUND
+        OPACITY 0
+      END
+      LABEL
+        FONT "sf4-italic"
+        SIZE 12
+        COLOR 66 104 137
+        OUTLINECOLOR "#F7F3E7CC"
+        OUTLINEWIDTH 7
+        ANGLE FOLLOW
+        REPEATDISTANCE 302
+        MAXOVERLAPANGLE 22.5
+        BUFFER 8
+        PARTIALS FALSE
+        PRIORITY 3
+        TEXT "[name]"
+      END
+    END
+  END
+  LAYER
+    NAME "buildings"
+    TYPE POLYGON
+    STATUS ON
+    CONNECTIONTYPE OGR
+    CONNECTION "cartospec_example.gpkg"
+    DATA "buildings"
+    PROJECTION
+      "init=epsg:25833"
+    END
+    MAXSCALEDENOM 35000
+    METADATA
+      "wms_title" "Buildings"
+      "wms_abstract" "[TBD: one-sentence abstract per layer]"
+      "wms_attribution_title" "© OpenStreetMap contributors, ODbL"
+      "wms_attribution_onlineresource" "https://www.openstreetmap.org/copyright"
+      "wms_enable_request" "GetMap GetLegendGraphic"
+      "gml_include_items" "class"
+      "wms_include_items" "class"
+    END
+    CLASS
+      NAME "Building"
+      EXPRESSION ("[class]" = "building")
+      STYLE
+        COLOR 103 99 91
+      END
+    END
   END
   LAYER
     NAME "paths"

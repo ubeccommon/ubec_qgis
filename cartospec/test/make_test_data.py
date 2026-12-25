@@ -66,7 +66,17 @@ put(wp, ring(455000, 5775000, 2500), name='Test Lake', **{'class': 'lake'})
 put(wp, ring(440000, 5822000, 1500), name=None, **{'class': 'dry'})
 
 wl = mk('water_lines', ogr.wkbLineString, [('name', 's'), ('class', 's')])
-put(wl, wavy(380000, 5815000, 480000, 5790000), name='Schlaube (test)', **{'class': 'river'})
+# 1.3.0 (6.1): a stretch of the river has a mapped surface; the line is cut at its edge and the part inside gets
+# the class river_area (name only)
+_river = ogr.CreateGeometryFromWkt(wavy(380000, 5815000, 480000, 5790000))
+_box = ogr.CreateGeometryFromWkt('POLYGON((425000 5750000, 445000 5750000, 445000 5850000, 425000 5850000, 425000 5750000))')
+_reach = _river.Intersection(_box)
+_surface = _reach.Buffer(350)
+put(wp, _surface.ExportToWkt(), name=None, **{'class': 'river'})
+for _g, _c in ((_river.Intersection(_surface), 'river_area'), (_river.Difference(_surface), 'river')):
+    for _i in range(_g.GetGeometryCount() if _g.GetGeometryName() == 'MULTILINESTRING' else 1):
+        _part = _g.GetGeometryRef(_i) if _g.GetGeometryName() == 'MULTILINESTRING' else _g
+        put(wl, _part.ExportToWkt(), name='Schlaube (test)', **{'class': _c})
 put(wl, wavy(385000, 5770000, 470000, 5830000, 600), name='Oder-Spree-Kanal (test)', **{'class': 'canal'})
 put(wl, wavy(420000, 5760000, 430000, 5805000, 900), name='Test Stream', **{'class': 'stream'})
 put(wl, wavy(445000, 5760000, 450000, 5800000, 700), name=None, **{'class': 'stream'})
@@ -90,6 +100,13 @@ put(rl, 'LINESTRING(380000 5826000, 480000 5812000)', name='rail', **{'class': '
 pt = mk('paths', ogr.wkbLineString, [('name', 's'), ('class', 's')])
 put(pt, 'LINESTRING(405000 5790000, 415000 5810000)', name='track', **{'class': 'track'})
 put(pt, 'LINESTRING(408000 5790000, 418000 5810000)', name='path', **{'class': 'path'})
+
+# 1.3.0 (6.6): building footprints round the test village, 10 x 12 m, drawn in bands B1 and B2 only
+bd = mk('buildings', ogr.wkbPolygon, [('class', 's')])
+for _i in range(60):
+    _x = 430000 + ((_i % 10) - 5) * 95 + 30 * ((_i * 7) % 5)
+    _y = 5780000 + ((_i // 10) - 3) * 80 + 20 * ((_i * 3) % 4)
+    put(bd, f'POLYGON(({_x} {_y}, {_x + 12} {_y}, {_x + 12} {_y + 10}, {_x} {_y + 10}, {_x} {_y}))', **{'class': 'building'})
 
 pl = mk('places', ogr.wkbPoint, [('name', 's'), ('place', 's')])
 for x, y, n, p in [(412000, 5806000, 'Müllrose', 'town'), (465000, 5800000, 'Frankfurt (Oder)', 'city'),
