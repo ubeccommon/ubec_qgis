@@ -256,7 +256,7 @@ WATER_REPEAT_PRINT_MM = 120   # names along watercourses on printed products (Mi
 
 def label(role, text='[name]', kind='point', extra='', offset_mm=0.6, repeat_mm=40, minfeature=True, force=False,
           repeat_print_mm=None):
-    # repeat_mm: screen products and the Mapfile; repeat_print_mm: P-SHEET and P-FIG (5.2, since 1.3.0)
+    # repeat_mm: screen products and the Mapfile; repeat_print_mm: P-SHEET and P-FIG (5.2, since 2.0.0)
     if repeat_print_mm is None:
         repeat_print_mm = WATER_REPEAT_PRINT_MM if role in ('water_river', 'water_stream') and kind == 'line' else repeat_mm
     al, pt, tr, case, c, op, halo, pr, _ = ROLES[role]
@@ -413,7 +413,7 @@ layer('water_lines', 'LINE', 'Rivers, canals and streams', 'water_lines', [
         lab=label('water_stream', kind='line'), cls_minmax=(None, 160000)),
     add('water_lines', 'Stream (unnamed)', '"class" = \'stream\' AND "name" IS NULL',
         '("[class]" = "stream" AND "[name]" = "")', [line('water_line', 0.12)], cls_minmax=(None, 35000)),
-    # 1.3.0: the part of a watercourse that lies inside a mapped water area: no line (0 %), the name stays (6.1)
+    # 2.0.0: the part of a watercourse that lies inside a mapped water area: no line (0 %), the name stays (6.1)
     add('water_lines', 'River or canal inside a water area (name only)', '"class" IN (\'river_area\',\'canal_area\')',
         '("[class]" IN "river_area,canal_area")', [line('water_line', 0.45, op=0)],
         lab=label('water_river', kind='line')),
@@ -422,7 +422,7 @@ layer('water_lines', 'LINE', 'Rivers, canals and streams', 'water_lines', [
         lab=label('water_stream', kind='line'), cls_minmax=(None, 160000)),
 ], bands=('B1', 'B4'), include_items='name,class')
 
-# buildings (1.3.0): footprints, bands B1 and B2 (3.4: in B2 only if the story needs them)
+# buildings (2.0.0): footprints, bands B1 and B2 (3.4: in B2 only if the story needs them)
 layer('buildings', 'POLYGON', 'Buildings', 'buildings', [
     add('buildings', 'Building', '"class" = \'building\'', '("[class]" = "building")', [fill('n5')]),
 ], bands=('B1', 'B2'), include_items='class')

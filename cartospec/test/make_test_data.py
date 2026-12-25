@@ -66,7 +66,7 @@ put(wp, ring(455000, 5775000, 2500), name='Test Lake', **{'class': 'lake'})
 put(wp, ring(440000, 5822000, 1500), name=None, **{'class': 'dry'})
 
 wl = mk('water_lines', ogr.wkbLineString, [('name', 's'), ('class', 's')])
-# 1.3.0 (6.1): a stretch of the river has a mapped surface; the line is cut at its edge and the part inside gets
+# 2.0.0 (6.1): a stretch of the river has a mapped surface; the line is cut at its edge and the part inside gets
 # the class river_area (name only)
 _river = ogr.CreateGeometryFromWkt(wavy(380000, 5815000, 480000, 5790000))
 _box = ogr.CreateGeometryFromWkt('POLYGON((425000 5750000, 445000 5750000, 445000 5850000, 425000 5850000, 425000 5750000))')
@@ -101,7 +101,7 @@ pt = mk('paths', ogr.wkbLineString, [('name', 's'), ('class', 's')])
 put(pt, 'LINESTRING(405000 5790000, 415000 5810000)', name='track', **{'class': 'track'})
 put(pt, 'LINESTRING(408000 5790000, 418000 5810000)', name='path', **{'class': 'path'})
 
-# 1.3.0 (6.6): building footprints round the test village, 10 x 12 m, drawn in bands B1 and B2 only
+# 2.0.0 (6.6): building footprints round the test village, 10 x 12 m, drawn in bands B1 and B2 only
 bd = mk('buildings', ogr.wkbPolygon, [('class', 's')])
 for _i in range(60):
     _x = 430000 + ((_i % 10) - 5) * 95 + 30 * ((_i * 7) % 5)

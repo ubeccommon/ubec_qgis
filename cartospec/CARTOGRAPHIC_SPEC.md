@@ -5,7 +5,7 @@ Map work of Michel Garand and UBEC (Ubuntu Bioregional Economic Commons), own pr
 
 | | |
 |---|---|
-| Version | **1.3.0** |
+| Version | **2.0.0** |
 | Date | 2026-12-09 |
 | Status | Binding for every map project that names this version in its README |
 | Owner | Michel Garand |
@@ -16,7 +16,7 @@ Map work of Michel Garand and UBEC (Ubuntu Bioregional Economic Commons), own pr
 
 | Version | Date | Change |
 |---|---|---|
-| 1.3.0 | 2026-12-25 | From the ecovillage site sheets (Verkhovyna, runs on real data on 2026-12-24 and 2026-12-25). New layer `buildings` (6.6, 6.0.3, 6.0.4; fill `n5`, bands B1–B2) and a minimum building area in 3.4. `water_lines`: classes `river_area`, `canal_area`, `stream_area` for the part of a watercourse inside a mapped water area, drawn as a name only (6.1). Land cover: on a map with vector water the raster's water cells take the class of their neighbours (6.2). Names along watercourses repeat every 120 mm on printed products (`P-SHEET`, `P-FIG`); 40 mm stays for screen products and the Mapfile (5.2; `styles.json` carries `repeat_print_mm`, `spec_to_qgis.py --product print`). The reference Mapfile changes by additions only, and data without the new layer or classes draws as before. A printed map that moves to 1.3.0 changes in two rules: fewer repeated watercourse names, and no land-cover water beside vector water. |
+| 2.0.0 | 2026-12-25 | From the ecovillage site sheets (Verkhovyna, runs on real data on 2026-12-24 and 2026-12-25). **MAJOR, because three rules change what an existing map shows when its project moves to this version:** (1) a watercourse inside a mapped water area is drawn as a name only: `water_lines` classes `river_area`, `canal_area`, `stream_area`, lines cut in data preparation (6.1); (2) on a map with vector water the land-cover raster's water cells take the class of their neighbours (6.2); (3) names along watercourses repeat every 120 mm on printed products (`P-SHEET`, `P-FIG`); 40 mm stays for screen products, `P-WEBIMG` and the Mapfile (5.2; `styles.json` carries `repeat_print_mm`, `spec_to_qgis.py --product print`). Additions: layer `buildings` (6.6, 6.0.3, 6.0.4; fill `n5`, bands B1–B2) and a minimum building area in 3.4. The reference Mapfile changes by additions only, and data without the new layer or classes draws as before. Mapbender slugs of applications generated under this version end in `_v2` (8.5). These changes were merged as 1.3.0 (pull request #7) and renumbered the same day, before any project had pinned 1.3.0; there is no released 1.3.0. |
 | 1.2.0 | 2026-12-19 | QGIS styles from the same data as the Mapfile: `gen_mapfile.py` builds the layers as data and writes `out/styles.json` beside the Mapfile; `tools/spec_to_qgis.py` builds the QGIS styles (`.qml`), a project and a render from it (recovered from the Kosiv projects; QGIS 3.44 and 4.4). Reference Mapfile: layers `contours` and `peaks` (values of section 7 and 5.2), and `COMPOSITE OPACITY 100` on the relief (without it MapServer blended the RGBA tint 26 of 255 levels too dark over land cover; measured). 13.4 step 5 passes on the test data (mean ΔE₀₀ 1.38, p95 8.71, QGIS 3.44 and 4.4). Sizes in mu written in the prose converted to 192 (missed in 1.1.0). |
 | 1.1.0 | 2026-12-19 | MapServer `DEFRESOLUTION` 144 → 192 (decision of 2026-12-19). Measured (Appendix F): at 144, label `SIZE` = pt × 2 drew every label about 35 % too large, and `OUTLINEWIDTH` = halo mm × 5.67 drew halos of about 0.1 mm. Widths and symbol sizes: mu = mm × 7.5591. Label `SIZE` = pt × 2 (now right). `OUTLINEWIDTH` per role and font from `halo_calibration.json` (`tools/calibrate_halo.py`), because no formula holds. Mapfiles of 1.0.0 must be regenerated. |
 | 1.0.0 | 2026-12-09 | First binding version, derived from a review of the Kosiv–Verkhovyna map (Stage 4, 2026-12-09) and the Adelaide brand map (2026-12-09). Corrections to both are listed in Appendix A. |
@@ -478,7 +478,7 @@ Sizes are for type scale 1.0 (A4–A3 sheets and figures). Text sizes are multip
 | Geometry | QGIS | MapServer |
 |---|---|---|
 | Point | Cartographic, "Around point", distance 0.6 mm **from symbol bounds**, position priority TR, TL, BR, BL, R, L, T, B | `POSITION AUTO`, `OFFSET` = (marker radius + 0.6 mm) in mu (city 11, town 7, village 5) |
-| Line | Curved, "On line" for rivers (italic), "Above line" for roads; repeat 40 mm, names along watercourses on printed products (`P-SHEET`, `P-FIG`) 120 mm (since 1.3.0; `tools/spec_to_qgis.py --product print`); max angle between curved characters 20° inside / 20° outside | `ANGLE FOLLOW`, `REPEATDISTANCE 302` (40 mm), `MAXOVERLAPANGLE 22.5` |
+| Line | Curved, "On line" for rivers (italic), "Above line" for roads; repeat 40 mm, names along watercourses on printed products (`P-SHEET`, `P-FIG`) 120 mm (since 2.0.0; `tools/spec_to_qgis.py --product print`), `P-WEBIMG` keeps 40 mm; max angle between curved characters 20° inside / 20° outside | `ANGLE FOLLOW`, `REPEATDISTANCE 302` (40 mm), `MAXOVERLAPANGLE 22.5` |
 | Polygon | "Horizontal" inside; "Curved" for long water bodies; only if the label fits (Rendering ▸ "Only draw labels which fit completely within feature") | `POSITION CC`, `MINFEATURESIZE AUTO` |
 | All | Rendering ▸ Show all labels off; "Discourage labels from covering features" on for point layers; Obstacles: hero layer is an obstacle with high weight | `BUFFER 8` (1 mm), `PARTIALS FALSE`, `FORCE FALSE`, `PRIORITY` as in the table |
 
@@ -612,7 +612,7 @@ Lakes and sea are filled; their outline is a hairline in `water_line`. Water nam
 | Stream inside a water area (name only) | `"class" = 'stream_area' AND "name" IS NOT NULL` | `("[class]" = "stream_area" AND "[name]" != "")` | Simple line `water_line` 0.18 mm = 1.36 mu, round cap/join, 0 % | 0 – 160000 |  |
 
 
-- **A watercourse inside a mapped water area** (since 1.3.0). Where `water_polygons` holds the surface of a river, canal or lake, the centre line of the watercourse is not drawn on top of it. Data preparation cuts every `water_lines` feature at the edge of the union of `water_polygons` (QGIS: Vector overlay ▸ Intersection and Difference, `native:intersection`, `native:difference`); the part inside keeps its `name` and gets the class `river_area`, `canal_area` or `stream_area`, the part outside keeps its class. The `_area` classes have a line of 0 % opacity and the label of their class, so the name still follows the river. Parts shorter than 1 m are dropped. Data without `_area` values renders as before.
+- **A watercourse inside a mapped water area** (since 2.0.0). Where `water_polygons` holds the surface of a river, canal or lake, the centre line of the watercourse is not drawn on top of it. Data preparation cuts every `water_lines` feature at the edge of the union of `water_polygons` (QGIS: Vector overlay ▸ Intersection and Difference, `native:intersection`, `native:difference`); the part inside keeps its `name` and gets the class `river_area`, `canal_area` or `stream_area`, the part outside keeps its class. The `_area` classes have a line of 0 % opacity and the label of their class, so the name still follows the river. Parts shorter than 1 m are dropped. Data without `_area` values renders as before.
 
 - **Wetland (T3):** wetland fill `#A8C3C1` 60 % plus a line pattern fill `water_line` 0.12 mm (0.91 mu), spacing 1.2 mm (9.07 mu), 0°. Tier P.
 - **Coastal band (tier Q):** Adelaide draws a pale band along the coast with an outer-glow effect on the land layer (spread 1.6 mm, blur 2.4 mm, colour `shallow`, 90 %). Tier-P fallback: a polygon layer `shallow_band` = buffer(land, 1.6 mm × S / 1000 m) minus land, filled with `shallow`, drawn under the land.
@@ -638,7 +638,7 @@ Land cover is a **context** wash at 100 % opacity. Categorical rasters are resam
 | Moss and lichen | `pixel value = 100` | `([pixel] = 100)` | Simple fill `lc_100_moss` | 0 – ∞ |  |
 
 
-**Water comes from one source** (since 1.3.0). On a map that draws `water_polygons`, the water cells of the land-cover raster (code 80) are given the class of their neighbouring cells in data preparation, before the sieve of 3.4, so that no blocky water patch lies beside a river drawn from vector data. The README says so; a pond that is missing in the vector source then does not show. A map without vector water keeps code 80 and its `water_fill`.
+**Water comes from one source** (since 2.0.0). On a map that draws `water_polygons`, the water cells of the land-cover raster (code 80) are given the class of their neighbouring cells in data preparation, before the sieve of 3.4, so that no blocky water patch lies beside a river drawn from vector data. The README says so; a pond that is missing in the vector source then does not show. A map without vector water keeps code 80 and its `water_fill`.
 
 Other land-cover sources are reclassified to the WorldCover codes before styling (Processing ▸ Raster analysis ▸ Reclassify by table, `native:reclassifybytable`):
 
@@ -755,7 +755,7 @@ Peaks (data schema 3.3: `name`, `ele`), drawn from B3 to B1 with the `peak` role
 | Peak | `"ele" IS NOT NULL` | `("[ele]" != "")` | Simple marker triangle 1.4 mm = 10.58 mu, fill `ink`, stroke `paper` 0.15 mm = 1.13 mu | 0 – 160000 |  |
 
 
-**Buildings** (since 1.3.0) are footprints in one flat fill, neutral `n5`, without an outline, drawn above the water lines and below paths and roads, in bands B1 and B2 only and, in B2, only when the story needs them (3.4). The smallest building drawn is 0.35 mm² on paper (3.4: 35 m² at 1:10 000). They carry no label. The sheet or the README names the source, its date, the smallest area drawn and, for OpenStreetMap, that buildings may be missing (11).
+**Buildings** (since 2.0.0) are footprints in one flat fill, neutral `n5`, without an outline, drawn above the water lines and below paths and roads, in bands B1 and B2 only and, in B2, only when the story needs them (3.4). The smallest building drawn is 0.35 mm² on paper (3.4: 35 m² at 1:10 000). They carry no label. The sheet or the README names the source, its date, the smallest area drawn and, for OpenStreetMap, that buildings may be missing (11).
 
 **`buildings`**
 
@@ -1065,7 +1065,7 @@ Values marked `«…»` are filled from the project; keys marked `# verify` are 
 ```yaml
 parameters:
   applications:
-    «gen_project_product_v1»:
+    «gen_project_product_v2»:
       title: "«Project title» – «product» (generated, cartospec 1.0.0)"
       description: "«one sentence: what, where, data date»"
       published: false                       # a human publishes after section 12
@@ -1410,7 +1410,7 @@ Findings from the Kosiv–Verkhovyna map (Stage 4, third round) and the Adelaide
 
 ```json
 {
- "version": "1.3.0",
+ "version": "2.0.0",
  "themes": {
   "t1_brand_duotone": {
    "inputs": {
