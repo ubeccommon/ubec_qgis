@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""spec_to_qgis.py 1.3.0 - QGIS layer styles (and optionally a project and a render) from cartospec's out/styles.json.
+"""spec_to_qgis.py 2.0.0 - QGIS layer styles (and optionally a project and a render) from cartospec's out/styles.json.
 
 The same data that writes the reference Mapfile writes the QGIS styles, so QGIS and MapServer render the same map
 (CARTOGRAPHIC_SPEC 2.8). Runs in QGIS 3.44 (Qt5) and 4.4 (Qt6).
@@ -26,7 +26,7 @@ from qgis.core import (Qgis, QgsApplication, QgsBilinearRasterResampler, QgsCoor
 from qgis.PyQt.QtCore import QSize, Qt
 from qgis.PyQt.QtGui import QColor, QFont
 
-VERSION = '1.3.0'
+VERSION = '2.0.0'
 MM = Qgis.RenderUnit.Millimeters
 PT = Qgis.RenderUnit.Points
 SHAPES = {'circle': Qgis.MarkerShape.Circle, 'square': Qgis.MarkerShape.Square,
@@ -164,7 +164,7 @@ def pal_for(spec, lab, font_set, product='screen'):
     p.priority = r['priority'] if r['priority'] is not None else 5
     if lab['kind'] == 'line':
         p.placement = Qgis.LabelPlacement.Curved
-        # 5.2: on printed products (P-SHEET, P-FIG) names along lines repeat at repeat_print_mm (since 1.3.0)
+        # 5.2: on printed products (P-SHEET, P-FIG) names along lines repeat at repeat_print_mm (since 2.0.0)
         p.repeatDistance = (lab.get('repeat_print_mm', lab.get('repeat_mm', 40)) if product == 'print'
                             else lab.get('repeat_mm', 40))
         p.repeatDistanceUnit = MM

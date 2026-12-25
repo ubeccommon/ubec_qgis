@@ -68,7 +68,7 @@ Values marked `«…»` are filled from the project; keys marked `# verify` are 
 ```yaml
 parameters:
   applications:
-    «gen_project_product_v1»:
+    «gen_project_product_v2»:
       title: "«Project title» – «product» (generated, cartospec 1.0.0)"
       description: "«one sentence: what, where, data date»"
       published: false                       # a human publishes after section 12

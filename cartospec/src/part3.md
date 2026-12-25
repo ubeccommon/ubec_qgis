@@ -86,7 +86,7 @@ Lakes and sea are filled; their outline is a hairline in `water_line`. Water nam
 <<SYM:water_polygons>>
 <<SYM:water_lines>>
 
-- **A watercourse inside a mapped water area** (since 1.3.0). Where `water_polygons` holds the surface of a river, canal or lake, the centre line of the watercourse is not drawn on top of it. Data preparation cuts every `water_lines` feature at the edge of the union of `water_polygons` (QGIS: Vector overlay ▸ Intersection and Difference, `native:intersection`, `native:difference`); the part inside keeps its `name` and gets the class `river_area`, `canal_area` or `stream_area`, the part outside keeps its class. The `_area` classes have a line of 0 % opacity and the label of their class, so the name still follows the river. Parts shorter than 1 m are dropped. Data without `_area` values renders as before.
+- **A watercourse inside a mapped water area** (since 2.0.0). Where `water_polygons` holds the surface of a river, canal or lake, the centre line of the watercourse is not drawn on top of it. Data preparation cuts every `water_lines` feature at the edge of the union of `water_polygons` (QGIS: Vector overlay ▸ Intersection and Difference, `native:intersection`, `native:difference`); the part inside keeps its `name` and gets the class `river_area`, `canal_area` or `stream_area`, the part outside keeps its class. The `_area` classes have a line of 0 % opacity and the label of their class, so the name still follows the river. Parts shorter than 1 m are dropped. Data without `_area` values renders as before.
 
 - **Wetland (T3):** wetland fill `#A8C3C1` 60 % plus a line pattern fill `water_line` 0.12 mm (0.91 mu), spacing 1.2 mm (9.07 mu), 0°. Tier P.
 - **Coastal band (tier Q):** Adelaide draws a pale band along the coast with an outer-glow effect on the land layer (spread 1.6 mm, blur 2.4 mm, colour `shallow`, 90 %). Tier-P fallback: a polygon layer `shallow_band` = buffer(land, 1.6 mm × S / 1000 m) minus land, filled with `shallow`, drawn under the land.
@@ -97,7 +97,7 @@ Land cover is a **context** wash at 100 % opacity. Categorical rasters are resam
 
 <<SYM:landcover>>
 
-**Water comes from one source** (since 1.3.0). On a map that draws `water_polygons`, the water cells of the land-cover raster (code 80) are given the class of their neighbouring cells in data preparation, before the sieve of 3.4, so that no blocky water patch lies beside a river drawn from vector data. The README says so; a pond that is missing in the vector source then does not show. A map without vector water keeps code 80 and its `water_fill`.
+**Water comes from one source** (since 2.0.0). On a map that draws `water_polygons`, the water cells of the land-cover raster (code 80) are given the class of their neighbouring cells in data preparation, before the sieve of 3.4, so that no blocky water patch lies beside a river drawn from vector data. The README says so; a pond that is missing in the vector source then does not show. A map without vector water keeps code 80 and its `water_fill`.
 
 Other land-cover sources are reclassified to the WorldCover codes before styling (Processing ▸ Raster analysis ▸ Reclassify by table, `native:reclassifybytable`):
 
@@ -157,7 +157,7 @@ Peaks (data schema 3.3: `name`, `ele`), drawn from B3 to B1 with the `peak` role
 
 <<SYM:peaks>>
 
-**Buildings** (since 1.3.0) are footprints in one flat fill, neutral `n5`, without an outline, drawn above the water lines and below paths and roads, in bands B1 and B2 only and, in B2, only when the story needs them (3.4). The smallest building drawn is 0.35 mm² on paper (3.4: 35 m² at 1:10 000). They carry no label. The sheet or the README names the source, its date, the smallest area drawn and, for OpenStreetMap, that buildings may be missing (11).
+**Buildings** (since 2.0.0) are footprints in one flat fill, neutral `n5`, without an outline, drawn above the water lines and below paths and roads, in bands B1 and B2 only and, in B2, only when the story needs them (3.4). The smallest building drawn is 0.35 mm² on paper (3.4: 35 m² at 1:10 000). They carry no label. The sheet or the README names the source, its date, the smallest area drawn and, for OpenStreetMap, that buildings may be missing (11).
 
 <<SYM:buildings>>
 
