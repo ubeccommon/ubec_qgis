@@ -109,7 +109,7 @@ for t, P in (('T1', T1), ('T2', T2), ('T3', T3)):
 open('tables.md', 'w').write('\n'.join(out) + '\n')
 
 # machine-readable token block
-tok = {'version': '1.2.0',
+tok = {'version': '1.3.0',
        'themes': {'t1_brand_duotone': {'inputs': {'brand_dark': D, 'brand_light': L}, 'colors': T1},
                   't2_conventional': {'colors': T2}, 't3_field_journal': {'colors': T3}},
        'neutral': NEUTRAL, 'accent': ACCENT,

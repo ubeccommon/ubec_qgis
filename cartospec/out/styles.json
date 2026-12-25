@@ -1,5 +1,5 @@
 {
- "spec_version": "1.2.0",
+ "spec_version": "1.3.0",
  "theme": "T2",
  "colors": {
   "paper": "#F7F3E7",
@@ -466,6 +466,7 @@
   "obs_effort",
   "admin_boundaries",
   "water_lines",
+  "buildings",
   "paths",
   "rail",
   "roads_casing",
@@ -849,7 +850,8 @@
       "kind": "line",
       "offset_mm": 0.6,
       "repeat_mm": 60,
-      "force": false
+      "force": false,
+      "repeat_print_mm": 60
      }
     },
     {
@@ -1315,7 +1317,8 @@
       "kind": "line",
       "offset_mm": 0.6,
       "repeat_mm": 40,
-      "force": false
+      "force": false,
+      "repeat_print_mm": 120
      }
     },
     {
@@ -1339,7 +1342,8 @@
       "kind": "line",
       "offset_mm": 0.6,
       "repeat_mm": 40,
-      "force": false
+      "force": false,
+      "repeat_print_mm": 120
      }
     },
     {
@@ -1363,7 +1367,8 @@
       "kind": "line",
       "offset_mm": 0.6,
       "repeat_mm": 40,
-      "force": false
+      "force": false,
+      "repeat_print_mm": 120
      }
     },
     {
@@ -1379,6 +1384,83 @@
        "op": 100,
        "dash": null,
        "cap": "ROUND"
+      }
+     ],
+     "label": null
+    },
+    {
+     "name": "River or canal inside a water area (name only)",
+     "qexp": "\"class\" IN ('river_area','canal_area')",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "line",
+       "color": "water_line",
+       "mm": 0.45,
+       "op": 0,
+       "dash": null,
+       "cap": "ROUND"
+      }
+     ],
+     "label": {
+      "role": "water_river",
+      "field": "name",
+      "kind": "line",
+      "offset_mm": 0.6,
+      "repeat_mm": 40,
+      "force": false,
+      "repeat_print_mm": 120
+     }
+    },
+    {
+     "name": "Stream inside a water area (name only)",
+     "qexp": "\"class\" = 'stream_area' AND \"name\" IS NOT NULL",
+     "minsd": null,
+     "maxsd": 160000,
+     "styles": [
+      {
+       "type": "line",
+       "color": "water_line",
+       "mm": 0.18,
+       "op": 0,
+       "dash": null,
+       "cap": "ROUND"
+      }
+     ],
+     "label": {
+      "role": "water_stream",
+      "field": "name",
+      "kind": "line",
+      "offset_mm": 0.6,
+      "repeat_mm": 40,
+      "force": false,
+      "repeat_print_mm": 120
+     }
+    }
+   ]
+  },
+  "buildings": {
+   "type": "POLYGON",
+   "title": "Buildings",
+   "data": "buildings",
+   "minsd": null,
+   "maxsd": 35000,
+   "status": "ON",
+   "group": null,
+   "include_items": "class",
+   "attribution": "OSM",
+   "classes": [
+    {
+     "name": "Building",
+     "qexp": "\"class\" = 'building'",
+     "minsd": null,
+     "maxsd": null,
+     "styles": [
+      {
+       "type": "fill",
+       "color": "n5",
+       "op": 100
       }
      ],
      "label": null

@@ -5,7 +5,7 @@ Map work of Michel Garand and UBEC (Ubuntu Bioregional Economic Commons), own pr
 
 | | |
 |---|---|
-| Version | **1.2.0** |
+| Version | **1.3.0** |
 | Date | 2026-12-09 |
 | Status | Binding for every map project that names this version in its README |
 | Owner | Michel Garand |
@@ -16,6 +16,7 @@ Map work of Michel Garand and UBEC (Ubuntu Bioregional Economic Commons), own pr
 
 | Version | Date | Change |
 |---|---|---|
+| 1.3.0 | 2026-12-25 | From the ecovillage site sheets (Verkhovyna, runs on real data on 2026-12-24 and 2026-12-25). New layer `buildings` (6.6, 6.0.3, 6.0.4; fill `n5`, bands B1–B2) and a minimum building area in 3.4. `water_lines`: classes `river_area`, `canal_area`, `stream_area` for the part of a watercourse inside a mapped water area, drawn as a name only (6.1). Land cover: on a map with vector water the raster's water cells take the class of their neighbours (6.2). Names along watercourses repeat every 120 mm on printed products (`P-SHEET`, `P-FIG`); 40 mm stays for screen products and the Mapfile (5.2; `styles.json` carries `repeat_print_mm`, `spec_to_qgis.py --product print`). The reference Mapfile changes by additions only, and data without the new layer or classes draws as before. A printed map that moves to 1.3.0 changes in two rules: fewer repeated watercourse names, and no land-cover water beside vector water. |
 | 1.2.0 | 2026-12-19 | QGIS styles from the same data as the Mapfile: `gen_mapfile.py` builds the layers as data and writes `out/styles.json` beside the Mapfile; `tools/spec_to_qgis.py` builds the QGIS styles (`.qml`), a project and a render from it (recovered from the Kosiv projects; QGIS 3.44 and 4.4). Reference Mapfile: layers `contours` and `peaks` (values of section 7 and 5.2), and `COMPOSITE OPACITY 100` on the relief (without it MapServer blended the RGBA tint 26 of 255 levels too dark over land cover; measured). 13.4 step 5 passes on the test data (mean ΔE₀₀ 1.38, p95 8.71, QGIS 3.44 and 4.4). Sizes in mu written in the prose converted to 192 (missed in 1.1.0). |
 | 1.1.0 | 2026-12-19 | MapServer `DEFRESOLUTION` 144 → 192 (decision of 2026-12-19). Measured (Appendix F): at 144, label `SIZE` = pt × 2 drew every label about 35 % too large, and `OUTLINEWIDTH` = halo mm × 5.67 drew halos of about 0.1 mm. Widths and symbol sizes: mu = mm × 7.5591. Label `SIZE` = pt × 2 (now right). `OUTLINEWIDTH` per role and font from `halo_calibration.json` (`tools/calibrate_halo.py`), because no formula holds. Mapfiles of 1.0.0 must be regenerated. |
 | 1.0.0 | 2026-12-09 | First binding version, derived from a review of the Kosiv–Verkhovyna map (Stage 4, 2026-12-09) and the Adelaide brand map (2026-12-09). Corrections to both are listed in Appendix A. |
@@ -148,6 +149,7 @@ Thresholds are set **on paper** and converted to ground units for each map: grou
 | Rule | Paper threshold | At 1:25 000 | At 1:50 000 | At 1:100 000 | At 1:600 000 | Source of the value |
 |---|---|---|---|---|---|---|
 | Minimum lake / river-surface area | 0.35 mm² | 219 m² | 875 m² | 0.35 ha | 0.126 km² | Adelaide used 0.12 km² at 1:600 000 |
+| Minimum building area (6.6) | 0.35 mm² | 219 m² | — | — | — | Ecovillage site sheets 2026-12-24: 35 m² at 1:10 000 |
 | Minimum island area | 2 mm² | 1 250 m² | 0.5 ha | 2 ha | 0.72 km² | new; brand/overview products may raise it (Adelaide: 15 km²) |
 | Minimum land-cover patch (sieve) | 16 mm² | 1 ha | 4 ha | 16 ha | 5.76 km² | Kosiv decision 2026-12-09: 4 ha at 1:50 000 |
 | Line simplification tolerance | 0.2 mm | 5 m | 10 m | 20 m | 120 m | Kosiv habitat: 10 m at 1:50 000 |
@@ -476,7 +478,7 @@ Sizes are for type scale 1.0 (A4–A3 sheets and figures). Text sizes are multip
 | Geometry | QGIS | MapServer |
 |---|---|---|
 | Point | Cartographic, "Around point", distance 0.6 mm **from symbol bounds**, position priority TR, TL, BR, BL, R, L, T, B | `POSITION AUTO`, `OFFSET` = (marker radius + 0.6 mm) in mu (city 11, town 7, village 5) |
-| Line | Curved, "On line" for rivers (italic), "Above line" for roads; repeat 40 mm; max angle between curved characters 20° inside / 20° outside | `ANGLE FOLLOW`, `REPEATDISTANCE 302` (40 mm), `MAXOVERLAPANGLE 22.5` |
+| Line | Curved, "On line" for rivers (italic), "Above line" for roads; repeat 40 mm, names along watercourses on printed products (`P-SHEET`, `P-FIG`) 120 mm (since 1.3.0; `tools/spec_to_qgis.py --product print`); max angle between curved characters 20° inside / 20° outside | `ANGLE FOLLOW`, `REPEATDISTANCE 302` (40 mm), `MAXOVERLAPANGLE 22.5` |
 | Polygon | "Horizontal" inside; "Curved" for long water bodies; only if the label fits (Rendering ▸ "Only draw labels which fit completely within feature") | `POSITION CC`, `MINFEATURESIZE AUTO` |
 | All | Rendering ▸ Show all labels off; "Discourage labels from covering features" on for point layers; Obstacles: hero layer is an obstacle with high weight | `BUFFER 8` (1 mm), `PARTIALS FALSE`, `FORCE FALSE`, `PRIORITY` as in the table |
 
@@ -551,11 +553,12 @@ Field names: lower-case `snake_case` ASCII; fields used in rules are `INTEGER` o
 6. **hero polygons** (6.7, 6.9, 6.10)
 7. boundaries (6.4)
 8. water lines (6.1)
-9. paths, rail, road casings, road fills (6.5)
-10. routes (6.12)
-11. **hero points and lines** (6.8, 6.11)
-12. places, stations (6.6, 6.13)
-13. labels (drawn last by both QGIS and MapServer)
+9. buildings (6.6)
+10. paths, rail, road casings, road fills (6.5)
+11. routes (6.12)
+12. **hero points and lines** (6.8, 6.11)
+13. places, stations (6.6, 6.13)
+14. labels (drawn last by both QGIS and MapServer)
 
 #### 6.0.4 Required schema
 
@@ -564,7 +567,8 @@ Validated with `ogrinfo -so <file>.gpkg <layer>` (13.4). Optional per-language n
 | Layer | Geometry | Required fields |
 |---|---|---|
 | `water_polygons` | Polygon | `name` TEXT, `class` TEXT ∈ {sea, lake, river, reservoir, dry} |
-| `water_lines` | LineString | `name` TEXT, `class` TEXT ∈ {river, canal, stream} |
+| `water_lines` | LineString | `name` TEXT, `class` TEXT ∈ {river, canal, stream, river_area, canal_area, stream_area} (the `_area` values: the part inside a mapped water area, 6.1) |
+| `buildings` | Polygon | `class` TEXT = building |
 | `landcover` | raster Byte | ESA WorldCover class codes (other sources reclassified, 6.2) |
 | `protected_areas` | Polygon | `name` TEXT, `protect_class` TEXT, `designation` TEXT |
 | `admin_boundaries` | LineString | `name` TEXT, `admin_level` INTEGER ∈ {2, 4, 6, 8} |
@@ -604,7 +608,11 @@ Lakes and sea are filled; their outline is a hairline in `water_line`. Water nam
 | Canal | `"class" = 'canal'` | `("[class]" = "canal")` | Simple line `water_line` 0.35 mm = 2.65 mu, round cap/join | 0 – 1600000 |  |
 | Stream (named) | `"class" = 'stream' AND "name" IS NOT NULL` | `("[class]" = "stream" AND "[name]" != "")` | Simple line `water_line` 0.18 mm = 1.36 mu, round cap/join | 0 – 160000 |  |
 | Stream (unnamed) | `"class" = 'stream' AND "name" IS NULL` | `("[class]" = "stream" AND "[name]" = "")` | Simple line `water_line` 0.12 mm = 0.91 mu, round cap/join | 0 – 35000 |  |
+| River or canal inside a water area (name only) | `"class" IN ('river_area','canal_area')` | `("[class]" IN "river_area,canal_area")` | Simple line `water_line` 0.45 mm = 3.4 mu, round cap/join, 0 % | 0 – 1600000 |  |
+| Stream inside a water area (name only) | `"class" = 'stream_area' AND "name" IS NOT NULL` | `("[class]" = "stream_area" AND "[name]" != "")` | Simple line `water_line` 0.18 mm = 1.36 mu, round cap/join, 0 % | 0 – 160000 |  |
 
+
+- **A watercourse inside a mapped water area** (since 1.3.0). Where `water_polygons` holds the surface of a river, canal or lake, the centre line of the watercourse is not drawn on top of it. Data preparation cuts every `water_lines` feature at the edge of the union of `water_polygons` (QGIS: Vector overlay ▸ Intersection and Difference, `native:intersection`, `native:difference`); the part inside keeps its `name` and gets the class `river_area`, `canal_area` or `stream_area`, the part outside keeps its class. The `_area` classes have a line of 0 % opacity and the label of their class, so the name still follows the river. Parts shorter than 1 m are dropped. Data without `_area` values renders as before.
 
 - **Wetland (T3):** wetland fill `#A8C3C1` 60 % plus a line pattern fill `water_line` 0.12 mm (0.91 mu), spacing 1.2 mm (9.07 mu), 0°. Tier P.
 - **Coastal band (tier Q):** Adelaide draws a pale band along the coast with an outer-glow effect on the land layer (spread 1.6 mm, blur 2.4 mm, colour `shallow`, 90 %). Tier-P fallback: a polygon layer `shallow_band` = buffer(land, 1.6 mm × S / 1000 m) minus land, filled with `shallow`, drawn under the land.
@@ -629,6 +637,8 @@ Land cover is a **context** wash at 100 % opacity. Categorical rasters are resam
 | Mangroves | `pixel value = 95` | `([pixel] = 95)` | Simple fill `lc_95_mangrove` | 0 – ∞ |  |
 | Moss and lichen | `pixel value = 100` | `([pixel] = 100)` | Simple fill `lc_100_moss` | 0 – ∞ |  |
 
+
+**Water comes from one source** (since 1.3.0). On a map that draws `water_polygons`, the water cells of the land-cover raster (code 80) are given the class of their neighbouring cells in data preparation, before the sieve of 3.4, so that no blocky water patch lies beside a river drawn from vector data. The README says so; a pond that is missing in the vector source then does not show. A map without vector water keeps code 80 and its `water_fill`.
 
 Other land-cover sources are reclassified to the WorldCover codes before styling (Processing ▸ Raster analysis ▸ Reclassify by table, `native:reclassifybytable`):
 
@@ -743,6 +753,15 @@ Peaks (data schema 3.3: `name`, `ele`), drawn from B3 to B1 with the `peak` role
 | Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
 |---|---|---|---|---|---|
 | Peak | `"ele" IS NOT NULL` | `("[ele]" != "")` | Simple marker triangle 1.4 mm = 10.58 mu, fill `ink`, stroke `paper` 0.15 mm = 1.13 mu | 0 – 160000 |  |
+
+
+**Buildings** (since 1.3.0) are footprints in one flat fill, neutral `n5`, without an outline, drawn above the water lines and below paths and roads, in bands B1 and B2 only and, in B2, only when the story needs them (3.4). The smallest building drawn is 0.35 mm² on paper (3.4: 35 m² at 1:10 000). They carry no label. The sheet or the README names the source, its date, the smallest area drawn and, for OpenStreetMap, that buildings may be missing (11).
+
+**`buildings`**
+
+| Class | QGIS rule expression | MapServer `EXPRESSION` | QGIS symbol (mm, theme T2 token) | Visible 1:… (min – max denominator) | Note |
+|---|---|---|---|---|---|
+| Building | `"class" = 'building'` | `("[class]" = "building")` | Simple fill `n5` | 0 – 35000 |  |
 
 
 Label size steps with the place class only (`place` field). Population may decide `town` vs `village` where the source mixes them: city ≥ 100 000, town ≥ 5 000, village ≥ 200, hamlet < 200 `[TBD: country-specific thresholds where the source has no place class]`.
@@ -1391,7 +1410,7 @@ Findings from the Kosiv–Verkhovyna map (Stage 4, third round) and the Adelaide
 
 ```json
 {
- "version": "1.2.0",
+ "version": "1.3.0",
  "themes": {
   "t1_brand_duotone": {
    "inputs": {
@@ -2326,6 +2345,85 @@ MAP
         WIDTH 0.91
         LINECAP ROUND
         LINEJOIN ROUND
+      END
+    END
+    CLASS
+      NAME "River or canal inside a water area (name only)"
+      EXPRESSION ("[class]" IN "river_area,canal_area")
+      STYLE
+        COLOR 97 143 177
+        WIDTH 3.4
+        LINECAP ROUND
+        LINEJOIN ROUND
+        OPACITY 0
+      END
+      LABEL
+        FONT "sf4-italic"
+        SIZE 14
+        COLOR 66 104 137
+        OUTLINECOLOR "#F7F3E7CC"
+        OUTLINEWIDTH 7
+        ANGLE FOLLOW
+        REPEATDISTANCE 302
+        MAXOVERLAPANGLE 22.5
+        BUFFER 8
+        PARTIALS FALSE
+        PRIORITY 6
+        TEXT "[name]"
+      END
+    END
+    CLASS
+      NAME "Stream inside a water area (name only)"
+      MAXSCALEDENOM 160000
+      EXPRESSION ("[class]" = "stream_area" AND "[name]" != "")
+      STYLE
+        COLOR 97 143 177
+        WIDTH 1.36
+        LINECAP ROUND
+        LINEJOIN ROUND
+        OPACITY 0
+      END
+      LABEL
+        FONT "sf4-italic"
+        SIZE 12
+        COLOR 66 104 137
+        OUTLINECOLOR "#F7F3E7CC"
+        OUTLINEWIDTH 7
+        ANGLE FOLLOW
+        REPEATDISTANCE 302
+        MAXOVERLAPANGLE 22.5
+        BUFFER 8
+        PARTIALS FALSE
+        PRIORITY 3
+        TEXT "[name]"
+      END
+    END
+  END
+  LAYER
+    NAME "buildings"
+    TYPE POLYGON
+    STATUS ON
+    CONNECTIONTYPE OGR
+    CONNECTION "cartospec_example.gpkg"
+    DATA "buildings"
+    PROJECTION
+      "init=epsg:25833"
+    END
+    MAXSCALEDENOM 35000
+    METADATA
+      "wms_title" "Buildings"
+      "wms_abstract" "[TBD: one-sentence abstract per layer]"
+      "wms_attribution_title" "© OpenStreetMap contributors, ODbL"
+      "wms_attribution_onlineresource" "https://www.openstreetmap.org/copyright"
+      "wms_enable_request" "GetMap GetLegendGraphic"
+      "gml_include_items" "class"
+      "wms_include_items" "class"
+    END
+    CLASS
+      NAME "Building"
+      EXPRESSION ("[class]" = "building")
+      STYLE
+        COLOR 103 99 91
       END
     END
   END

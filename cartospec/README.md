@@ -43,7 +43,7 @@ Then the same extent from QGIS and the comparison of 13.4 step 5 (labels off; ru
 python3 ../tools/spec_to_qgis.py ../out/styles.json --gpkg data/cartospec_example.gpkg --rasters data/raster --qml-dir qml --project test.qgs --render test_qgis.png --extent 400000 5780000 442333 5809921 --size 1600 1131 --no-labels && python3 -I ../tools/image_diff.py test_ms_nolabels.png test_qgis.png --heatmap diff.png
 ```
 
-`test_ms_nolabels.png` is the MapServer render of a copy of the Mapfile without its `LABEL` blocks. Result on the test data (1.2.0): mean ΔE₀₀ 1.38, p95 8.71, PASS, in QGIS 3.44 and 4.4.
+`test_ms_nolabels.png` is the MapServer render of a copy of the Mapfile without its `LABEL` blocks. Result on the test data (1.3.0, MapServer 8.6.7, QGIS 3.44.14 and 4.4.0): mean ΔE₀₀ 1.38, p95 8.72, PASS; at 1:10 000 round the test village, where the buildings of 6.6 are drawn (`--extent 427883 5778504 432117 5781496`): mean 0.87, p95 4.49, PASS. For a printed product add `--product print` (names along watercourses every 120 mm instead of 40 mm, 5.2). The test data holds 60 building footprints and a river reach with a mapped surface, whose line has the class `river_area` (6.1).
 
 ## Key decisions of v1.0.0 (details in the spec)
 
